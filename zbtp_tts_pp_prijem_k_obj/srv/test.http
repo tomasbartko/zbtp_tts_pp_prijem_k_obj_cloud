@@ -1,0 +1,67 @@
+###OdataV4 4500000011 10
+GET  http://localhost:4004/odata/v4/srv/PRESKL_05SET_GET_ENTITY?$filter=ebeln eq 4500000005 and ebelp eq 10 HTTP/1.1
+###OdataV2
+GET  http://localhost:4004/v2/odata/v4/srv/PRESKL_05SET_GET_ENTITY?$filter=ebelp eq 4500000002 and ebeln eq 10 HTTP/1.1
+###
+GET http://localhost:4004/odata/v4/srv/Preskl_05HeaderSet?$filter=Venum eq 300000053 HTTP/1.1
+
+
+###
+POST http://localhost:4004/odata/v4/srv/Preskl_05HeaderSet
+Content-Type: application/json
+   
+    {
+    "Ebeln": "4500000005",
+    "MaterialDocument" : "",
+    "MaterialDocumentYear" :"",
+    "Preskl_05Set": [
+        {
+        "Ebeln": "4500000005",
+        "Ebelp": "00010",
+        "Matnr": "46",
+        "Lgpla": "",
+        "Lgtyp": "",
+        "Lgort": "",
+        "Meins": "KG",
+        "Menge": "",
+        "Lenum": "",
+        "Vbeln": "12",
+        "Charg": "",
+        "Werks": "2710"
+    }
+    ]
+}
+
+
+###
+GET http://localhost:4004/odata/v4/srv/Preskl_05Warehouse
+
+###
+ "matnr": "46",
+      "werks": "2710",
+      "meins": "KG",
+      "menge_a": 500,
+      "menge_c": 0,
+      "maktx": "BORCLEAN HC 370 BF"
+
+
+
+      {
+          "Vbeln": "1234567890123456", 
+          "Matnr": "46", 
+          "Werks": "2710", 
+          "Lgort": "275W", 
+          "Ebeln": "4500000005",  
+          "Ebelp": "10", 
+          "Meins": "KG", 
+          "Menge": "010", 
+          "EWMWarehouse":"2750", 
+          "EWMStorageBin":"GR-AREA" ,
+          "Lgpla" : "",
+          "Lgnum" :"",
+          "Lgtyp" :"",
+          "Lgpla" :"",
+          "Lenum" :"",
+          "Charg" :"",
+          "Vbeln" :""
+    }

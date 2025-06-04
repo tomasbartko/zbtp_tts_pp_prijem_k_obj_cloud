@@ -1,0 +1,7 @@
+
+# auto generated wildcard
+test_db/.env
+# auto generated wildcard
+test_db/gen/db/.env
+# auto generated wildcard
+test_db/db/.env

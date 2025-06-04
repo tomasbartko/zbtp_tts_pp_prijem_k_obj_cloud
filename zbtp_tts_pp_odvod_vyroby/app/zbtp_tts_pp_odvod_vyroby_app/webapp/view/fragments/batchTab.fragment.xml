@@ -1,0 +1,74 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core">
+  <Dialog
+    id="batchDialog"
+    title="Výber hlavného valca pre zakázku {masterModel>Manufacturing/ManufacturingOrder}"
+    draggable="true"
+    resizable="true"
+    contentWidth="100%"
+    contentHeight="60%"
+    afterClose=".onCloseBatchDialog">
+
+    <ScrollContainer
+      horizontal="true"
+      vertical="true"
+      height="100%"
+      width="100%">
+
+      <Table
+        id="_IDGenTable1"
+        items="{masterModel>/Batches}"
+        mode="SingleSelectMaster"
+        selectionChange=".onSelect"
+        width="auto">
+
+        <columns>
+          <Column><Text text="Materiál Valec"/></Column>
+          <Column><Text text="Zákazka"/></Column>
+          <Column><Text text="Zák.odb"/></Column>
+          <Column><Text text="PolZO"/></Column>
+          <Column><Text text="Šarža"/></Column>
+          <Column><Text text="Sklad"/></Column>
+          <Column><Text text="Zvl.zásoba"/></Column>
+          <Column><Text text="Typ"/></Column>
+          <Column><Text text="Skl.miesto"/></Column>
+          <Column><Text text="Krátky text materiálu"/></Column>
+          <Column><Text text="Hmotnosť"/></Column>
+          <Column><Text text="Jednotka"/></Column>
+          <Column><Text text="P.Zho"/></Column>
+          <Column><Text text="D.návinu"/></Column>
+          <Column><Text text="Š.kotúča"/></Column>
+          <Column><Text text="PozVal"/></Column>
+          <Column><Text text="Text spätného hlásenia"/></Column>
+        </columns>
+
+        <items>
+          <ColumnListItem>
+            <cells>
+              <Text text="{masterModel>Material}"/>
+              <Text text=""/>
+              <Text text="{masterModel>SDDocument}"/>
+              <Text text="{masterModel>SDDocumentItem}"/>
+              <Text text="{masterModel>Batch}"/>
+              <Text text="{masterModel>StorageLocation}"/>
+              <Text text=""/>
+              <Text text=""/>
+              <Text text=""/>
+              <Text text=""/>
+              <Text text="{masterModel>MatlWrhsStkQtyInMatlBaseUnit}"/>
+              <Text text="{masterModel>MaterialBaseUnit}"/>
+              <Text text=""/>
+              <Text text=""/>
+              <Text text=""/>
+              <Text text=""/>
+              <Text text=""/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </ScrollContainer>
+
+    <endButton>
+      <Button text="Zavrieť" press=".onClose"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,108 @@
+{
+  "name": "zbtp_tts_pp_prijem_k_obj",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "repository": "<Add your repository here>",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^3",
+    "@sap-cloud-sdk/http-client": "^3",
+    "@sap-cloud-sdk/resilience": "^3",
+    "@sap/cds": "^8.9.3",
+    "@sap/cds-odata-v2-adapter-proxy": "^1.9.21",
+    "@sap/xssec": "^4",
+    "express": "^4",
+    "in": "^0.19.0",
+    "passport": "^0.7.0",
+    "project": "^0.1.6"
+  },
+  "devDependencies": {
+    "@cap-js/cds-types": "^0.10.0",
+    "@cap-js/sqlite": "^1",
+    "@sap/cds-dk": "^8",
+    "mbt": "^1.2.29",
+    "rimraf": "^5.0.5"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-zbtpttsppprijemkobj": "cds watch --open zbtpttsppprijemkobj/webapp/index.html?sap-ui-xx-viewCache=false",
+    "undeploy": "cf undeploy zbtp_tts_pp_prijem_k_obj --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1",
+    "watch-project1": "cds watch --open project1/webapp/index.html?sap-ui-xx-viewCache=false",
+    "watch-zbtp_tts_pp_prijem_k_obj_app": "cds watch --open zbtp_tts_pp_prijem_k_obj_app/webapp/index.html?sap-ui-xx-viewCache=false"
+  },
+  "cds": {
+    "requires": {
+      "CE_PURCHASEORDER_0001": {
+        "kind": "odata",
+        "model": "srv/external/CE_PURCHASEORDER_0001",
+        "credentials": {
+          "destination": "S4HC_start",
+          "path": "/sap/opu/odata4/sap/api_purchaseorder_2/srvd_a2x/sap/purchaseorder/0001/"
+        }
+      },
+      "API_MATERIAL_DOCUMENT_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_MATERIAL_DOCUMENT_SRV",
+        "credentials": {
+          "destination": "S4HC_start",
+          "path": "/sap/opu/odata/sap/API_MATERIAL_DOCUMENT_SRV"
+        }
+      },
+      "API_MRP_MATERIALS_SRV_01": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_MRP_MATERIALS_SRV_01",
+        "credentials": {
+          "destination": "S4HC_start",
+          "path": "/sap/opu/odata/sap/API_MRP_MATERIALS_SRV_01"
+        }
+      },
+      "CE_WHSEPHYSICALSTOCKPRODUCTS_0001": {
+        "kind": "odata",
+        "model": "srv/external/CE_WHSEPHYSICALSTOCKPRODUCTS_0001",
+        "credentials": {
+          "destination": "S4HC_start",
+          "path": "/sap/opu/odata4/sap/api_whse_physstockprod/srvd_a2x/sap/whsephysicalstockproducts/0001/"
+        }
+      },
+      "WHSEPHYSICALINVENTORYDOC_0001": {
+        "kind": "odata",
+        "model": "srv/external/WHSEPHYSICALINVENTORYDOC_0001",
+        "credentials": {
+          "destination": "S4HC_start",
+          "path": "/sap/opu/odata4/sap/api_whse_physstockprod/srvd_a2x/sap/whsephysicalstockproducts/0001"
+        }
+      },
+      "WAREHOUSEORDER_0001": {
+        "kind": "odata",
+        "model": "srv/external/WAREHOUSEORDER_0001",
+        "credentials": {
+          "destination": "S4HC_start",
+          "path": "/sap/opu/odata4/sap/api_warehouse_order_task_2/srvd_a2x/sap/warehouseorder/0001/"
+        }
+      },
+      "destinations": true,
+      "HANDLINGUNIT_0001": {
+        "kind": "odata",
+        "model": "srv/external/HANDLINGUNIT_0001",
+        "credentials": {
+          "destination": "S4HC_start",
+          "path": "/sap/opu/odata4/sap/api_handlingunit/srvd_a2x/sap/handlingunit/0001/"
+        }
+      }
+    },
+    "server": {
+      "index": true
+    },
+    "auth": {
+      "[production]": {
+        "strategy": "JWT"
+      },
+      "[development]": {
+        "strategy": "mock"
+      }
+    }
+  }
+}

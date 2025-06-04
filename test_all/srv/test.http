@@ -1,0 +1,45 @@
+GET http://localhost:37373/odata/v4/ProductionOrder?$filter=ManufacturingOrder eq '1000081' and ConfirmationYieldQuantity eq '20.000' and Batch eq '0000000018'
+
+###
+GET http://localhost:37373/odata/v4/MaterialStock?$filter=Material eq '46'
+
+
+###
+POST http://localhost:4004/odata/v4/ProdOrderConfirm
+Content-Type: application/json
+
+
+{
+  "ManufacturingOrder": "100049",
+  "Items": [
+    {
+      "ManufacturingOrder": "100049",
+      "ManufacturingOrderOperation": "0010",
+      "EntryMat": "46",
+      "EntryBatch": "0000000124",
+      "OutMat": "A400027665",
+      "OutBatch": "0000000124",
+      "Quantity": "20"
+    }
+  ]
+}
+
+###
+GET  http://localhost:4004/odata/v4/ProdOrderConfirm
+
+
+
+###
+GET  http://localhost:4004/odata/v4/PurchaseOrderItem
+
+
+###A400027665
+GET  http://localhost:4004/odata/v4/Batch?$filter=Material='A400027665'
+
+###A400027665
+POST  http://localhost:4004/odata/v4/getBatchesForMaterials
+Content-Type: application/json
+
+{
+  "Materials": ["123", "A400027665"]
+}

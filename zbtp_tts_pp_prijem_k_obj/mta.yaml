@@ -1,0 +1,143 @@
+_schema-version: 3.3.0
+ID: zbtp_tts_pp_prijem_k_obj
+description: A simple CAP project.
+version: 1.0.0
+modules:
+- name: my-srv
+  type: nodejs
+  path: gen/srv
+  requires:
+  - name: my-auth
+  - name: my-destination-service
+  provides:
+  - name: srv-api
+    properties:
+      srv-url: ${routes/0/route}
+  parameters:
+    buildpack: nodejs_buildpack
+    readiness-health-check-http-endpoint: /health
+    readiness-health-check-type: http
+    routes:
+    - route: ${space}-my-srv.${default-domain}
+  build-parameters:
+    builder: npm
+- name: my-deployer
+  type: com.sap.application.content
+  path: .
+  requires:
+  - name: my-repo-host
+    parameters:
+      content-target: true
+  build-parameters:
+    build-result: resources
+    requires:
+    - artifacts:
+      - project1.zip
+      name: myapp
+      target-path: resources/
+    - artifacts:
+      - zbtpttsppprijemkobjapp.zip
+      name: zbtpttsppprijemkobjapp
+      target-path: resources/
+- name: myapp
+  type: html5
+  path: app/project1
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+- name: my-app-content
+  type: com.sap.application.content
+  requires:
+  - name: my-auth
+    parameters:
+      service-key:
+        name: my-auth-key
+  - name: my-repo-host
+    parameters:
+      service-key:
+        name: my-repo-host-key
+  - name: my-destination-service
+    parameters:
+      content-target: true
+  parameters:
+    content:
+      instance:
+        destinations:
+        - Name: my-repo-host
+          ServiceInstanceName: my-html5-srv
+          ServiceKeyName: my-repo-host-key
+          sap.cloud.service: my.app
+        - Authentication: OAuth2UserTokenExchange
+          Name: my-auth
+          ServiceInstanceName: my-auth
+          ServiceKeyName: my-auth-key
+          sap.cloud.service: my.app
+        existing_destinations_policy: update
+  build-parameters:
+    no-source: true
+- name: zbtpttsppprijemkobjapp
+  type: html5
+  path: app/zbtp_tts_pp_prijem_k_obj_app
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+resources:
+- name: my-repo-host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: my-html5-srv
+    service-plan: app-host
+- name: my-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      init_data:
+        instance:
+          destinations:
+          - Authentication: NoAuthentication
+            Name: ui5
+            ProxyType: Internet
+            Type: HTTP
+            URL: https://ui5.sap.com
+          - Authentication: NoAuthentication
+            HTML5.DynamicDestination: true
+            HTML5.ForwardAuthToken: true
+            Name: app-dest
+            ProxyType: Internet
+            Type: HTTP
+            URL: https://~{srv-api/srv-url}
+          existing_destinations_policy: update
+      version: 1.0.0
+    service: destination
+    service-name: my-destination-service
+    service-plan: lite
+  requires:
+  - name: srv-api
+- name: my-auth
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      tenant-mode: dedicated
+      xsappname: my-app
+    path: ./xs-security.json
+    service: xsuaa
+    service-plan: application
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+  - builder: custom
+    commands:
+    - npm install
+    - npx cds build --production

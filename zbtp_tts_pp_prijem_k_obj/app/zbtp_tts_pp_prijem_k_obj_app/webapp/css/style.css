@@ -1,0 +1,64 @@
+.inputFont input {
+	font-size: 1.4rem;
+    font-weight: bold;
+}
+.inputLabel {
+	font-size: 1.3rem;
+}
+.sapMBtnInner {
+	font-size: 1.2rem !important;
+} 
+.sapMLIBHighlight {
+    width: 1.375rem!important;
+}
+.sapMListTbl .sapMObjectIdentifierTitle .sapMLnk, .sapMListTbl .sapMObjectIdentifierTitle .sapMText {
+    font-size: 1.2rem!important;
+}
+.sapMInputBaseContentWrapperSuccess {
+    border: none   
+}  
+
+.sapMInputBaseInner {
+	font-size: 1.04rem !important;
+} 
+.sap-phone {
+    -ms-content-zoom-limit-min: 1!important;
+    -ms-content-zoom-limit-max: 1!important;
+    touch-action: none!important;
+ }
+html {
+    -ms-content-zoom-limit-min: 1!important;
+    -ms-content-zoom-limit-max: 1!important;
+    touch-action: none!important;
+ }
+body {
+    touch-action: none!important;
+ }
+ .help-area {  
+    position: absolute;
+    top: 660px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    opacity: 0;  
+}   
+
+.sapMInputBaseContentWrapperSuccess {
+    background-color: #d4edda;
+    border: none   
+} 
+
+.errorMessageText {
+    font-weight: bold;        
+    font-size: 1.4rem; 
+    text-align: center;      
+}
+
+.errorMessageTitle{
+    font-weight: bold;        
+    font-size: 1.0rem; 
+}
+
+.centerBoxWithMargin {
+    margin: 15px; /* Vonkajší okraj HBoxu */
+}

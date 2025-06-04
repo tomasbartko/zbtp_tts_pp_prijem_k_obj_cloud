@@ -1,0 +1,2053 @@
+{
+ "meta": {
+  "creator": "cds-dk 8.9.3"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "API_PROD_ORDER_CONFIRMATION_2_SRV": {
+   "kind": "service",
+   "@cds.external": true,
+   "@m.IsDefaultEntityContainer": "true",
+   "@sap.message.scope.supported": "true",
+   "@sap.supported.formats": "atom json xlsx"
+  },
+  "API_PROD_ORDER_CONFIRMATION_2_SRV.ProdnOrdConfMatlDocItm": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "Material Movements for Confirmation",
+   "elements": {
+    "ConfirmationGroup": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Confirmation Group",
+     "@sap.quickinfo": "Collective ID of Order Confirmations",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "ConfirmationCount": {
+     "key": true,
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Order Confirmation",
+     "@sap.quickinfo": "Identifier of Single Order Confirmation",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "MaterialDocument": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Material Document",
+     "@sap.quickinfo": "Number of Material Document",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "MaterialDocumentItem": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Material Document Item",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "MaterialDocumentYear": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Material Document Year",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "OrderType": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Order Type",
+     "@sap.quickinfo": "Manufacturing Order Type"
+    },
+    "OrderID": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Manufacturing Order",
+     "@sap.quickinfo": "Manufacturing Order ID"
+    },
+    "OrderItem": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Order Item"
+    },
+    "ManufacturingOrderCategory": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Order Category",
+     "@sap.quickinfo": "Manufacturing Order Category"
+    },
+    "Material": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Material",
+     "@sap.quickinfo": "Material Number for Order"
+    },
+    "Plant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Plant"
+    },
+    "Reservation": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Reservation",
+     "@sap.quickinfo": "Number of Reservation/Dependent Requirements"
+    },
+    "ReservationItem": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Reservation Item",
+     "@sap.quickinfo": "Item Number of Reservation / Dependent Requirements"
+    },
+    "StorageLocation": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Storage Location"
+    },
+    "ProductionSupplyArea": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Prodn Supply Area",
+     "@sap.quickinfo": "Production Supply Area"
+    },
+    "Batch": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Batch",
+     "@sap.quickinfo": "Batch Number"
+    },
+    "InventoryValuationType": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Valuation Type",
+     "@sap.quickinfo": "Inventory Valuation Type"
+    },
+    "GoodsMovementType": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Goods Movement Type"
+    },
+    "GoodsMovementReasonCode": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Reason for Movement"
+    },
+    "GoodsMovementRefDocType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Reference Document Type",
+     "@sap.quickinfo": "Goods Movement Reference Document Type"
+    },
+    "InventoryUsabilityCode": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Inventory Usability",
+     "@sap.quickinfo": "Inventory Usability Code"
+    },
+    "InventorySpecialStockType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Special Stock Type",
+     "@sap.quickinfo": "Inventory Special Stock Type"
+    },
+    "SalesOrder": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sales Order"
+    },
+    "SalesOrderItem": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Sales Order Item"
+    },
+    "WBSElementExternalID": {
+     "type": "cds.String",
+     "length": 24,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "WBS Element",
+     "@sap.quickinfo": "Work Breakdown Structure Element (WBS Element) Edited"
+    },
+    "Supplier": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Supplier",
+     "@sap.quickinfo": "Supplier's Account Number"
+    },
+    "Customer": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Customer",
+     "@sap.quickinfo": "Account Number of Customer"
+    },
+    "ReservationIsFinallyIssued": {
+     "type": "cds.Boolean",
+     "@sap.label": "Final-Issue Reservation",
+     "@sap.quickinfo": "Final Issue for Reservation"
+    },
+    "IsCompletelyDelivered": {
+     "type": "cds.Boolean",
+     "@sap.label": "Delivery Completed",
+     "@sap.quickinfo": "&quot;Delivery Completed&quot; Indicator"
+    },
+    "ShelfLifeExpirationDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "SLED/BBD",
+     "@sap.quickinfo": "Shelf Life Expiration or Best-Before Date"
+    },
+    "ManufactureDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Date of Manufacture"
+    },
+    "StorageType": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Storage Type"
+    },
+    "StorageBin": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Storage Bin"
+    },
+    "EWMWarehouse": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Warehouse Number",
+     "@sap.quickinfo": "Warehouse Number/Warehouse Complex"
+    },
+    "EWMStorageBin": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Storage Bin"
+    },
+    "HandlingUnitExternalID": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Handling Unit",
+     "@sap.quickinfo": "External Handling Unit Identification"
+    },
+    "MaterialDocumentItemText": {
+     "type": "cds.String",
+     "length": 50,
+     "@sap.label": "Text",
+     "@sap.quickinfo": "Item Text"
+    },
+    "EntryUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Unit of Entry",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "EntryUnitISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ISO Code",
+     "@sap.quickinfo": "ISO Code for Unit of Measurement"
+    },
+    "EntryUnitSAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code",
+     "@sap.quickinfo": "Unit of Measurement, Internal SAP Code (No Conversion)"
+    },
+    "QuantityInEntryUnit": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "EntryUnit",
+     "@sap.label": "Quantity in Unit of Entry"
+    },
+    "to_ProdnOrderConfBatchCharc": {
+     "type": "cds.Composition",
+     "target": "API_PROD_ORDER_CONFIRMATION_2_SRV.ProdnOrderConfBatchCharc",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    }
+   }
+  },
+  "API_PROD_ORDER_CONFIRMATION_2_SRV.ProdnOrderConfBatchCharc": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "Batch Characteristics for Material Movements",
+   "elements": {
+    "ConfirmationGroup": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Confirmation Group",
+     "@sap.quickinfo": "Collective ID of Order Confirmations",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "ConfirmationCount": {
+     "key": true,
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Order Confirmation",
+     "@sap.quickinfo": "Identifier of Single Order Confirmation",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "MaterialDocument": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Material Document",
+     "@sap.quickinfo": "Number of Material Document",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "MaterialDocumentItem": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Material Document Item",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "MaterialDocumentYear": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Material Document Year",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "Plant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Batch Plant",
+     "@sap.quickinfo": "Plant of a Batch",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "Material": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Material",
+     "@sap.quickinfo": "Material Number",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "Batch": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Batch",
+     "@sap.quickinfo": "Batch Number",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "CharcInternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Characteristic Internal ID",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "Characteristic": {
+     "type": "cds.String",
+     "length": 30,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Characteristic Name"
+    },
+    "CharcValue": {
+     "type": "cds.String",
+     "length": 70,
+     "@sap.label": "Characteristic Value"
+    }
+   }
+  },
+  "API_PROD_ORDER_CONFIRMATION_2_SRV.ProdnOrdConf2": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "Production Order Confirmation",
+   "elements": {
+    "ConfirmationGroup": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Confirmation Group",
+     "@sap.quickinfo": "Collective ID of Order Confirmations",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "ConfirmationCount": {
+     "key": true,
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Order Confirmation",
+     "@sap.quickinfo": "Identifier of Single Order Confirmation",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "OrderID": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Manufacturing Order",
+     "@sap.quickinfo": "Manufacturing Order ID"
+    },
+    "Sequence": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sequence",
+     "@sap.quickinfo": "Manufacturing Order Sequence"
+    },
+    "OrderOperation": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Operation",
+     "@sap.quickinfo": "Manufacturing Order Operation"
+    },
+    "OrderSuboperation": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Suboperation",
+     "@sap.quickinfo": "Manufacturing Order Suboperation"
+    },
+    "OrderType": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Order Type",
+     "@sap.quickinfo": "Manufacturing Order Type"
+    },
+    "OrderOperationInternalID": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Operation Internal ID",
+     "@sap.quickinfo": "Internal Identifier of an Operation or Activity"
+    },
+    "ConfirmationText": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "Confirmation Text"
+    },
+    "Language": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "Language Key"
+    },
+    "Material": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Material",
+     "@sap.quickinfo": "Material Number for Order"
+    },
+    "OrderPlannedTotalQty": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "ProductionUnit",
+     "@sap.label": "Total Quantity",
+     "@sap.quickinfo": "Manufacturing Order Planned Total Quantity"
+    },
+    "ProductionUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Production Unit",
+     "@sap.quickinfo": "Production Unit of Measure",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "FinalConfirmationType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Final Confirmation Type"
+    },
+    "IsFinalConfirmation": {
+     "type": "cds.Boolean",
+     "@sap.label": "Final Confirmation",
+     "@sap.quickinfo": "Activation of Final Confirmation"
+    },
+    "OpenReservationsIsCleared": {
+     "type": "cds.Boolean",
+     "@sap.label": "Clear Open Reservs.",
+     "@sap.quickinfo": "Clear Open Reservations"
+    },
+    "IsReversed": {
+     "type": "cds.Boolean",
+     "@sap.label": "Reversed",
+     "@sap.quickinfo": "Indicator: Document was reversed"
+    },
+    "IsReversal": {
+     "type": "cds.Boolean",
+     "@sap.label": "Is a Cancellation",
+     "@sap.quickinfo": "Confirmation record is a Cancellation"
+    },
+    "APIConfHasNoGoodsMovements": {
+     "type": "cds.Boolean",
+     "@sap.label": "No Goods Movement",
+     "@sap.quickinfo": "Confirmation: No Goods Movement via API"
+    },
+    "OrderConfirmationRecordType": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Record Type",
+     "@sap.quickinfo": "Record Type for Confirmation"
+    },
+    "ConfirmationEntryDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Entry Date",
+     "@sap.quickinfo": "Entry Date of Confirmation"
+    },
+    "ConfirmationEntryTime": {
+     "type": "cds.Time",
+     "@sap.label": "Entry Time",
+     "@sap.quickinfo": "Confirmation Entry Time"
+    },
+    "EnteredByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Entered by User",
+     "@sap.quickinfo": "User who Entered the Confirmation"
+    },
+    "LastChangeDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Last Change",
+     "@sap.quickinfo": "Date of Last Change"
+    },
+    "LastChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Changed By",
+     "@sap.quickinfo": "Name of Person Who Changed Object"
+    },
+    "ConfirmationExternalEntryDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Created on",
+     "@sap.quickinfo": "External date of entry for confirmation"
+    },
+    "ConfirmationExternalEntryTime": {
+     "type": "cds.Time",
+     "@sap.label": "Time",
+     "@sap.quickinfo": "External time of entry for confirmation"
+    },
+    "EnteredByExternalUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Created by",
+     "@sap.quickinfo": "External creator of confirmation"
+    },
+    "ExternalSystemConfirmation": {
+     "type": "cds.UUID",
+     "@sap.label": "External Key",
+     "@sap.quickinfo": "External Key for Confirmation (for example, from PDC System)"
+    },
+    "Plant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Plant"
+    },
+    "WorkCenterTypeCode": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Resource Object Type",
+     "@sap.quickinfo": "Object Type of the Resource"
+    },
+    "WorkCenter": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Work Center"
+    },
+    "CapacityCategoryCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Capacity Category"
+    },
+    "CapacityRequirementSplit": {
+     "type": "cds.Integer",
+     "@odata.Type": "Edm.Byte",
+     "@sap.label": "Split Number",
+     "@sap.quickinfo": "Capacity Split Number"
+    },
+    "ShiftGrouping": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Shift Grouping",
+     "@sap.quickinfo": "Grouping for Shift Definitions and Shift Sequences"
+    },
+    "ShiftDefinition": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Shift Definition"
+    },
+    "Personnel": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Personnel",
+     "@sap.quickinfo": "Personnel Number"
+    },
+    "TimeRecording": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Time Recording",
+     "@sap.quickinfo": "Time Recording ID"
+    },
+    "EmployeeWageType": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Employee Wage Type"
+    },
+    "EmployeeWageGroup": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Employee Wage Group"
+    },
+    "BreakDurationUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Break Time Unit",
+     "@sap.quickinfo": "Unit for a Break Time",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "BreakDurationUnitISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ISO Code",
+     "@sap.quickinfo": "ISO Code for Unit of Measurement"
+    },
+    "BreakDurationUnitSAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code",
+     "@sap.quickinfo": "Unit of Measurement, Internal SAP Code (No Conversion)"
+    },
+    "ConfirmedBreakDuration": {
+     "type": "cds.Decimal",
+     "precision": 9,
+     "scale": 3,
+     "@sap.unit": "BusinessProcessEntryUnit",
+     "@sap.label": "Confirmed Break Time"
+    },
+    "EmployeeSuitability": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Employee Suitability"
+    },
+    "NumberOfEmployees": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 2,
+     "@sap.label": "Number of Employees"
+    },
+    "PostingDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Posting Date"
+    },
+    "ConfirmedExecutionStartDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Confirmed Execution Start Date",
+     "@sap.quickinfo": "Confirmed Start Date of Execution"
+    },
+    "ConfirmedExecutionStartTime": {
+     "type": "cds.Time",
+     "@sap.label": "Confirmed Execution Start Time",
+     "@sap.quickinfo": "Confirmed Start Time of Execution"
+    },
+    "ConfirmedSetupEndDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Confirmed Setup End Date",
+     "@sap.quickinfo": "Confirmed End Date of Setup"
+    },
+    "ConfirmedSetupEndTime": {
+     "type": "cds.Time",
+     "@sap.label": "Confirmed Setup End Time",
+     "@sap.quickinfo": "Confirmed End Time of Setup"
+    },
+    "ConfirmedProcessingStartDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Confirmed Processing Start Date",
+     "@sap.quickinfo": "Confirmed Start Date of Processing"
+    },
+    "ConfirmedProcessingStartTime": {
+     "type": "cds.Time",
+     "@sap.label": "Confirmed Processing Start Time",
+     "@sap.quickinfo": "Confirmed Start Time of Processing"
+    },
+    "ConfirmedProcessingEndDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Confirmed Processing End Date",
+     "@sap.quickinfo": "Confirmed End Date of Processing"
+    },
+    "ConfirmedProcessingEndTime": {
+     "type": "cds.Time",
+     "@sap.label": "Confirmed Processing End Time",
+     "@sap.quickinfo": "Confirmed End Time of Processing"
+    },
+    "ConfirmedTeardownStartDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Confirmed Teardown Start Date",
+     "@sap.quickinfo": "Confirmed Start Date of Teardown"
+    },
+    "ConfirmedTeardownStartTime": {
+     "type": "cds.Time",
+     "@sap.label": "Confirmed Teardown Start Time",
+     "@sap.quickinfo": "Confirmed Start Time of Teardown"
+    },
+    "ConfirmedExecutionEndDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Confirmed Execution End Date",
+     "@sap.quickinfo": "Confirmed End Date of Execution"
+    },
+    "ConfirmedExecutionEndTime": {
+     "type": "cds.Time",
+     "@sap.label": "Confirmed Execution End Time",
+     "@sap.quickinfo": "Confirmed End Time of Execution"
+    },
+    "ConfirmationUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Confirmation Unit",
+     "@sap.quickinfo": "Confirmation Unit of Measure",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "ConfirmationUnitISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ISO Code",
+     "@sap.quickinfo": "ISO Code for Unit of Measurement"
+    },
+    "ConfirmationUnitSAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code",
+     "@sap.quickinfo": "Unit of Measurement, Internal SAP Code (No Conversion)"
+    },
+    "ConfirmationYieldQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "ConfirmationUnit",
+     "@sap.label": "Yield Quantity",
+     "@sap.quickinfo": "Yield to be Confirmed"
+    },
+    "ConfirmationScrapQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "ConfirmationUnit",
+     "@sap.label": "Scrap Quantity",
+     "@sap.quickinfo": "Scrap to Be Confirmed"
+    },
+    "ConfirmationReworkQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "ConfirmationUnit",
+     "@sap.label": "Rework Quantity",
+     "@sap.quickinfo": "Current Confirmation Rework Quantity"
+    },
+    "VarianceReasonCode": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Variance Reason",
+     "@sap.quickinfo": "Reason for Variance"
+    },
+    "OpWorkQuantityUnit1": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Confirmed Work Quantity Unit 1",
+     "@sap.quickinfo": "Unit of Measure for Confirmed Work Quantity 1",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "WorkQuantityUnit1ISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ISO Code",
+     "@sap.quickinfo": "ISO Code for Unit of Measurement"
+    },
+    "WorkQuantityUnit1SAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code",
+     "@sap.quickinfo": "Unit of Measurement, Internal SAP Code (No Conversion)"
+    },
+    "OpConfirmedWorkQuantity1": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "OpWorkQuantityUnit1",
+     "@sap.label": "Confirmed Work Quantity 1",
+     "@sap.quickinfo": "Already Confirmed Work Quantity (Activity) 1"
+    },
+    "NoFurtherOpWorkQuantity1IsExpd": {
+     "type": "cds.Boolean",
+     "@sap.label": "No Remaining Work Quantity 1 Expected",
+     "@sap.quickinfo": "Indicator: No Remaining Work Quantity 1 is Expected"
+    },
+    "OpWorkQuantityUnit2": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Confirmed Work Quantity Unit 2",
+     "@sap.quickinfo": "Unit of Measure for Confirmed Work Quantity 2",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "WorkQuantityUnit2ISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ISO Code",
+     "@sap.quickinfo": "ISO Code for Unit of Measurement"
+    },
+    "WorkQuantityUnit2SAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code",
+     "@sap.quickinfo": "Unit of Measurement, Internal SAP Code (No Conversion)"
+    },
+    "OpConfirmedWorkQuantity2": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "OpWorkQuantityUnit2",
+     "@sap.label": "Confirmed Work Quantity 2",
+     "@sap.quickinfo": "Already Confirmed Work Quantity (Activity) 2"
+    },
+    "NoFurtherOpWorkQuantity2IsExpd": {
+     "type": "cds.Boolean",
+     "@sap.label": "No Remaining Work Quantity 2 Expected",
+     "@sap.quickinfo": "Indicator: No Remaining Work Quantity 2 is Expected"
+    },
+    "OpWorkQuantityUnit3": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Confirmed Work Quantity Unit 3",
+     "@sap.quickinfo": "Unit of Measure for Confirmed Work Quantity 3",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "WorkQuantityUnit3ISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ISO Code",
+     "@sap.quickinfo": "ISO Code for Unit of Measurement"
+    },
+    "WorkQuantityUnit3SAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code",
+     "@sap.quickinfo": "Unit of Measurement, Internal SAP Code (No Conversion)"
+    },
+    "OpConfirmedWorkQuantity3": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "OpWorkQuantityUnit3",
+     "@sap.label": "Confirmed Work Quantity 3",
+     "@sap.quickinfo": "Already Confirmed Work Quantity (Activity) 3"
+    },
+    "NoFurtherOpWorkQuantity3IsExpd": {
+     "type": "cds.Boolean",
+     "@sap.label": "No Remaining Work Quantity 3 Expected",
+     "@sap.quickinfo": "Indicator: No Remaining Work Quantity 3 is Expected"
+    },
+    "OpWorkQuantityUnit4": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Confirmed Work Quantity Unit 4",
+     "@sap.quickinfo": "Unit of Measure for Confirmed Work Quantity 4",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "WorkQuantityUnit4ISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ISO Code",
+     "@sap.quickinfo": "ISO Code for Unit of Measurement"
+    },
+    "WorkQuantityUnit4SAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code",
+     "@sap.quickinfo": "Unit of Measurement, Internal SAP Code (No Conversion)"
+    },
+    "OpConfirmedWorkQuantity4": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "OpWorkQuantityUnit4",
+     "@sap.label": "Confirmed Work Quantity 4",
+     "@sap.quickinfo": "Already Confirmed Work Quantity (Activity) 4"
+    },
+    "NoFurtherOpWorkQuantity4IsExpd": {
+     "type": "cds.Boolean",
+     "@sap.label": "No Remaining Work Quantity 4 Expected",
+     "@sap.quickinfo": "Indicator: No Remaining Work Quantity 4 is Expected"
+    },
+    "OpWorkQuantityUnit5": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Confirmed Work Quantity Unit 5",
+     "@sap.quickinfo": "Unit of Measure for Confirmed Work Quantity 5",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "WorkQuantityUnit5ISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ISO Code",
+     "@sap.quickinfo": "ISO Code for Unit of Measurement"
+    },
+    "WorkQuantityUnit5SAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code",
+     "@sap.quickinfo": "Unit of Measurement, Internal SAP Code (No Conversion)"
+    },
+    "OpConfirmedWorkQuantity5": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "OpWorkQuantityUnit5",
+     "@sap.label": "Confirmed Work Quantity 5",
+     "@sap.quickinfo": "Already Confirmed Work Quantity (Activity) 5"
+    },
+    "NoFurtherOpWorkQuantity5IsExpd": {
+     "type": "cds.Boolean",
+     "@sap.label": "No Remaining Work Quantity 5 Expected",
+     "@sap.quickinfo": "Indicator: No Remaining Work Quantity 5 is Expected"
+    },
+    "OpWorkQuantityUnit6": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Confirmed Work Quantity Unit 6",
+     "@sap.quickinfo": "Unit of Measure for Confirmed Work Quantity 6",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "WorkQuantityUnit6ISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ISO Code",
+     "@sap.quickinfo": "ISO Code for Unit of Measurement"
+    },
+    "WorkQuantityUnit6SAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code",
+     "@sap.quickinfo": "Unit of Measurement, Internal SAP Code (No Conversion)"
+    },
+    "OpConfirmedWorkQuantity6": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "OpWorkQuantityUnit6",
+     "@sap.label": "Confirmed Work Quantity 6",
+     "@sap.quickinfo": "Already Confirmed Work Quantity (Activity) 6"
+    },
+    "NoFurtherOpWorkQuantity6IsExpd": {
+     "type": "cds.Boolean",
+     "@sap.label": "No Remaining Work Quantity 6 Expected",
+     "@sap.quickinfo": "Indicator: No Remaining Work Quantity 6 is Expected"
+    },
+    "BusinessProcessEntryUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Process Unit",
+     "@sap.quickinfo": "Unit of Measure for Business Process Quantity",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "BusProcessEntrUnitISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ISO Code",
+     "@sap.quickinfo": "ISO Code for Unit of Measurement"
+    },
+    "BusProcessEntryUnitSAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code",
+     "@sap.quickinfo": "Unit of Measurement, Internal SAP Code (No Conversion)"
+    },
+    "BusinessProcessConfirmedQty": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BusinessProcessEntryUnit",
+     "@sap.label": "Process Quantity",
+     "@sap.quickinfo": "Current Quantity for Business Process"
+    },
+    "NoFurtherBusinessProcQtyIsExpd": {
+     "type": "cds.Boolean",
+     "@sap.label": "No Remaining Act.",
+     "@sap.quickinfo": "No Remaining Quantity Expected for Business Process"
+    },
+    "to_ProdnOrdConfMatlDocItm": {
+     "type": "cds.Composition",
+     "target": "API_PROD_ORDER_CONFIRMATION_2_SRV.ProdnOrdConfMatlDocItm",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    }
+   },
+   "actions": {
+    "CancelProdnOrdConf": {
+     "kind": "action",
+     "params": {
+      "PostingDate": {
+       "type": "cds.Date",
+       "@sap.label": "Posting Date",
+       "@sap.display.format": "Date"
+      },
+      "ConfirmationText": {
+       "type": "cds.String",
+       "length": 40,
+       "@sap.label": "Confirmation Text"
+      },
+      "ExternalSystemConfirmation": {
+       "type": "cds.UUID",
+       "@sap.label": "External Key"
+      }
+     },
+     "returns": {
+      "type": "API_PROD_ORDER_CONFIRMATION_2_SRV.ProdnOrdConf2"
+     }
+    }
+   }
+  },
+  "API_PROD_ORDER_CONFIRMATION_2_SRV.AProductionorderconf2": {
+   "kind": "type",
+   "@cds.external": true,
+   "elements": {
+    "APIConfHasNoGoodsMovements": {
+     "type": "cds.Boolean",
+     "@sap.label": "No Goods Movement"
+    },
+    "BreakDurationUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Break Time Unit",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "BreakDurationUnitISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ISO Code"
+    },
+    "BreakDurationUnitSAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code"
+    },
+    "BusinessProcessConfirmedQty": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BusinessProcessEntryUnit",
+     "@sap.label": "Process Quantity"
+    },
+    "BusinessProcessEntryUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Process Unit",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "BusProcessEntrUnitISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ISO Code"
+    },
+    "BusProcessEntryUnitSAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code"
+    },
+    "CapacityCategoryCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Capacity Category"
+    },
+    "CapacityRequirementSplit": {
+     "type": "cds.Integer",
+     "@odata.Type": "Edm.Byte",
+     "@sap.label": "Split Number"
+    },
+    "ConfirmationCount": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.label": "Order Confirmation"
+    },
+    "ConfirmationEntryDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Entry Date"
+    },
+    "ConfirmationEntryTime": {
+     "type": "cds.Time",
+     "@sap.label": "Entry Time"
+    },
+    "ConfirmationExternalEntryDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Created on"
+    },
+    "ConfirmationExternalEntryTime": {
+     "type": "cds.Time",
+     "@sap.label": "Time"
+    },
+    "ConfirmationGroup": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Confirmation Group"
+    },
+    "ConfirmationReworkQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "ConfirmationUnit",
+     "@sap.label": "Rework Quantity"
+    },
+    "ConfirmationScrapQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "ConfirmationUnit",
+     "@sap.label": "Scrap Quantity"
+    },
+    "ConfirmationText": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "Confirmation Text"
+    },
+    "ConfirmationUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Confirmation Unit",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "ConfirmationUnitISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ISO Code"
+    },
+    "ConfirmationUnitSAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code"
+    },
+    "ConfirmationYieldQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "ConfirmationUnit",
+     "@sap.label": "Yield Quantity"
+    },
+    "ConfirmedBreakDuration": {
+     "type": "cds.Decimal",
+     "precision": 9,
+     "scale": 3,
+     "@sap.unit": "BusinessProcessEntryUnit",
+     "@sap.label": "Confirmed Break Time"
+    },
+    "ConfirmedExecutionEndDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Confirmed Execution End Date"
+    },
+    "ConfirmedExecutionEndTime": {
+     "type": "cds.Time",
+     "@sap.label": "Confirmed Execution End Time"
+    },
+    "ConfirmedExecutionStartDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Confirmed Execution Start Date"
+    },
+    "ConfirmedExecutionStartTime": {
+     "type": "cds.Time",
+     "@sap.label": "Confirmed Execution Start Time"
+    },
+    "ConfirmedProcessingEndDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Confirmed Processing End Date"
+    },
+    "ConfirmedProcessingEndTime": {
+     "type": "cds.Time",
+     "@sap.label": "Confirmed Processing End Time"
+    },
+    "ConfirmedProcessingStartDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Confirmed Processing Start Date"
+    },
+    "ConfirmedProcessingStartTime": {
+     "type": "cds.Time",
+     "@sap.label": "Confirmed Processing Start Time"
+    },
+    "ConfirmedSetupEndDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Confirmed Setup End Date"
+    },
+    "ConfirmedSetupEndTime": {
+     "type": "cds.Time",
+     "@sap.label": "Confirmed Setup End Time"
+    },
+    "ConfirmedTeardownStartDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Confirmed Teardown Start Date"
+    },
+    "ConfirmedTeardownStartTime": {
+     "type": "cds.Time",
+     "@sap.label": "Confirmed Teardown Start Time"
+    },
+    "EmployeeSuitability": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "Employee Suitability"
+    },
+    "EmployeeWageGroup": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Employee Wage Group"
+    },
+    "EmployeeWageType": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Employee Wage Type"
+    },
+    "EnteredByExternalUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.label": "Created by"
+    },
+    "EnteredByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.label": "Entered by User"
+    },
+    "ExternalSystemConfirmation": {
+     "type": "cds.UUID",
+     "@sap.label": "External Key"
+    },
+    "FinalConfirmationType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.label": "Final Confirmation Type"
+    },
+    "IsFinalConfirmation": {
+     "type": "cds.Boolean",
+     "@sap.label": "Final Confirmation"
+    },
+    "IsReversal": {
+     "type": "cds.Boolean",
+     "@sap.label": "Is a Cancellation"
+    },
+    "IsReversed": {
+     "type": "cds.Boolean",
+     "@sap.label": "Reversed"
+    },
+    "Language": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "Language Key"
+    },
+    "LastChangeDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Last Change"
+    },
+    "LastChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.label": "Changed By"
+    },
+    "Material": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "Material"
+    },
+    "NoFurtherBusinessProcQtyIsExpd": {
+     "type": "cds.Boolean",
+     "@sap.label": "No Remaining Act."
+    },
+    "NoFurtherOpWorkQuantity1IsExpd": {
+     "type": "cds.Boolean",
+     "@sap.label": "No Remaining Work Quantity 1 Expected"
+    },
+    "NoFurtherOpWorkQuantity2IsExpd": {
+     "type": "cds.Boolean",
+     "@sap.label": "No Remaining Work Quantity 2 Expected"
+    },
+    "NoFurtherOpWorkQuantity3IsExpd": {
+     "type": "cds.Boolean",
+     "@sap.label": "No Remaining Work Quantity 3 Expected"
+    },
+    "NoFurtherOpWorkQuantity4IsExpd": {
+     "type": "cds.Boolean",
+     "@sap.label": "No Remaining Work Quantity 4 Expected"
+    },
+    "NoFurtherOpWorkQuantity5IsExpd": {
+     "type": "cds.Boolean",
+     "@sap.label": "No Remaining Work Quantity 5 Expected"
+    },
+    "NoFurtherOpWorkQuantity6IsExpd": {
+     "type": "cds.Boolean",
+     "@sap.label": "No Remaining Work Quantity 6 Expected"
+    },
+    "NumberOfEmployees": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 2,
+     "@sap.label": "Number of Employees"
+    },
+    "OpConfirmedWorkQuantity1": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "OpWorkQuantityUnit1",
+     "@sap.label": "Confirmed Work Quantity 1"
+    },
+    "OpConfirmedWorkQuantity2": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "OpWorkQuantityUnit2",
+     "@sap.label": "Confirmed Work Quantity 2"
+    },
+    "OpConfirmedWorkQuantity3": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "OpWorkQuantityUnit3",
+     "@sap.label": "Confirmed Work Quantity 3"
+    },
+    "OpConfirmedWorkQuantity4": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "OpWorkQuantityUnit4",
+     "@sap.label": "Confirmed Work Quantity 4"
+    },
+    "OpConfirmedWorkQuantity5": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "OpWorkQuantityUnit5",
+     "@sap.label": "Confirmed Work Quantity 5"
+    },
+    "OpConfirmedWorkQuantity6": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "OpWorkQuantityUnit6",
+     "@sap.label": "Confirmed Work Quantity 6"
+    },
+    "OpenReservationsIsCleared": {
+     "type": "cds.Boolean",
+     "@sap.label": "Clear Open Reservs."
+    },
+    "OpWorkQuantityUnit1": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Confirmed Work Quantity Unit 1",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "OpWorkQuantityUnit2": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Confirmed Work Quantity Unit 2",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "OpWorkQuantityUnit3": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Confirmed Work Quantity Unit 3",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "OpWorkQuantityUnit4": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Confirmed Work Quantity Unit 4",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "OpWorkQuantityUnit5": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Confirmed Work Quantity Unit 5",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "OpWorkQuantityUnit6": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Confirmed Work Quantity Unit 6",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "OrderConfirmationRecordType": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Record Type"
+    },
+    "OrderID": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.label": "Manufacturing Order"
+    },
+    "OrderOperation": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Operation"
+    },
+    "OrderOperationInternalID": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.label": "Operation Internal ID"
+    },
+    "OrderPlannedTotalQty": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "ProductionUnit",
+     "@sap.label": "Total Quantity"
+    },
+    "OrderSuboperation": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Suboperation"
+    },
+    "OrderType": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Order Type"
+    },
+    "Personnel": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.label": "Personnel"
+    },
+    "Plant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Plant"
+    },
+    "PostingDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Posting Date"
+    },
+    "ProductionUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Production Unit",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "Sequence": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.label": "Sequence"
+    },
+    "ShiftDefinition": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Shift Definition"
+    },
+    "ShiftGrouping": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "Shift Grouping"
+    },
+    "TimeRecording": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.label": "Time Recording"
+    },
+    "VarianceReasonCode": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Variance Reason"
+    },
+    "WorkCenter": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.label": "Work Center"
+    },
+    "WorkCenterTypeCode": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "Resource Object Type"
+    },
+    "WorkQuantityUnit1ISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ISO Code"
+    },
+    "WorkQuantityUnit1SAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code"
+    },
+    "WorkQuantityUnit2ISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ISO Code"
+    },
+    "WorkQuantityUnit2SAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code"
+    },
+    "WorkQuantityUnit3ISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ISO Code"
+    },
+    "WorkQuantityUnit3SAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code"
+    },
+    "WorkQuantityUnit4ISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ISO Code"
+    },
+    "WorkQuantityUnit4SAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code"
+    },
+    "WorkQuantityUnit5ISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ISO Code"
+    },
+    "WorkQuantityUnit5SAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code"
+    },
+    "WorkQuantityUnit6ISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ISO Code"
+    },
+    "WorkQuantityUnit6SAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code"
+    }
+   }
+  },
+  "API_PROD_ORDER_CONFIRMATION_2_SRV.AProdnordconfmatldocitem": {
+   "kind": "type",
+   "@cds.external": true,
+   "elements": {
+    "Batch": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Batch"
+    },
+    "ConfirmationCount": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.label": "Order Confirmation"
+    },
+    "ConfirmationGroup": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Confirmation Group"
+    },
+    "Customer": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Customer"
+    },
+    "EntryUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Unit of Entry",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "EntryUnitISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ISO Code"
+    },
+    "EntryUnitSAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code"
+    },
+    "EWMStorageBin": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.label": "Storage Bin"
+    },
+    "EWMWarehouse": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Warehouse Number"
+    },
+    "GoodsMovementReasonCode": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Reason for Movement"
+    },
+    "GoodsMovementRefDocType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.label": "Reference Document Type"
+    },
+    "GoodsMovementType": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Goods Movement Type"
+    },
+    "HandlingUnitExternalID": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Handling Unit"
+    },
+    "InventorySpecialStockType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.label": "Special Stock Type"
+    },
+    "InventoryUsabilityCode": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.label": "Inventory Usability"
+    },
+    "InventoryValuationType": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Valuation Type"
+    },
+    "IsCompletelyDelivered": {
+     "type": "cds.Boolean",
+     "@sap.label": "Delivery Completed"
+    },
+    "ManufactureDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Date of Manufacture"
+    },
+    "ManufacturingOrderCategory": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "Order Category"
+    },
+    "Material": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "Material"
+    },
+    "MaterialDocument": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Material Document"
+    },
+    "MaterialDocumentItem": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Material Document Item"
+    },
+    "MaterialDocumentItemText": {
+     "type": "cds.String",
+     "length": 50,
+     "@sap.label": "Text"
+    },
+    "MaterialDocumentYear": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Material Document Year"
+    },
+    "OrderID": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.label": "Manufacturing Order"
+    },
+    "OrderItem": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Order Item"
+    },
+    "OrderType": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Order Type"
+    },
+    "Plant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Plant"
+    },
+    "ProductionSupplyArea": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Prodn Supply Area"
+    },
+    "QuantityInEntryUnit": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "EntryUnit",
+     "@sap.label": "Quantity in Unit of Entry"
+    },
+    "Reservation": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Reservation"
+    },
+    "ReservationIsFinallyIssued": {
+     "type": "cds.Boolean",
+     "@sap.label": "Final-Issue Reservation"
+    },
+    "ReservationItem": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Reservation Item"
+    },
+    "SalesOrder": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Sales Order"
+    },
+    "SalesOrderItem": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.label": "Sales Order Item"
+    },
+    "ShelfLifeExpirationDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "SLED/BBD"
+    },
+    "StorageBin": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Storage Bin"
+    },
+    "StorageLocation": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Storage Location"
+    },
+    "StorageType": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Storage Type"
+    },
+    "Supplier": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Supplier"
+    },
+    "WBSElementExternalID": {
+     "type": "cds.String",
+     "length": 24,
+     "@sap.label": "WBS Element"
+    }
+   }
+  },
+  "API_PROD_ORDER_CONFIRMATION_2_SRV.GetConfProposal": {
+   "kind": "action",
+   "@cds.external": true,
+   "params": {
+    "ConfirmationGroup": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Confirmation Group"
+    },
+    "OrderID": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.label": "Manufacturing Order"
+    },
+    "OrderOperation": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Operation or Phase"
+    },
+    "Sequence": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.label": "Sequence"
+    },
+    "OrderSuboperation": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Suboperation or Secondary Resource"
+    },
+    "OrderConfirmationRecordType": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Record Type"
+    },
+    "ConfirmationUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Display Unit/Measure"
+    },
+    "ConfirmationUnitISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ISO Code"
+    },
+    "ConfirmationUnitSAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code"
+    },
+    "ConfirmationYieldQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "Yield Quantity",
+     "@sap.unit": "ConfirmationUnit"
+    },
+    "ConfirmationScrapQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "Scrap Quantity",
+     "@sap.unit": "ConfirmationUnit"
+    },
+    "ConfirmationReworkQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "Rework Quantity",
+     "@sap.unit": "ConfirmationUnit"
+    },
+    "QuantityIsToBeProposed": {
+     "type": "cds.Boolean",
+     "@sap.label": "Propose Quantities"
+    },
+    "ActivityIsToBeProposed": {
+     "type": "cds.Boolean",
+     "@sap.label": "Propose Activities"
+    },
+    "DateAndTimeIsToBeProposed": {
+     "type": "cds.Boolean",
+     "@sap.label": "Propose Dates"
+    },
+    "PersonnelIsToBeProposed": {
+     "type": "cds.Boolean",
+     "@sap.label": "Propose Personnel"
+    }
+   },
+   "returns": {
+    "type": "API_PROD_ORDER_CONFIRMATION_2_SRV.AProductionorderconf2"
+   }
+  },
+  "API_PROD_ORDER_CONFIRMATION_2_SRV.GetGdsMvtProposal": {
+   "kind": "action",
+   "@cds.external": true,
+   "params": {
+    "ConfirmationGroup": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Confirmation Group"
+    },
+    "OrderID": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.label": "Manufacturing Order"
+    },
+    "OrderOperation": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Operation or Phase"
+    },
+    "Sequence": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.label": "Sequence"
+    },
+    "OrderSuboperation": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Suboperation or Secondary Resource"
+    },
+    "OrderConfirmationRecordType": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Record Type"
+    },
+    "ConfirmationUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Display Unit/Measure"
+    },
+    "ConfirmationUnitISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ISO Code"
+    },
+    "ConfirmationUnitSAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal SAP Code"
+    },
+    "ConfirmationYieldQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "Yield Quantity",
+     "@sap.unit": "ConfirmationUnit"
+    },
+    "ConfirmationScrapQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "Scrap Quantity",
+     "@sap.unit": "ConfirmationUnit"
+    },
+    "ConfirmationReworkQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "Rework Quantity",
+     "@sap.unit": "ConfirmationUnit"
+    },
+    "QuantityIsToBeProposed": {
+     "type": "cds.Boolean",
+     "@sap.label": "Propose Quantities"
+    },
+    "ActivityIsToBeProposed": {
+     "type": "cds.Boolean",
+     "@sap.label": "Propose Activities"
+    },
+    "DateAndTimeIsToBeProposed": {
+     "type": "cds.Boolean",
+     "@sap.label": "Propose Dates"
+    },
+    "PersonnelIsToBeProposed": {
+     "type": "cds.Boolean",
+     "@sap.label": "Propose Personnel"
+    }
+   },
+   "returns": {
+    "items": {
+     "type": "API_PROD_ORDER_CONFIRMATION_2_SRV.AProdnordconfmatldocitem"
+    }
+   }
+  }
+ }
+}

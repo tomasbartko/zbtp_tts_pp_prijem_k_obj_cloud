@@ -1,0 +1,10 @@
+{
+    "folders": [
+        {
+            "path": "zbtp_tts_pp_prijem_k_obj"
+        }
+    ],
+    "settings": {
+        "SAP HANA Database Explorer.UseObjectsDefinitionForSqlGeneration.RetentionTime": 7
+    }
+}

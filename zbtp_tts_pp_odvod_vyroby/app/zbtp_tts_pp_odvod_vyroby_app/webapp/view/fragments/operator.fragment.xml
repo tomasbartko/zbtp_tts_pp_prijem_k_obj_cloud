@@ -1,0 +1,51 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core">
+  <Dialog
+    id="operatorDialog"
+    title="Obsluha rezacieho pracoviska"
+    draggable="true"
+    resizable="true"
+    contentWidth="20%"
+    contentHeight="25%"
+    afterClose=".onCloseOperatorDialog">
+
+    <VBox class="sapUiSmallMargin" renderType="Bare">
+      <!-- Pole: Stroj -->
+      <Label text="Stroj" labelFor="inputMachine" />
+      <Input id="inputMachine"
+             value="{masterModel>/Operator/Machine}"
+             showValueHelp="true"
+             valueHelpRequest=".onValueHelpMachine"
+             required="true" />
+
+      <!-- Pole: Číslo zmeny -->
+      <Label text="Číslo zmeny" labelFor="inputShiftChange" />
+      <Input id="inputShiftChange"
+             value="{masterModel>/Operator/ShiftChange}"
+             showValueHelp="true"
+             valueHelpRequest=".onValueHelpShiftChange" 
+             required="true"/>
+
+      <!-- Pole: Okruh pracovníkov -->
+      <Label text="Okruh pracovníkov" labelFor="inputRangeWorkers" />
+      <Input id="inputRangeWorkers"
+             value="{masterModel>/Operator/RangeWorkers}"
+             showValueHelp="true"
+             valueHelpRequest=".onValueHelpRangeWorkers"
+             required="true" />
+
+      <!-- Pole: ID operátora -->
+      <Label text="ID operátora" labelFor="inputOperator" />
+      <Input id="inputOperator"
+             value="{masterModel>/Operator/OperatorID}"
+             showValueHelp="true"
+             valueHelpRequest=".onValueHelpOperator"
+             required="true" />
+    </VBox>
+    <beginButton>
+       <Button text="Potvrdiť" press=".onConfirm"/>
+    </beginButton>
+    <endButton>
+      <Button text="Zavrieť" press=".onClose"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

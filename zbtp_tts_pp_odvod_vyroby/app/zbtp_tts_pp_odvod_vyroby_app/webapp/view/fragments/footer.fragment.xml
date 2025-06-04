@@ -1,0 +1,29 @@
+ 
+<core:FragmentDefinition xmlns="sap.m" xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core">
+ <Bar design="Footer">
+    <contentLeft>
+      <HBox alignItems="Center" justifyContent="Start" width="100%" renderType="Bare">
+        <items>
+          <Label text="Hmotnosť odpadu" labelFor="inputGarbageQuan" class="sapUiSmallMarginEnd" />
+          <Input id="inputGarbageQuan" width="10%" />
+
+          <Label text="Zvyšková hmotnosť" labelFor="inputRestQuan" class="sapUiSmallMarginBegin sapUiSmallMarginEnd" />
+          <Input id="inputRestQuan" width="10%" />
+
+          <Label text="KG" class="sapUiSmallMarginBegin sapUiSmallMarginEnd" />
+          <Text text=" " width="20px" />
+
+          <ToggleButton id="btnProdOrdConf" text="Rozrezať" press=".onClickCreateProdOrdConf" />
+          <Text text=" " width="20px" />
+
+          <Text text="Neúčtovať výkony" />
+          <CheckBox id="chkNoPost" />
+
+          <!-- Tlačidlo na pravý okraj -->
+          <ToolbarSpacer />
+          <Button icon="sap-icon://message-popup" id="messageButton" press=".onMessagePopoverPress" />
+        </items>
+      </HBox>
+    </contentLeft>
+  </Bar>
+  </core:FragmentDefinition>

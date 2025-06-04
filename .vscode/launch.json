@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "command": "cds watch",
+      "name": "Debbug",
+      "request": "launch",
+      "type": "node-terminal",
+      "cwd": "${workspaceFolder}//zbtp_tts_pp_odvod_vyroby"
+    }
+  ]
+}

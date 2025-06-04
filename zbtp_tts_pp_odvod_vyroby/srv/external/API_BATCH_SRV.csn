@@ -1,0 +1,626 @@
+{
+ "meta": {
+  "creator": "cds-dk 8.9.3"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "API_BATCH_SRV": {
+   "kind": "service",
+   "@cds.external": true,
+   "@m.IsDefaultEntityContainer": "true",
+   "@sap.message.scope.supported": "true",
+   "@sap.supported.formats": "atom json xlsx"
+  },
+  "API_BATCH_SRV.Batch": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "Batches",
+   "elements": {
+    "Material": {
+     "key": true,
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Material",
+     "@sap.quickinfo": "Material Number",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "BatchIdentifyingPlant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Plant",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "Batch": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Batch",
+     "@sap.quickinfo": "Batch Number",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "BatchIsMarkedForDeletion": {
+     "type": "cds.Boolean",
+     "@sap.label": "Batch Deletion Flag",
+     "@sap.quickinfo": "Deletion Flag for All Data in a Batch"
+    },
+    "MatlBatchIsInRstrcdUseStock": {
+     "type": "cds.Boolean",
+     "@sap.label": "Batch Restricted",
+     "@sap.quickinfo": "Batch in Restricted-Use Stock"
+    },
+    "Supplier": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Supplier",
+     "@sap.quickinfo": "Supplier's Account Number"
+    },
+    "BatchBySupplier": {
+     "type": "cds.String",
+     "length": 15,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Supplier Batch",
+     "@sap.quickinfo": "Supplier Batch Number"
+    },
+    "CountryOfOrigin": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Cntry/Reg of Origin",
+     "@sap.quickinfo": "Country/Region of Origin of Material (Non-Preferential Ori.)"
+    },
+    "RegionOfOrigin": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Region of Origin",
+     "@sap.quickinfo": "Region of Origin of Material (Non-Preferential Origin)"
+    },
+    "MatlBatchAvailabilityDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Available from",
+     "@sap.quickinfo": "Availability date"
+    },
+    "ShelfLifeExpirationDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "SLED/BBD",
+     "@sap.quickinfo": "Shelf Life Expiration or Best-Before Date"
+    },
+    "ManufactureDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Date of Manufacture"
+    },
+    "FreeDefinedDate1": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Date for Free Use 1"
+    },
+    "FreeDefinedDate2": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Date for Free Use 2"
+    },
+    "FreeDefinedDate3": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Date for Free Use 3"
+    },
+    "FreeDefinedDate4": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Date for Free Use 4"
+    },
+    "FreeDefinedDate5": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Date for Free Use 5"
+    },
+    "FreeDefinedDate6": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Date for Free Use 6"
+    },
+    "CreationDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@odata.Precision": 7,
+     "@sap.label": "Created On",
+     "@sap.quickinfo": "Created On Timestamp",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "LastChangeDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@odata.Precision": 7,
+     "@sap.label": "Last Change",
+     "@sap.quickinfo": "Last Change Timestamp",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "BatchExtWhseMgmtInternalId": {
+     "type": "cds.UUID",
+     "@sap.label": "Batch ID",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "to_BatchCharc": {
+     "type": "cds.Composition",
+     "target": "API_BATCH_SRV.BatchCharc",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "to_BatchClass": {
+     "type": "cds.Composition",
+     "target": "API_BATCH_SRV.BatchClass",
+     "keys": []
+    },
+    "to_BatchPlant": {
+     "type": "cds.Composition",
+     "target": "API_BATCH_SRV.BatchPlant",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "to_BatchText": {
+     "type": "cds.Composition",
+     "target": "API_BATCH_SRV.BatchText",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    }
+   }
+  },
+  "API_BATCH_SRV.BatchCharc": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "Batch Characteristics",
+   "elements": {
+    "Material": {
+     "key": true,
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Material",
+     "@sap.quickinfo": "Material Number",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "BatchIdentifyingPlant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Plant",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "Batch": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Batch",
+     "@sap.quickinfo": "Batch Number",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "CharcInternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Characteristic Internal ID",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "LastChangeDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@odata.Precision": 7,
+     "@sap.label": "Last Change",
+     "@sap.quickinfo": "Last Change Timestamp"
+    },
+    "to_Batch": {
+     "type": "cds.Association",
+     "target": "API_BATCH_SRV.Batch",
+     "keys": []
+    },
+    "to_BatchCharcValue": {
+     "type": "cds.Composition",
+     "target": "API_BATCH_SRV.BatchCharcValue",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    }
+   }
+  },
+  "API_BATCH_SRV.BatchCharcValue": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.content.version": "1",
+   "@sap.label": "Batch Characteristics Valuation",
+   "elements": {
+    "Material": {
+     "key": true,
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Material",
+     "@sap.quickinfo": "Material Number",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "BatchIdentifyingPlant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Plant",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "Batch": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Batch",
+     "@sap.quickinfo": "Batch Number",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "CharcInternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Characteristic Internal ID",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "CharcValuePositionNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Counter",
+     "@sap.quickinfo": "Characteristic value counter",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "CharcValueDependency": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Code",
+     "@sap.quickinfo": "Code for value dependency"
+    },
+    "CharcValue": {
+     "type": "cds.String",
+     "length": 70,
+     "@sap.label": "Characteristic Value"
+    },
+    "CharcFromNumericValue": {
+     "type": "cds.Double",
+     "@sap.label": "Value from",
+     "@sap.quickinfo": "Internal floating point from"
+    },
+    "CharcFromNumericValueUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal UoM",
+     "@sap.quickinfo": "Unit of Measurement",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "CharcToNumericValue": {
+     "type": "cds.Double",
+     "@sap.label": "Value to",
+     "@sap.quickinfo": "Internal floating point value to"
+    },
+    "CharcToNumericValueUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Internal UoM",
+     "@sap.quickinfo": "Unit of Measurement",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "CharcFromDecimalValue": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "@sap.label": "LowrBndry Nmrc",
+     "@sap.quickinfo": "Lower Boundary for Numeric Field"
+    },
+    "CharcToDecimalValue": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "@sap.label": "UprBndry Nmrc",
+     "@sap.quickinfo": "Upper Boundary for Numeric Field"
+    },
+    "CharcFromAmount": {
+     "type": "cds.Decimal",
+     "precision": 23,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.variable.scale": "true",
+     "@sap.label": "LowrBndry Crcy",
+     "@sap.quickinfo": "Lower Boundary for Currency Field"
+    },
+    "CharcToAmount": {
+     "type": "cds.Decimal",
+     "precision": 23,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.variable.scale": "true",
+     "@sap.label": "UprBndry Crcy",
+     "@sap.quickinfo": "Upper Boundary for Currency Field"
+    },
+    "Currency": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Currency",
+     "@sap.quickinfo": "Currency Key",
+     "@sap.semantics": "currency-code"
+    },
+    "CharcFromDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "LowrBndry Date",
+     "@sap.quickinfo": "Lower Boundary for Date-Interval"
+    },
+    "CharcToDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "UprBndry Date",
+     "@sap.quickinfo": "Upper Boundary for Date-Interval"
+    },
+    "CharcFromTime": {
+     "type": "cds.Time",
+     "@sap.label": "LowrBndry Time",
+     "@sap.quickinfo": "Lower Boundary for Time-Interval"
+    },
+    "CharcToTime": {
+     "type": "cds.Time",
+     "@sap.label": "UprBndry Time",
+     "@sap.quickinfo": "Upper Boundary for Time-Interval"
+    },
+    "CharacteristicAuthor": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Author",
+     "@sap.quickinfo": "Classification: Author",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "LastChangeDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@odata.Precision": 7,
+     "@sap.label": "Last Change",
+     "@sap.quickinfo": "Last Change Timestamp",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "to_BatchCharc": {
+     "type": "cds.Association",
+     "target": "API_BATCH_SRV.BatchCharc",
+     "keys": []
+    }
+   }
+  },
+  "API_BATCH_SRV.BatchClass": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.updatable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "Batch Class Assignments",
+   "elements": {
+    "Material": {
+     "key": true,
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Material",
+     "@sap.quickinfo": "Material Number",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "BatchIdentifyingPlant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Plant",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "Batch": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Batch",
+     "@sap.quickinfo": "Batch Number",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "ClassInternalID": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Internal class no.",
+     "@sap.quickinfo": "Internal Class Number"
+    },
+    "LastChangeDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@odata.Precision": 7,
+     "@sap.label": "Last Change",
+     "@sap.quickinfo": "Last Change Timestamp",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "to_Batch": {
+     "type": "cds.Association",
+     "target": "API_BATCH_SRV.Batch",
+     "keys": []
+    }
+   }
+  },
+  "API_BATCH_SRV.BatchPlant": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "Plant-specific Batch Information",
+   "elements": {
+    "Material": {
+     "key": true,
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Material",
+     "@sap.quickinfo": "Material Number",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "Batch": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Batch",
+     "@sap.quickinfo": "Batch Number",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "Plant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Plant",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "BatchIdentifyingPlant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Plant",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InventoryValuationType": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Valuation Type"
+    },
+    "LastChangeDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@odata.Precision": 7,
+     "@sap.label": "Last Change",
+     "@sap.quickinfo": "Last Change Timestamp",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "to_Batch": {
+     "type": "cds.Association",
+     "target": "API_BATCH_SRV.Batch",
+     "keys": []
+    }
+   }
+  },
+  "API_BATCH_SRV.BatchText": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "Batch Texts",
+   "elements": {
+    "Material": {
+     "key": true,
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Material",
+     "@sap.quickinfo": "Material Number",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "BatchIdentifyingPlant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Plant",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "Batch": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Batch",
+     "@sap.quickinfo": "Batch Number",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "Language": {
+     "key": true,
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "Language Key",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "BatchDescription": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "Batch Description"
+    },
+    "to_Batch": {
+     "type": "cds.Association",
+     "target": "API_BATCH_SRV.Batch",
+     "keys": []
+    }
+   }
+  }
+ }
+}

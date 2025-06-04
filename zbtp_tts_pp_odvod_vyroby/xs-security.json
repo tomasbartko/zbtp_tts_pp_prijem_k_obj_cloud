@@ -1,0 +1,7 @@
+{
+  "xsappname": "zbtp_tts_pp_odvod_vyroby",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of called application",
+  "scopes": [],
+  "role-templates": []
+}

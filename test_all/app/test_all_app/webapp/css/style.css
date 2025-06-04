@@ -1,0 +1,84 @@
+/* Enter your custom styles here */
+.sapMInputBaseContentWrapper {
+  min-width: 0.01rem !important;
+}
+.inputFont input {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+.inputFont1 input {
+  font-size: 0.7rem !important;
+  font-weight: bold;
+}
+.boldText {
+  font-weight: bold;
+}
+.inputLabel {
+  font-size: 1.3rem;
+}
+.inputLabel1 {
+  font-size: 1rem;
+}
+.errorMessageText {
+  font-weight: bold;
+  font-size: 1.4rem;
+  text-align: center;
+}
+.sapMBtnInner {
+  font-size: 1rem !important;
+  font-weight: bold;
+}
+.sapMLIBHighlight {
+  width: 1.375rem !important;
+}
+.sapMListTbl .sapMObjectIdentifierTitle .sapMLnk,
+.sapMListTbl .sapMObjectIdentifierTitle .sapMText {
+  font-size: 1rem !important;
+}
+.sapMInputBaseContentWrapperSuccess {
+  background-color: #d4edda;
+  border: none;
+}
+
+.sapMInputBaseInner {
+  font-size: 1.04rem !important;
+}
+.sap-phone {
+  -ms-content-zoom-limit-min: 1 !important;
+  -ms-content-zoom-limit-max: 1 !important;
+  touch-action: none !important;
+}
+html {
+  -ms-content-zoom-limit-min: 1 !important;
+  -ms-content-zoom-limit-max: 1 !important;
+  touch-action: none !important;
+}
+body {
+  touch-action: none !important;
+}
+.help-area {
+  position: absolute;
+  top: 310px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  opacity: 0;
+}
+.sapMProgressIndicator {
+  height: 20px; /* Можно настроить высоту */
+  border-radius: 10px; /* Округлые углы */
+}
+
+.MessageBox {
+  font-size: 2rem;
+  font-weight: bolder;
+}
+
+.errorMessageTitle {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.centerBoxWithMargin {
+  margin: 15px; /* Vonkajší okraj HBoxu */
+}

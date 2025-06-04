@@ -1,0 +1,127 @@
+{
+  "name": "zbtp_tts_pp_odvod_vyroby",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "repository": "<Add your repository here>",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^3.26.4",
+    "@sap-cloud-sdk/http-client": "^3.26.4",
+    "@sap-cloud-sdk/resilience": "^3.26.4",
+    "@sap-cloud-sdk/util": "^3.26.4",
+    "@sap/cds": "^8.9.4",
+    "express": "^4",
+    "xmldom": "^0.6.0"
+  },
+  "devDependencies": {
+    "@cap-js/cds-types": "^0.10.0",
+    "@cap-js/sqlite": "^1",
+    "@sap/cds-dk": "^8",
+    "mbt": "^1.2.29",
+    "rimraf": "^5.0.5"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-zbtp_tts_pp_odvod_vyroby": "cds watch --open zbtp_tts_pp_odvod_vyroby/webapp/index.html?sap-ui-xx-viewCache=false",
+    "undeploy": "cf undeploy zbtp_tts_pp_odvod_vyroby --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1",
+    "watch-zbtp_tts_pp_odvod_vyroby_app": "cds watch --open zbtp_tts_pp_odvod_vyroby_app/webapp/index.html?sap-ui-xx-viewCache=false"
+  },
+  "cds": {
+    "folders": {
+      "srv": "srv/core/services"
+    },
+    "requires": {
+      "API_PRODUCTION_ORDER_2_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_PRODUCTION_ORDER_2_SRV",
+        "credentials": {
+          "destination": "S4HC_start",
+          "path": "sap/opu/odata/sap/API_PRODUCTION_ORDER_2_SRV"
+        }
+      },
+      "API_BATCH_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_BATCH_SRV",
+        "credentials": {
+          "destination": "S4HC_start",
+          "path": "sap/opu/odata/sap/API_BATCH_SRV"
+        }
+      },
+      "API_PROD_ORDER_CONFIRMATION_2_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_PROD_ORDER_CONFIRMATION_2_SRV",
+        "credentials": {
+          "destination": "S4HC_start",
+          "path": "sap/opu/odata/sap/API_PROD_ORDER_CONFIRMATION_2_SRV"
+        }
+      },
+      "API_MATERIAL_STOCK_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_MATERIAL_STOCK_SRV",
+        "credentials": {
+          "destination": "S4HC_start",
+          "path": "sap/opu/odata/sap/API_MATERIAL_STOCK_SRV"
+        }
+      },
+      "destinations": true,
+      "auth": {
+        "[production]": {
+          "strategy": "JWT"
+        },
+        "[development]": {
+          "strategy": "mock"
+        }
+      },
+      "API_MATERIAL_DOCUMENT_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/core/services/external/API_MATERIAL_DOCUMENT_SRV"
+      },
+      "YY1_REZ_STROJ_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_REZ_STROJ_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_dev",
+          "path": "sap/opu/odata/sap/YY1_REZ_STROJ_CDS"
+        }
+      },
+      "YY1_REZ_OPERATOR_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_REZ_OPERATOR_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_dev",
+          "path": "sap/opu/odata/sap/YY1_REZ_OPERATOR_CDS"
+        }
+      },
+      "YY1_REZ_KOTUCE_REZANIA_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_REZ_KOTUCE_REZANIA_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_dev",
+          "path": "sap/opu/odata/sap/YY1_REZ_KOTUCE_REZANIA_CDS"
+        }
+      },
+      "YY1_REZ_REZANIE_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_REZ_REZANIE_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_dev",
+          "path": "sap/opu/odata/sap/YY1_REZ_REZANIE_CDS"
+        }
+      },
+      "YY1_REZ_ZAKAZKY_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_REZ_ZAKAZKY_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_dev",
+          "path": "sap/opu/odata/sap/YY1_REZ_ZAKAZKY_CDS"
+        }
+      }
+    },
+    "server": {
+      "index": true
+    }
+  }
+}
