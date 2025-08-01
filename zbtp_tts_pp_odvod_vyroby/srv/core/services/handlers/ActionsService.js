@@ -22,20 +22,22 @@ module.exports = async function () {
   });
 
   this.on("createLog", async (req) => {
-    const Items = req.data.Items;
+    const head = req.data.Head;
+    const items = req.data.Items;
 
     //spracovanie zákazky, hlavičky a itemov
-    const logRezanieResult = await logRezanie(Items);
-    if (!logRezanieResult) return;
-    return;
+    head.REZID = await logRezanie(head);
+    if (head.REZID === "") return;
 
-    const logZakazkaResult = await logZakazka(Items);
-
+    const logZakazkaResult = await logZakazka(head.REZID, head);
     if (!logZakazkaResult) return;
-    for (const item of data.Items) {
-      item.Batch = await createBatch();
-      let logKotuceRezaniaResult = await logKotuceRezania(Items);
+
+    for (const item of items) {
+      item.FinalBatch = await createBatch(item.FinalMaterial);
+      item.REZID = await logKotuceRezania(head.REZID, items);
     }
+
+    return { Head: head, Items: items };
   }),
     this.on("createProdOrderConfirm", async (req) => {
       const rezid = req.data.REZID;

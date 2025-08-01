@@ -118,6 +118,10 @@
           "destination": "S4HC_dev",
           "path": "sap/opu/odata/sap/YY1_REZ_ZAKAZKY_CDS"
         }
+      },
+      "YY1_REZ_REZANIE_CDS_0001__1_": {
+        "kind": "odata-v2",
+        "model": "srv/core/services/external/YY1_REZ_REZANIE_CDS_0001 (1)"
       }
     },
     "server": {

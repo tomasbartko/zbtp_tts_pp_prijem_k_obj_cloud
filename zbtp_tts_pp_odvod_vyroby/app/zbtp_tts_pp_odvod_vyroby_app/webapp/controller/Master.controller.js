@@ -65,6 +65,7 @@ sap.ui.define(
           ManufacturingOrder: [],
           Batches: [],
           BatchInfo: {},
+          Head: {},
           Items: [],
           Operator: {
             Machine: "",
@@ -159,12 +160,17 @@ sap.ui.define(
         }
 
         const oHead = {
+          REZID: "",
           RZTYP: "",
-          REZST: 1,
+          REZST: "",
+          ManufacturingOrder: oManufacturingOrder[0].ManufacturingOrder,
+          ManufacturingOrderOperation:
+            oManufacturingOrder[0].to_ProductionOrderOperation[0]
+              .ManufacturingOrderOperation,
           Plant: oManufacturingOrder[0].Plant,
           EntryMaterial: oBatchInfo.EntryMaterial,
           EntryBatch: oBatchInfo.sEntryBatch,
-          Operator: oOperator.OperatorID,
+          OperatorID: oOperator.OperatorID,
           CisZmeny: oOperator.ShiftChange,
           OkruhPrac: oOperator.RangeWorkers,
           REZPR: oOperator.Machine,
@@ -174,6 +180,8 @@ sap.ui.define(
 
         for (let i = 0; i < iItemCount; i++) {
           aItems.push({
+            REZID: "",
+            CISRAM: "",
             ManufacturingOrder: oManufacturingOrder[0].ManufacturingOrder,
             ManufacturingOrderOperation:
               oManufacturingOrder[0].to_ProductionOrderOperation[0]
@@ -185,8 +193,8 @@ sap.ui.define(
             ConfirmationYieldQuantity: "",
             ConfirmationGroup: "",
             ConfirmationCount: "",
-            StorageLocation: sStorageLocation,
-            Operator: oOperator.OperatorID,
+            StorageLocation: oBatchInfo.StorageLocation,
+            OperatorID: oOperator.OperatorID,
             CisZmeny: oOperator.ShiftChange,
             OkruhPrac: oOperator.RangeWorkers,
             REZPR: oOperator.Machine,
@@ -194,10 +202,6 @@ sap.ui.define(
             Message: "",
           });
         }
-        const oDataLog = {
-          Head: oHead,
-          Items: aItems,
-        };
         oView.getModel("masterModel").setProperty("/Head", oHead);
         oView.getModel("masterModel").setProperty("/Items", aItems);
       },
@@ -270,7 +274,7 @@ sap.ui.define(
         } else {
           oButton.removeStyleClass("messageButtonWarning");
         }
-        
+
         /* 
         const materials = [];
         for (let i = 0; i < aItems.length; i++) {
@@ -284,23 +288,26 @@ sap.ui.define(
         //oBindingContext.setParameter("Materials", materials);
 
         let aItems = oView.getModel("masterModel").getProperty("/Items");
+        let oHead = oView.getModel("masterModel").getProperty("/Head");
 
         const oBindingContext = oView
           .getModel("actionModel")
           .bindContext("/createLog(...)");
 
         oBindingContext.setParameter("Items", aItems);
+        oBindingContext.setParameter("Head", oHead);
 
         oBindingContext
           .execute()
           .then(function (oData) {
             const result = oBindingContext.getBoundContext().getObject();
+            oHead = result.value.Head;
             aItems = result.value.Items;
 
             /*   for (let i = 0; i < result.value.length; i++) {
               aItems[i].FinalBatch = result.value[i].FinalBatch;
             } */
-
+            oView.getModel("masterModel").setProperty("/Head", oHead);
             oView.getModel("masterModel").setProperty("/Items", aItems);
           })
           .catch(function (oError) {
@@ -310,13 +317,13 @@ sap.ui.define(
 
       onClickCreateProdOrdConf() {
         const oView = this.getView();
-        const aItems = oView.getModel("masterModel").getProperty("/Items");
+        let sREZID = oView.getModel("masterModel").getProperty("/Head").REZID;
 
         const oBindingContext = oView
           .getModel("actionModel")
           .bindContext("/createProdOrderConfirm(...)");
 
-        oBindingContext.setParameter("Items", aItems);
+        oBindingContext.setParameter("REZID", sREZID);
 
         oBindingContext
           .execute()

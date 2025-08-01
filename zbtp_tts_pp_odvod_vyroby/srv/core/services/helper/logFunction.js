@@ -3,15 +3,15 @@ const { createLog } = require("../helper/commonFunction");
 module.exports = {
   logRezanie: async function (data) {
     const logData = {
-      REZID: 1,
+      REZID: "",
       SAP_Description: "",
       RZTYP: "",
       CNSGN: "",
       STSGN: "",
       CNREZ: null,
-      WERKS: "", //data.Plant,
+      WERKS: data.Plant,
       OPRID: null,
-      MATVL: "", //data.FinalMaterial,
+      MATVL: data.FinalMaterial,
     };
 
     const result = await createLog(
@@ -21,10 +21,10 @@ module.exports = {
     );
     return result;
   },
-  logKotuceRezania: async function (data) {
+  logKotuceRezania: async function (REZID, data) {
     const logData = {
-      //REZID: "",
-      CISRAM: "",
+      REZID: REZID,
+      CISRAM: "01",
       CISZAK: data.ManufacturingOrder,
       MATFI: data.FinalMaterial,
       KOPER: data.ManufacturingOrderOperation,
@@ -32,25 +32,25 @@ module.exports = {
       SAMKOT: "",
       CRILT: "",
       HMOTNOST: data.ConfirmationYieldQuantity,
-      DLZKAN: null,
-      SIRKOT: null,
-      HMHRUBKA: null,
-      VZPCK: null,
+      //DLZKAN: 0,
+      //SIRKOT: 0,
+      //HMHRUBKA: 0,
+      //VZPCK: 0,
       PCKID: "",
       CISPAL: "",
       CHAFI: data.EntryCharg,
     };
     const result = await createLog(
-      "YY1_REZ_KOTUCE_REZANIA",
+      "YY1_REZ_KOTUCE_REZANIA_CDS_0001",
       "YY1_REZ_KOTUCE_REZANIA",
       logData
     );
     return result;
   },
 
-  logZakazka: async function (data) {
+  logZakazka: async function (REZID, data) {
     const logData = {
-      //REZID: "",
+      REZID: REZID,
       AUFNR: data.ManufacturingOrder,
       CNSGN: "",
       STSGN: "",
@@ -63,7 +63,7 @@ module.exports = {
       ODPNS: null,
     };
     const result = await createLog(
-      "YY1_REZ_ZAKAZKY",
+      "YY1_REZ_ZAKAZKY_CDS_0001",
       "YY1_REZ_ZAKAZKY",
       logData
     );

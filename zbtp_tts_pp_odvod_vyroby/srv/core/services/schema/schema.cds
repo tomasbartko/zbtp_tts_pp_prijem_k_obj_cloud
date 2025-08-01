@@ -20,19 +20,27 @@ type ProdOrderConfirmItems {
       Message: String;
 }
 
-type CreateControlAndLog {
-//   ManufacturingOrder : ManufacturingOrder;
+type CreateLog {
   Head :  Head; 
   Items : many Item;
 }
 
 type Head {
+  REZID : String;
+  REZST : String;
   RZTYP : String;
+  ManufacturingOrder: String;
+  ManufacturingOrderOperation: String;
   Plant : String;
+  EntryMaterial : String;
+  EntryBatch : String;
   OperatorID : String;
-  
+  CisZmeny : String;
+  OkruhPrac : String;
+  REZPR : String;
   MATVL : String; 
-
+  Error : String;
+  Message : String;
 }
 
 /* type Items {
@@ -58,6 +66,7 @@ type ManufacturingOrder {
 }
 
 type Item {
+  REZID : String;
   CISRAM : String;
   ManufacturingOrder : String; 
   ManufacturingOrderOperation : String;
@@ -68,8 +77,11 @@ type Item {
   ConfirmationYieldQuantity : String;
   ConfirmationGroup : String;
   ConfirmationCount : String;
-  Lenght : String;
   StorageLocation : String;
+  OperatorID : String;
+  CisZmeny : String;
+  OkruhPrac : String;
+  REZPR : String;
   Plant : String;
   Error : String;
   Message : String;

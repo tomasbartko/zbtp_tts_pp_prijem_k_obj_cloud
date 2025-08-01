@@ -82,7 +82,14 @@ module.exports = {
         headers: fetchHeader,
       }
     );
-    //const responseData = response.data.d.results.REZID;
+    if (entity === "YY1_REZ_REZANIE") {
+      const responseDataREZID = response.data.d.results[0].REZID;
+      let incrementedREZID = String(
+        parseInt(responseDataREZID, 10) + 1
+      ).padStart(responseDataREZID.length, "0");
+
+      logData.REZID = incrementedREZID;
+    }
 
     const filledHeaders = {
       Cookie: response.headers["set-cookie"],
@@ -100,9 +107,9 @@ module.exports = {
           data: logData,
         }
       );
-      return result;
+      return result.data.d.REZID;
     } catch (err) {
-      console.log(err.response.data.error.message);
+      return err.response.data.error.message;
     }
   },
 };

@@ -140,7 +140,7 @@ module.exports = {
         data: data,
       }
     );
-    return result.data.d.Batches.Batch;
+    return result.data.d.Batch;
   },
 
   createDocumentConfirm: async function (entryItem) {

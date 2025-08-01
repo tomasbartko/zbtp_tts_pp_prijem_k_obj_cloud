@@ -1,4 +1,4 @@
-/* checksum : 5bfe65224b98001d133ac31187d0a17b */
+/* checksum : c9f5c3001b9b885a373f8ddaa0b53ed6 */
 @cds.external : true
 @m.IsDefaultEntityContainer : 'true'
 @sap.message.scope.supported : 'true'
@@ -66,7 +66,10 @@ entity YY1_REZ_REZANIE_CDS_0001.YY1_REZ_REZANIE {
   @sap.creatable : 'false'
   @sap.updatable : 'false'
   SAP_LastChangedByUser_Text : String(80);
+  @sap.display.format : 'NonNegative'
   @sap.label : 'IdentifikÃ¡tor rezania'
+  @sap.creatable : 'false'
+  @sap.updatable : 'false'
   REZID : String(10);
   @sap.label : 'Description'
   SAP_Description : String(80);
@@ -88,14 +91,20 @@ entity YY1_REZ_REZANIE_CDS_0001.YY1_REZ_REZANIE {
   OPRID : String(3);
   @sap.label : 'ÄÃ­slo materiÃ¡lu zÃ¡kladnÃ©ho valca'
   MATVL : String(18);
+  @sap.label : 'ÄÃ­slo Å¡arÅ¾e hlavnÃ©ho valca'
+  CHAVL : String(10);
+  @sap.label : 'Identifikator operatora'
+  OperatorID : String(20);
+  @sap.label : 'ÄÃ­slo tmeny'
+  CisZmeny : String(4);
+  @sap.label : 'Okruh pracovnÃ­kov'
+  OkruhPrac : String(1);
   to_SAPSysAdminDataChangeUser : Association to YY1_REZ_REZANIE_CDS_0001.P_Scbo_User {  };
   to_SAPSysAdminDataCreateUser : Association to YY1_REZ_REZANIE_CDS_0001.P_Scbo_User {  };
 };
 
 @cds.external : true
 action YY1_REZ_REZANIE_CDS_0001.YY1_REZ_REZANIESap_upsert(
-  @sap.label : 'Text of length 10'
-  REZID : String(10),
   @sap.label : 'Text of length 80'
   SAP_Description : String(80),
   @sap.label : 'Text of length 1'
@@ -113,6 +122,14 @@ action YY1_REZ_REZANIE_CDS_0001.YY1_REZ_REZANIESap_upsert(
   @sap.label : 'Numeric length 3'
   OPRID : String(3),
   @sap.label : 'Text of length 18'
-  MATVL : String(18)
+  MATVL : String(18),
+  @sap.label : 'Text of length 10'
+  CHAVL : String(10),
+  @sap.label : 'Text of length 20'
+  OperatorID : String(20),
+  @sap.label : 'Text of length 4'
+  CisZmeny : String(4),
+  @sap.label : 'Text of length 1'
+  OkruhPrac : String(1)
 ) returns YY1_REZ_REZANIE_CDS_0001.YY1_REZ_REZANIE;
 
