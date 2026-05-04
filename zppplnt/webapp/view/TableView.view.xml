@@ -1,0 +1,13 @@
+<mvc:View controllerName="zpp.zppplnt.controller.TableView"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="false"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+
+    <!--<ScrollContainer vertical="false" horizontal="false" width="100%" height="100%"> -->
+
+    <core:Fragment fragmentName="zpp.zppplnt.view.MainFilterBar" type="XML"/> 
+    <!-- <ScrollContainer vertical="true" horizontal="false" width="100%" height="100%"> -->
+    <core:Fragment fragmentName="zpp.zppplnt.view.table.TimeTable" type="XML"/>   
+    <!-- </ScrollContainer>
+    </ScrollContainer> -->
+</mvc:View>

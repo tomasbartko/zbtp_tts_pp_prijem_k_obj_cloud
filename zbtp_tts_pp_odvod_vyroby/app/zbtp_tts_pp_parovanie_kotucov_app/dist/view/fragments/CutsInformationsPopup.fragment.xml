@@ -1,0 +1,424 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:l="sap.ui.layout"
+  xmlns:table="sap.ui.table"
+  xmlns:mvc="sap.ui.core.mvc">
+
+  <Dialog id="detailsDialog" title="Záznamy rezania" draggable="true" resizable="true" contentWidth="100%" contentHeight="100%" class="sapUiContentPadding" afterClose=".onClose">
+
+
+    <VBox width="100%" renderType="Bare" class="sapUiContentPadding">
+      <Panel width="100%" class="sapUiSmallMarginBottom" headerText="Rezania" id="HeaderPanel">
+        <!-- Dátumový filter a tlačidlo Načítať -->
+        <Toolbar class="sapUiSmallMarginBottom">
+
+          <!-- Dátum od -->
+          <DatePicker id="dateFrom" width="12rem" placeholder="Dátum od" />
+          <TimePicker id="timeFrom" width="8rem" placeholder="Čas od" />
+
+          <!-- Dátum do -->
+          <DatePicker id="dateTo" width="12rem" placeholder="Dátum do" />
+          <TimePicker id="timeTo" width="8rem" placeholder="Čas do" />
+
+          <!-- Čísl rezania -->
+          <Input id="cutID" width="12rem" placeholder="Číslo rezania" />
+          <!-- Zakázka -->
+          <Input id="zakazka" width="12rem" placeholder="Zakázka" />
+
+          <!-- Materiál -->
+          <!--             <Input id="material" width="12rem" placeholder="Materiál" /> -->
+
+          <HBox alignItems="Center" class="sapUiTinyMarginBegin">
+            <CheckBox id="checkS" text="Veľké rez." select=".onVariantSelect" />
+            <CheckBox id="checkM" text="Metal. rez." select=".onVariantSelect" />
+            <CheckBox id="checkB" text="Balenie" select=".onVariantSelect" />
+          </HBox>
+
+          <!-- Tlačidlo -->
+          <Button text="Načítať" press=".onloadLogs" type="Emphasized" />
+
+          <Button text="Refresh" press=".onRefresh" type="Emphasized" />
+
+          <Button text="Tlačiť kotučitkové etikety" press=".onPrint" type="Attention" />
+
+          <ToolbarSpacer />
+        </Toolbar>
+
+        <Panel headerText="Rezania" expandable="true" expanded="true" class="sapUiNoMargin sapUiNoContentPadding" id="HeadPanel">
+          <!-- Tabuľka Hlavičky (Rezania) -->
+          <!--  <Button icon="sap-icon://action-settings" press=".onPersonalizePress" tooltip="Vybrať stĺpce" /> -->
+          <Table id="headTable" mode="SingleSelectMaster" selectionChange=".onHeaderSelect" width="100%" growing="true" growingThreshold="10" visible="false" class="sapUiNoMargin" items="{logModel>/SelectedCuts}">
+            <columns>
+              <Column width="150px">
+                <Text text="Rezanie" />
+              </Column>              <!-- CutID -->
+              <Column width="150px">
+                <Text text="Druh Rezania" />
+              </Column>              <!-- CutType -->
+              <Column width="150px">
+                <Text text="Stav Rezania" />
+              </Column>
+              <Column width="150px">
+                <Text text="Popis stavu Rezania" />
+              </Column>
+              <Column width="150px">
+                <Text text="Je Storno Doklad" />
+              </Column>              <!-- IsCuttingCancellationDoc -->
+              <Column width="150px">
+                <Text text="Je Stornované" />
+              </Column>
+              <Column width="150px">
+                <Text text="Číslo Storno Dokladu" />
+              </Column>
+              <Column width="150px">
+                <Text text="Závod" />
+              </Column>
+              <Column width="150px">
+                <Text text="Stroj" />
+              </Column>
+              <Column width="150px">
+                <Text text="Operátor" />
+              </Column>
+              <Column width="200px">
+                <Text text="Dátum vytvorenia" />
+              </Column>
+              <Column width="150px">
+                <Text text="Materiál vstup. kotúča" />
+              </Column>
+              <Column width="150px">
+                <Text text="Šarža vstup. kotúča" />
+              </Column>
+              <Column width="150px">
+                <Text text="Poradie zhodu" />
+              </Column>
+              <Column width="150px">
+                <Text text="Čislo zmeny" />
+              </Column>
+              <Column width="150px">
+                <Text text="Okruh Pracovníkov" />
+              </Column>
+              <Column width="150px">
+                <Text text="Odpad" />
+              </Column>              <!-- Waste -->
+              <Column width="150px">
+                <Text text="Jednotka odpadu" />
+              </Column>
+              <Column width="150px">
+                <Text text="Dĺžka návinu" />
+              </Column>
+              <Column width="150px">
+                <Text text="Nespracovaný Odpad" />
+              </Column>
+              <Column width="150px">
+                <Text text="Rezanie rozných dĺžok návinov" />
+              </Column>
+            </columns>
+
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <Text text="{logModel>CutID}" />
+                  <Text text="{logModel>CutType}" />
+                  <Text text="{logModel>CutState}" />
+                  <Text text="{logModel>CutStateText}" />
+                  <CheckBox selected="{logModel>IsCuttingCancellationDoc}" enabled="false" />
+                  <CheckBox selected="{logModel>IsCuttingCancelled}" enabled="false" />
+                  <Text text="{logModel>StornoDocumentNumber}" />
+                  <Text text="{logModel>Plant}" />
+                  <Text text="{logModel>Machine}" />
+                  <Text text="{logModel>Operator}" />
+                  <Text text="{logModel>SAP_CreatedDateTime}" />
+                  <Text text="{logModel>EntryMaterial}" />
+                  <Text text="{logModel>EntryBatch}" />
+                  <Text text="{logModel>DropNumber}" />
+                  <Text text="{logModel>ShiftChange}" />
+                  <Text text="{logModel>RangeWorkers}" />
+                  <Text text="{logModel>Waste}" />
+                  <Text text="{logModel>WasteUnit}" />
+                  <Text text="{logModel>ReelLength}" />
+                  <Text text="{logModel>UnusableWasteWeight}" />
+                  <CheckBox selected="{logModel>VarCutLengthIndic}" enabled="false" />
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+
+        <Panel headerText="Zakázky" expandable="true" expanded="true" class="sapUiNoMargin sapUiNoContentPadding" id="OrderPanel">
+          <Table id="ordersTable" width="100%" growing="true" growingThreshold="20" visible="false" class="sapUiNoMargin" items="{logModel>/FilteredZakazky}">
+            <columns>
+              <Column width="150px">
+                <Text text="ID Rezania" />
+              </Column>              <!-- CutID -->              <!-- CutState -->
+              <Column width="150px">
+                <Text text="Číslo zakázky" />
+              </Column>              <!-- ManufacturingOrder -->
+              <Column width="150px">
+                <Text text="Stav Rezania" />
+              </Column>
+              <Column width="150px">
+                <Text text="Popis stavu Rezania" />
+              </Column>
+              <Column width="150px">
+                <Text text="Stornované dokl." />
+              </Column>              <!-- ManufacturingOrder -->
+              <Column width="150px">
+                <Text text="Stornované " />
+              </Column>              <!-- ManufacturingOrder -->
+
+              <Column width="150px">
+                <Text text="Materiál" />
+              </Column>              <!-- Material -->
+              <Column width="150px">
+                <Text text="Spätné hlásenie" />
+              </Column>              <!-- ConfirmationGroup -->
+              <Column width="150px">
+                <Text text="Čítač" />
+              </Column>              <!-- ConfirmationCount -->
+              <Column width="150px">
+                <Text text="Závod" />
+              </Column>              <!-- Plant -->
+              <Column width="150px">
+                <Text text="Nevyužiteľný odpad" />
+              </Column>              <!-- Plant -->
+              <Column width="150px">
+                <Text text="Odpad" />
+              </Column>              <!-- Plant -->
+            </columns>
+
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <Text text="{logModel>CutID}" />
+                  <Text text="{logModel>ManufacturingOrder}" />
+                  <Text text="{logModel>CutState}" />
+                  <Text text="{logModel>CutStateText}" />
+                  <CheckBox selected="{logModel>IsCuttingCancellationDoc}" enabled="false" />
+                  <CheckBox selected="{logModel>StornoDocumentNumber}" enabled="false" />
+                  <Text text="{logModel>Material}" />
+                  <Text text="{logModel>ConfirmationGroup}" />
+                  <Text text="{logModel>ConfirmationCount}" />
+                  <Text text="{logModel>Plant}" />
+                  <Text text="{logModel>UnusableWasteWeight}" />
+                  <Text text="{logModel>Waste}" />
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+        <!-- Tabuľka kotuče -->
+        <Panel headerText="Kotúče" expandable="true" expanded="true" class="sapUiNoMargin sapUiNoContentPadding" id="ItemPanel">
+          <Table id="itemsTable" mode="MultiSelect" width="100%" growing="true" growingThreshold="20" visible="false" class="sapUiNoMargin" items="{logModel>/FilteredKotuce}">
+
+            <columns>
+              <Column width="150px">
+                <Text text="Rezanie" />
+              </Column>
+              <Column width="150px">
+                <Text text="Stav Rezania" />
+              </Column>
+              <Column width="150px">
+                <Text text="Popis stavu Rezania" />
+              </Column>
+              <Column width="150px">
+                <Text text="Číslo ramena" />
+              </Column>              <!-- ArmNumber -->
+              <Column width="150px">
+                <Text text="Číslo výrobnej zákazky" />
+              </Column>              <!-- ManufacturingOrder -->
+              <Column width="150px">
+                <Text text="Číslo Finálneho Materiálu" />
+              </Column>              <!-- FinalMaterial -->
+              <Column width="150px">
+                <Text text="Operácia s kotúčom" />
+              </Column>              <!-- OperationCode -->
+              <Column width="150px">
+                <Text text="Kód chyby" />
+              </Column>              <!-- ErrorCode -->
+              <Column width="150px">
+                <Text text="Sample kotúčik" />
+              </Column>              <!-- Sample -->
+              <Column width="150px">
+                <Text text="Vytvoriť Kontrolnú Dávku" />
+              </Column>              <!-- CreateControlBatch -->
+              <Column width="150px">
+                <Text text="Šarža Kotúča" />
+              </Column>              <!-- FinalBatch -->
+              <Column width="150px">
+                <Text text="Číslo palety" />
+              </Column>              <!-- HandlingUnit -->
+              <!--                 <Column width="150px">
+                  <Text text="X tvrdosť valca" />
+                </Column>   -->              <!-- RollHardnessMax -->
+              <Column width="150px">
+                <Text text="PACK ID" />
+              </Column>              <!-- PackID -->
+              <Column width="150px">
+                <Text text="Hmotnosť kotúča" />
+              </Column>
+              <Column width="150px">
+                <Text text="Hmotnosť jednotka" />
+              </Column>              <!-- WasteWeight alebo RollWeight? -->
+              <Column width="150px">
+                <Text text="Šírka kotúčika" />
+              </Column>              <!-- RollWidth -->
+              <Column width="150px">
+                <Text text="Jedn. šírka kotúčika" />
+              </Column>
+              <!-- QuantityUnit -->
+              <Column width="150px">
+                <Text text="Dĺžka návinu" />
+              </Column>              <!-- RollLength -->
+              <Column width="150px">
+                <Text text="Jedn. dĺžka návinu" />
+              </Column>              <!-- RollLengthUnit -->
+              <!-- RollWidthUnit -->
+              <Column width="150px">
+                <Text text="Hmotnostná hrúbka" />
+              </Column>
+              <Column width="150px">
+                <Text text="Jedn. hm. hrúbka" />
+              </Column>
+              <!-- MassThickness -->
+              <Column width="150px">
+                <Text text="Delta Thickness" />
+              </Column>              <!-- DeltaThickness -->
+              <Column width="150px">
+                <Text text="Miesto prietrhu 1" />
+              </Column>              <!-- Rupture1 -->
+              <!-- MassThicknessUnit -->
+              <Column width="150px">
+                <Text text="Miesto prietrhu 2" />
+              </Column>              <!-- Rupture2 -->
+              <Column width="150px">
+                <Text text="Jedn. prietrhu" />
+              </Column>              <!-- RuptureUnit -->
+              <Column width="150px">
+                <Text text="Balanc" />
+              </Column>              <!-- Balanc -->
+              <Column width="150px">
+                <Text text="Poznámka" />
+              </Column>              <!-- Note -->
+              <!--           <Column width="150px">
+                  <Text text="Profil valca 1" />
+                </Column>                
+                <Column width="150px">
+                  <Text text="Profil valca 2" />
+                </Column>
+                <Column width="150px">
+                  <Text text="Profil valca 3" />
+                </Column> -->
+              <Column width="150px">
+                <Text text="Kotúč Ľavý / Pravý" />
+              </Column>              <!-- RollSide -->
+              <Column width="150px">
+                <Text text="Polotovar" />
+              </Column>              <!-- SemiProduct -->
+              <Column width="150px">
+                <Text text="Párový kotúč" />
+              </Column>              <!-- PairRoll -->
+              <Column width="150px">
+                <Text text="Výr. Zák. PACKu" />
+              </Column>              <!-- PackOrderID? -->
+              <Column width="150px">
+                <Text text="Polotovar Šarža" />
+              </Column>              <!-- SemiProductCharg -->
+              <Column width="150px">
+                <Text text="Hmotnosť Odpadu" />
+              </Column>              <!-- WasteWeight -->
+              <Column width="150px">
+                <Text text="Rezanie Stornované" />
+              </Column>              <!-- IsCuttingCancelled -->
+              <Column width="150px">
+                <Text text="Storno Doklad" />
+              </Column>              <!-- IsCuttingCancellationDoc -->
+
+              <Column width="150px">
+                <Text text="Mater.doklad" />
+              </Column>              <!-- MaterialDocument -->
+              <Column width="150px">
+                <Text text="Rok mater.dokladu" />
+              </Column>              <!-- MaterialDocumentYear -->
+              <Column width="150px">
+                <Text text="Spätné hlásenie" />
+              </Column>              <!-- ConfirmationCount -->
+              <Column width="150px">
+                <Text text="Čítač" />
+              </Column>              <!-- ConfirmationGroup -->
+              <Column width="150px">
+                <Text text="Zhodiť v aktuálnom rezaní" />
+              </Column>              <!-- DropDuringCurrentCut -->
+            </columns>
+
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <Text text="{logModel>CutID}" />
+                  <Text text="{logModel>CutState}" />
+                  <Text text="{logModel>CutStateText}" />
+                  <Text text="{logModel>ArmNumber}" />
+                  <Text text="{logModel>ManufacturingOrder}" />
+                  <Text text="{logModel>FinalMaterial}" />
+                  <Text text="{logModel>OperationCode}" />
+                  <Text text="{logModel>ErrorCode}" />
+                  <CheckBox selected="{logModel>Sample}" enabled="false" />
+
+                  <CheckBox selected="{logModel>CreateControlBatch}" enabled="false" />
+
+
+                  <Text text="{logModel>FinalBatch}" />
+                  <Text text="{logModel>HandlingUnit}" />
+                  <!--           <Text text="{logModel>RollHardnessMax}" /> -->
+                  <Text text="{logModel>PackID}" />
+                  <Text text="{logModel>Quantity}" />
+                  <Text text="{logModel>QuantityUnit}" />
+
+                  <Text text="{logModel>RollWidth}" />
+                  <Text text="{logModel>RollWidthUnit}" />
+                  <Text text="{logModel>RollLength}" />
+                  <Text text="{logModel>RollLengthUnit}" />
+
+                  <Text text="{logModel>MassThickness}" />
+                  <Text text="{logModel>MassThicknessUnit}" />
+
+                  <Text text="{logModel>DeltaThickness}" />
+                  <Text text="{logModel>Rupture1}" />
+                  <Text text="{logModel>Rupture2}" />
+
+                  <Text text="{logModel>RuptureUnit}" />
+                  <Text text="{logModel>Balanc}" />
+                  <Text text="{logModel>Note}" />
+                  <!--              <Text text="{logModel>Profile1}" />
+                    <Text text="{logModel>Profile2}" />
+                    <Text text="{logModel>Profile3}" /> -->
+                  <Text text="{logModel>RollSide}" />
+                  <Text text="{logModel>SemiProduct}" />
+                  <Text text="{logModel>PairRoll}" />
+                  <Text text="{logModel>ManufacturingOrderPack}" />
+                  <Text text="{logModel>SemiProductCharg}" />
+                  <Text text="{logModel>WasteWeight}" />
+                  <CheckBox selected="{logModel>IsCuttingCancelled}" enabled="false" />
+
+                  <CheckBox selected="{logModel>IsCuttingCancellationDoc}" enabled="false" />
+                  <Text text="{logModel>MaterialDocument}" />
+                  <Text text="{logModel>MaterialDocumentYear}" />
+                  <Text text="{logModel>ConfirmationCount}" />
+                  <Text text="{logModel>ConfirmationGroup}" />
+                  <CheckBox selected="{logModel>DropDuringCurrentCut}" enabled="false" />
+
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+
+      </Panel>
+    </VBox>
+
+    <endButton>
+      <Button text="Zavrieť" type="Emphasized" press=".onClose"/>
+    </endButton>
+
+  </Dialog>
+
+</core:FragmentDefinition>

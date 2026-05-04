@@ -1,0 +1,12 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+  
+  <Toolbar width="100%" class="sapUiMediumMargin sapUiLargeContentPadding">
+   <Title text=" " level="H2"/>
+     <Button text="Vytvoriť PACK" press=".onCreateFictivePack" type="Emphasized"  />
+
+
+  </Toolbar>
+
+</core:FragmentDefinition>

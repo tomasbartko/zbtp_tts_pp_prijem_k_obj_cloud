@@ -1,0 +1,98 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+
+    <Table items="{popover>items}" width="auto" showSeparators="Inner">
+         <headerToolbar>
+         <OverflowToolbar >
+            <ToolbarSpacer ></ToolbarSpacer>
+				<Button			
+               type="Accept"		
+               visible="{popover>finalVisible}"
+					text="Založiť fin.zák."
+					icon="sap-icon://begin"
+					press="onStartFinalPress" />	
+				<Button			
+               type="Accept"		
+               visible="{popover>secondaryVisible}"		
+					text="Založiť MET zák."
+					icon="sap-icon://begin"
+					press="onStartSecondaryPress" />	         
+         </OverflowToolbar>
+         </headerToolbar>
+        <items>
+            <ColumnListItem>
+                <cells>
+                    <Text text="{popover>Delb0} ({popover>Delkz})" />
+             
+                   <!--<Text text="{popover>Extra}" />    -->                 
+                    <VBox class="sapUiNoMargin">
+                        <Text visible="{=!!${popover>Delnr} &amp;&amp; !!${popover>Del12}}" text="{popover>Delnr} ({popover>Del12})" />                    
+                        <Text visible="{=!!${popover>Delnr} &amp;&amp; !${popover>Del12}}" text="{popover>Delnr}" />                    
+                        <Text visible="{=!${popover>Delnr} &amp;&amp; !!${popover>Del12}}" text="{popover>Del12}" />                    
+                    </VBox> 
+
+                    <Text text="{popover>Plumi} {popover>Mng01}" />                    
+
+                    <Text text="{path: 'popover>Dat00', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" />                    
+                    <Text text="{path: 'popover>Dat01', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" />                    
+                    <Text text="{popover>Auslt} ({popover>Aussl})" visible="{= !!${popover>Aussl}}"/>                           
+                    <Text text="{popover>Verid}" />                                   
+                    <Text text="{popover>Rsnum}" />                    
+
+
+                </cells>
+            </ColumnListItem>
+        </items>
+        <columns>
+            <Column>
+				<header>
+					<Label text="{/#MRPDocumentItem/Delb0/@sap:label}"/>
+				</header>	            
+            </Column>
+        <!--    <Column>
+				<header>
+					<Label text="{/#MRPDocumentItem/Extra/@sap:label}"/>
+				</header>	            
+            </Column> --> 
+            <Column>
+				<header>
+					<Label text="{/#MRPDocumentItem/Delnr/@sap:label}"/>
+				</header>	            
+            </Column>                      
+            <Column>
+				<header>
+					<Label text="{/#MRPDocumentItem/Mng01/@sap:label}"/>
+				</header>	            
+            </Column>            
+            <Column>
+				<header>
+					<Label text="{/#MRPDocumentItem/Dat00/@sap:label}"/>
+				</header>	            
+            </Column>            
+            <Column>
+				<header>
+					<Label text="{/#MRPDocumentItem/Dat01/@sap:label}"/>
+				</header>	            
+            </Column>                 
+            <Column>
+				<header>
+					<Label text="{/#MRPDocumentItem/Auslt/@sap:label}"/>
+				</header>	            
+            </Column>              
+            <Column>
+				<header>
+					<Label text="{/#MRPDocumentItem/Verid/@sap:label}"/>
+				</header>	            
+            </Column>                       
+            <Column>
+				<header>
+					<Label text="{/#MRPDocumentItem/Rsnum/@sap:label}"/>
+				</header>	            
+            </Column>            
+
+        </columns>
+    </Table>
+
+
+</core:FragmentDefinition>

@@ -1,0 +1,3562 @@
+{
+ "meta": {
+  "creator": "cds-dk 8.9.3"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "API_INSPECTIONLOT_SRV_0001": {
+   "kind": "service",
+   "@cds.external": true,
+   "@m.IsDefaultEntityContainer": "true",
+   "@sap.message.scope.supported": "true",
+   "@sap.supported.formats": "atom json xlsx"
+  },
+  "API_INSPECTIONLOT_SRV_0001.A_InspectionCharacteristic": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "AtribÃºty kontroly",
+   "elements": {
+    "InspectionLot": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Kontr.dÃ¡vka",
+     "@sap.quickinfo": "ÄÃ­slo kontrolovanej dÃ¡vky",
+     "notNull": true
+    },
+    "InspPlanOperationInternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "AktuÃ¡l.ÄÃ­slo uzla",
+     "@sap.quickinfo": "AktuÃ¡lne ÄÃ­slo uzla z ÄÃ­taÄa zÃ¡kaziek",
+     "notNull": true
+    },
+    "InspectionCharacteristic": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "AtribÃºt kontroly",
+     "@sap.quickinfo": "ÄÃ­slo atribÃºtu kontroly",
+     "notNull": true
+    },
+    "InspectionSpecificationText": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "KrÃ¡tky text atribÃºtu",
+     "@sap.quickinfo": "KrÃ¡tky text k atribÃºtu kontroly"
+    },
+    "HasInspCharcPrtlSmpl": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÄiastkovÃ© vzorky",
+     "@sap.quickinfo": "ÄiastkovÃ© vzorky sÃº moÅ¾nÃ©"
+    },
+    "InspSpecIsQuantitative": {
+     "type": "cds.Boolean",
+     "@sap.label": "Je kvantitatÃ­vny atribÃºt"
+    },
+    "InspSpecIsMeasuredValueRqd": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Zaznamen.namer.hodn.",
+     "@sap.quickinfo": "NameranÃ© hodnoty musia byÅ¥ zaznamenanÃ©"
+    },
+    "InspSpecIsSelectedSetRequired": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "AtribÃºt charakter.",
+     "@sap.quickinfo": "PoÅ¾aduje sa referencia na vlastnosÅ¥ atribÃºtu"
+    },
+    "InspSpecIsLongTermInspection": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DlhodobÃ¡ kontrola"
+    },
+    "InspSpecRecordingType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh zÃ¡znamu"
+    },
+    "InspResultIsDocumentationRqd": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Dokum.vÃ½sledkov",
+     "@sap.quickinfo": "PoÅ¾adovanÃ¡ dokumentÃ¡cia pre vÃ½sledky kontroly"
+    },
+    "InspSpecCharcCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KategÃ³ria atribÃºtu"
+    },
+    "InspSpecResultCalculation": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VypoÄÃ­tanÃ½ atribÃºt",
+     "@sap.quickinfo": "AtribÃºt vzorca"
+    },
+    "InspCharcIsNotPlanned": {
+     "type": "cds.Boolean",
+     "@sap.label": "NeplÃ¡novanÃ½ atribÃºt"
+    },
+    "InspectionMethod": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MetÃ³da kontroly"
+    },
+    "InspectionMethodPlant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod pre metÃ³du kontroly"
+    },
+    "InspectionMethodVersion": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Verzia",
+     "@sap.quickinfo": "ÄÃ­slo verzie metÃ³dy kontroly"
+    },
+    "InspectionSpecificationPlant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod pre kmeÅovÃ½ atribÃºt",
+     "@sap.quickinfo": "ZÃ¡vod pre kmeÅovÃ½ atribÃºt kontroly"
+    },
+    "InspectionSpecification": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KmeÅ.atrib.kont.",
+     "@sap.quickinfo": "KmeÅovÃ½ atribÃºt kontroly"
+    },
+    "InspectionSpecificationVersion": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Verzia",
+     "@sap.quickinfo": "ÄÃ­slo verzie kmeÅovÃ©ho atribÃºtu kontroly"
+    },
+    "InspectionCharacteristicStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Stat.Å¡td.hodn.",
+     "@sap.quickinfo": "Status zÃ¡znamu Å¡tandardnej hodnoty"
+    },
+    "InspSpecDecimalPlaces": {
+     "type": "cds.Integer",
+     "@odata.Type": "Edm.Byte",
+     "@sap.label": "DesatinnÃ© miesta",
+     "@sap.quickinfo": "PoÄet desatinnÃ½ch miest (presnosÅ¥)"
+    },
+    "InspectionSpecificationUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "MernÃ¡ jednotka",
+     "@sap.quickinfo": "MernÃ¡ jednotka, v ktorej sa uloÅ¾ia kvantitatÃ­vne dÃ¡ta",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "InspSampleValuationRule": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Pravidlo vyhodn."
+    },
+    "QuantityUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "MernÃ¡ jedn.vzorky",
+     "@sap.quickinfo": "MernÃ¡ jednotka vzorky",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "InspCharacteristicSampleSize": {
+     "type": "cds.Integer",
+     "@sap.label": "Na kontrolu",
+     "@sap.quickinfo": "VeÄ¾kosÅ¥ vzorky k atribÃºtu na kontrolu"
+    },
+    "InspCharacteristicSampleUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "MernÃ¡ jedn.vzorky",
+     "@sap.quickinfo": "MernÃ¡ jednotka vzorky",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "InspSpecSampleQuantityFactor": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 2,
+     "@sap.label": "ZÃ¡kl.mnoÅ¾st.vzoriek",
+     "@sap.quickinfo": "Koeficient mnoÅ¾stva vzoriek pre vzorku (viacerÃ© MJ vzorky)"
+    },
+    "InspSpecTargetValue": {
+     "type": "cds.Double",
+     "@sap.unit": "InspectionSpecificationUnit",
+     "@sap.label": "CieÄ¾ovÃ¡ hodnota",
+     "@sap.quickinfo": "CieÄ¾ovÃ¡ hodnota pre kvantitatÃ­vny atribÃºt"
+    },
+    "InspSpecFrmtdTargetValue": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "CieÄ¾ovÃ¡ hodnota",
+     "@sap.quickinfo": "CieÄ¾ovÃ¡ hodnota pre kvantitatÃ­vny atribÃºt (formÃ¡tov.)"
+    },
+    "InspSpecHasTargetValue": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NeiniciÃ¡lna",
+     "@sap.quickinfo": "Ak je hodnota nastavenÃ¡, je neiniciÃ¡lna"
+    },
+    "InspSpecUpperLimit": {
+     "type": "cds.Double",
+     "@sap.unit": "InspectionSpecificationUnit",
+     "@sap.label": "Hor.hran.hodnota",
+     "@sap.quickinfo": "HornÃ¡ hraniÄnÃ¡ hodnota"
+    },
+    "InspSpecFrmtdUpperLimit": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Hor.hran.hodnota",
+     "@sap.quickinfo": "HornÃ¡ hraniÄnÃ¡ hodnota (formÃ¡tov.)"
+    },
+    "InspSpecHasUpperLimit": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NeiniciÃ¡lna",
+     "@sap.quickinfo": "Ak je hodnota nastavenÃ¡, je neiniciÃ¡lna"
+    },
+    "InspSpecLowerLimit": {
+     "type": "cds.Double",
+     "@sap.unit": "InspectionSpecificationUnit",
+     "@sap.label": "DolnÃ¡.hraniÄ.hodnota",
+     "@sap.quickinfo": "DolnÃ¡ hraniÄnÃ¡ hodnota"
+    },
+    "InspSpecFrmtdLowerLimit": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DolnÃ¡ hraniÄ.hodnota",
+     "@sap.quickinfo": "DolnÃ¡ hraniÄnÃ¡ hodnota (formÃ¡tov.)"
+    },
+    "InspSpecHasLowerLimit": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NeiniciÃ¡lna",
+     "@sap.quickinfo": "Ak je hodnota nastavenÃ¡, je neiniciÃ¡lna"
+    },
+    "InspSpecImportanceCode": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VÃ¡ha atribÃºtu",
+     "@sap.quickinfo": "VÃ½znamnosÅ¥ atribÃºtu"
+    },
+    "InspLotTestEquipInternalID": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Prostriedok kontroly",
+     "@sap.quickinfo": "Prirad.prostr.kontroly"
+    },
+    "SelectedCodeSet": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sk.kÃ³dov/vÃ½b.mnoÅ¾ina",
+     "@sap.quickinfo": "PriradenÃ¡ skupina kÃ³dov alebo vybranÃ¡ mnoÅ¾ina"
+    },
+    "SelectedCodeSetPlant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod",
+     "@sap.quickinfo": "ZÃ¡vod priradenej vybranej mnoÅ¾iny"
+    },
+    "InspectorQualification": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Kvalif.kontrolÃ³ra",
+     "@sap.quickinfo": "KvalifikÃ¡cia kontrolÃ³ra"
+    },
+    "InspSpecInformationField1": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Inform.pole 1",
+     "@sap.quickinfo": "TextovÃ½ riadok pre dodatoÄnÃ© informÃ¡cie"
+    },
+    "InspSpecInformationField2": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Inform.pole 2",
+     "@sap.quickinfo": "TextovÃ½ riadok pre dodatoÄnÃ© informÃ¡cie"
+    },
+    "InspSpecInformationField3": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "Inform.pole 3",
+     "@sap.quickinfo": "TextovÃ½ riadok pre dodatoÄnÃ© informÃ¡cie"
+    },
+    "InspectionScope": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspCharacteristicSampleUnit",
+     "@sap.label": "Kontrol.mnoÅ¾stvo",
+     "@sap.quickinfo": "MnoÅ¾stvo na kontrolu"
+    },
+    "InspCharcQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "QuantityUnit",
+     "@sap.label": "Kontrol.mnoÅ¾stvo",
+     "@sap.quickinfo": "MnoÅ¾stvo na kontrolu"
+    },
+    "InspSpecControlIndicators": {
+     "type": "cds.String",
+     "length": 30,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Riad.ZnakAtribÃºtu",
+     "@sap.quickinfo": "Maska riadiacich znakov pre atribÃºt kontr/kmeÅ.atrib.kontr."
+    },
+    "CharacteristicAttributeCatalog": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh katalÃ³gu",
+     "@sap.quickinfo": "Druh katalÃ³gu prirad.skupiny kÃ³dov alebo vÃ½berovej mnoÅ¾iny"
+    },
+    "UnplndCharcInspSubsetIntID": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "NeplAtrÄVz",
+     "@sap.quickinfo": "NeplÃ¡novanÃ½ atribÃºt bol zaloÅ¾enÃ½ pri tomto ÄÃ­sle vzorky"
+    },
+    "InspLotDynamicRule": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Pravidlo dynamickej modifikÃ¡cie"
+    },
+    "InspCharcConfirmationNumber": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "ÄÃ­slo potvrdenia",
+     "@sap.quickinfo": "ÄÃ­slo potvrdenia atribÃºtu kontroly",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "ChangedDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@sap.label": "KrÃ¡t.forma vyzn.Äasu",
+     "@sap.quickinfo": "VyznaÄenie Äasu UTC v krÃ¡tkej forme (RRRRMMTThhmmss)"
+    },
+    "to_InspResultValue": {
+     "type": "cds.Composition",
+     "target": "API_INSPECTIONLOT_SRV_0001.A_InspectionResultValue",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "to_InspSmplResult": {
+     "type": "cds.Composition",
+     "target": "API_INSPECTIONLOT_SRV_0001.A_InspSampleResult",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    }
+   }
+  },
+  "API_INSPECTIONLOT_SRV_0001.A_InspectionLot": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta kontrolovanej dÃ¡vky",
+   "elements": {
+    "InspectionLot": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Kontr.dÃ¡vka",
+     "@sap.quickinfo": "ÄÃ­slo kontrolovanej dÃ¡vky",
+     "notNull": true
+    },
+    "Material": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu"
+    },
+    "Batch": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Å arÅ¾a",
+     "@sap.quickinfo": "ÄÃ­slo Å¡arÅ¾e"
+    },
+    "Plant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod"
+    },
+    "InspectionLotOrigin": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PÃ´vod kontrolovanej dÃ¡vky"
+    },
+    "OrderInternalBillOfOperations": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "ÄÃ­slo post.operÃ¡ciÃ­",
+     "@sap.quickinfo": "ÄÃ­slo postupu pre operÃ¡cie v zÃ¡kazke"
+    },
+    "ManufacturingOrder": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VÃ½robnÃ¡ zÃ¡kazka",
+     "@sap.quickinfo": "ÄÃ­slo zÃ¡kazky (vÃ½robnÃ¡ zÃ¡kazka)"
+    },
+    "InspectionLotText": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "Text kontrolovanej dÃ¡vky"
+    },
+    "InspectionLotType": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DrKontr"
+    },
+    "InspectionLotQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotQuantityUnit",
+     "@sap.label": "MnoÅ¾stvo kontrolovanÃ½ch dÃ¡vok"
+    },
+    "InspectionLotActualQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotQuantityUnit",
+     "@sap.label": "SkutoÄnÃ© mnoÅ¾stvo dÃ¡vky"
+    },
+    "InspectionLotDefectiveQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotQuantityUnit",
+     "@sap.label": "ChybnÃ© mnoÅ¾stvo"
+    },
+    "InspectionLotQuantityUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ZÃ¡kl.mer.jednotka",
+     "@sap.quickinfo": "ZÃ¡kl.mernÃ¡ jednotka pre mnoÅ¾stvo kontrolovanej dÃ¡vky",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "InspLotCreatedOnLocalDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "VytvorenÃ¡ dÃ¡vka",
+     "@sap.quickinfo": "DÃ¡tum v Äasovom pÃ¡sme vytvorenia dÃ¡vky"
+    },
+    "InspSubsetFieldCombination": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KombinÃ¡cia pouÅ¾.polÃ­",
+     "@sap.quickinfo": "IdentifikÃ¡tor pre kombinÃ¡ciu polÃ­ kontrolnÃ½ch bodov"
+    },
+    "InspLotNmbrOpenLongTermCharc": {
+     "type": "cds.Integer",
+     "@sap.label": "Otvor.dlhodobÃ© atribÃºty"
+    },
+    "StatusObject": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÄÃ­s.objektu",
+     "@sap.quickinfo": "ÄÃ­slo objektu"
+    },
+    "StatusObjectCategory": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Typ objektu"
+    },
+    "InspectionLotObjectText": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "KrÃ¡tky text objektu",
+     "@sap.quickinfo": "KrÃ¡tky text objektu kontroly"
+    },
+    "StatusProfile": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "SchÃ©ma statusu"
+    },
+    "MatlQualityAuthorizationGroup": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "OprÃ¡vnenie pre materiÃ¡l QM",
+     "@sap.quickinfo": "Skupina oprÃ¡vnenÃ­ pre materiÃ¡l pre aktivity v QM"
+    },
+    "InspectionLotHasQuantity": {
+     "type": "cds.Boolean",
+     "@sap.label": "ZaÃºÄtovanÃ© na zÃ¡sobu v kontrole kvality"
+    },
+    "InspLotIsCreatedAutomatically": {
+     "type": "cds.Boolean",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Kontr.dÃ¡vka vytvor.",
+     "@sap.quickinfo": "KontrolovanÃ¡ dÃ¡vka je automaticky vytvorenÃ¡"
+    },
+    "InspectionLotHasPartialLots": {
+     "type": "cds.Boolean",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Exist.Äiastk.dÃ¡vky"
+    },
+    "InspectionLotHasAppraisalCosts": {
+     "type": "cds.Boolean",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Individ.zÃ¡kazka QM",
+     "@sap.quickinfo": "ZÃ¡znam nÃ¡kl.na kontrolu na individuÃ¡lnej zÃ¡kazke QM"
+    },
+    "InspLotHasSubsets": {
+     "type": "cds.Boolean",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Kontr.s kontr.bodmi",
+     "@sap.quickinfo": "Kontrola s kontrolnÃ½mi bodmi"
+    },
+    "InspLotIsAutomUsgeDcsnPossible": {
+     "type": "cds.Boolean",
+     "@sap.label": "PredpokladÃ¡ sa automa.rozhodn.o plÃ¡nov.",
+     "@sap.quickinfo": "PredpokladÃ¡ sa automatickÃ© rozhodnutie o pouÅ¾itÃ­"
+    },
+    "PurchasingDocumentCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Prebierka"
+    },
+    "InspLotHasConfignSpecification": {
+     "type": "cds.Boolean",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Kontr.podÄ¾a konfig.",
+     "@sap.quickinfo": "Ãdaje pre kontrolu z konfigurÃ¡cie"
+    },
+    "GoodsReceiptIsMovedToBlkdStock": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Blok.zÃ¡soba PM",
+     "@sap.quickinfo": "BlokovanÃ¡ zÃ¡soba prÃ­jmu materiÃ¡lu"
+    },
+    "InspLotIsDocumentationRequired": {
+     "type": "cds.Boolean",
+     "@sap.label": "DokumentÃ¡cia poÅ¾adovanÃ¡"
+    },
+    "InspLotIsTaskListRequired": {
+     "type": "cds.Boolean",
+     "@sap.label": "PlÃ¡n kontroly je nutnÃ½"
+    },
+    "InspLotHasManualSampleSize": {
+     "type": "cds.Boolean",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ManZaloÅ¾Vzorky",
+     "@sap.quickinfo": "ManuÃ¡lne zaloÅ¾enie vzorky"
+    },
+    "InspLotHasMaterialSpec": {
+     "type": "cds.Boolean",
+     "@sap.label": "Kontrola so Å¡pecifikÃ¡ciou materiÃ¡lu"
+    },
+    "InspectionLotApproval": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Povolenie kontrolovanej dÃ¡vky"
+    },
+    "InspLotDigitalSgntrResultsRecg": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Dig.podpis ZV",
+     "@sap.quickinfo": "DigitÃ¡lny podpis v kontr.dÃ¡vke pri zÃ¡zname vÃ½sledkov"
+    },
+    "InspLotDigitalSgntrInUsgeDcsn": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Rozhodnutie o pouÅ¾itÃ­ digit.podpisu",
+     "@sap.quickinfo": "Rozhodnutie o pouÅ¾itÃ­ digitÃ¡lneho podpisu"
+    },
+    "InspLotIsBatchRequired": {
+     "type": "cds.Boolean",
+     "@sap.label": "Schv.prot.Å¡arÅ¾e pot.",
+     "@sap.quickinfo": "SchvÃ¡lenÃ½ protokol Å¡arÅ¾e je potrebnÃ½"
+    },
+    "InspLotUsageInStabilityStudy": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Kontr.dÃ¡v.stab.",
+     "@sap.quickinfo": "KontrolovanÃ¡ dÃ¡vka k Å¡tÃºdii stability"
+    },
+    "InspLotIsStockPostingCompleted": {
+     "type": "cds.Boolean",
+     "@sap.label": "UkonÄenÃ© zaÃºÄtovania zÃ¡sob"
+    },
+    "InspectionLotHasUsageDecision": {
+     "type": "cds.Boolean",
+     "@sap.label": "Rozhodnutie o pouÅ¾itÃ­ vykonanÃ©"
+    },
+    "NumberOfSerialNumbers": {
+     "type": "cds.Integer",
+     "@sap.label": "PoÄet sÃ©r.ÄÃ­sel",
+     "@sap.quickinfo": "PoÄet sÃ©riovÃ½ch ÄÃ­sel"
+    },
+    "InspLotIsSerialNmbrPossible": {
+     "type": "cds.Boolean",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "SÃ©riovÃ© ÄÃ­sla moÅ¾nÃ©",
+     "@sap.quickinfo": "MoÅ¾nÃ© sÃ©riovÃ© ÄÃ­sla pre kontrolovanÃº dÃ¡vku"
+    },
+    "InspectionLotIsSkipped": {
+     "type": "cds.Boolean",
+     "@sap.label": "VynechaÅ¥ dÃ¡vku"
+    },
+    "InspectionLotIsFullInspection": {
+     "type": "cds.Boolean",
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "100%-nÃ¡ kontrola"
+    },
+    "InspectionLotDynamicLevel": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÃroveÅ dynamickej modifikÃ¡cie",
+     "@sap.quickinfo": "ÃroveÅ, na kt.sÃº definovanÃ© parametre dynamickej modifikÃ¡cie"
+    },
+    "SamplingProcedure": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Postup vzorkovania"
+    },
+    "InspLotCreatedOnLocalTime": {
+     "type": "cds.Time",
+     "@sap.label": "VytvorenÃ© o (miestny Äas)",
+     "@sap.quickinfo": "Äas v Äasovom pÃ¡sme vytvorenia dÃ¡vky"
+    },
+    "InspectionLotCreatedBy": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Vytvoril",
+     "@sap.quickinfo": "Autor dÃ¡tovÃ©ho zÃ¡znamu"
+    },
+    "InspectionLotCreatedOn": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum vytvor.",
+     "@sap.quickinfo": "SystÃ©movÃ½ dÃ¡tum vytvorenia dÃ¡tovÃ©ho zÃ¡znamu"
+    },
+    "InspectionLotCreatedOnTime": {
+     "type": "cds.Time",
+     "@sap.label": "VytvorenÃ© o",
+     "@sap.quickinfo": "SystÃ©movÃ½ Äas vytvorenia"
+    },
+    "InspectionLotChangedBy": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Zmenil",
+     "@sap.quickinfo": "Meno pouÅ¾Ã­vateÄ¾a, ktorÃ½ naposledy zmenil dÃ¡tovÃ½ zÃ¡znam"
+    },
+    "InspectionLotChangeDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum zmeny",
+     "@sap.quickinfo": "SystÃ©movÃ½ dÃ¡tum zmeny dÃ¡tovÃ©ho zÃ¡znamu"
+    },
+    "InspectionLotChangeTime": {
+     "type": "cds.Time",
+     "@sap.label": "ZmenenÃ© o",
+     "@sap.quickinfo": "SystÃ©movÃ½ Äas zmeny"
+    },
+    "ChangedDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@sap.label": "KrÃ¡t.forma vyzn.Äasu",
+     "@sap.quickinfo": "VyznaÄenie Äasu UTC v krÃ¡tkej forme (RRRRMMTThhmmss)"
+    },
+    "InspectionLotStartDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "ZaÄatie kontroly",
+     "@sap.quickinfo": "DÃ¡tum zaÄatia kontroly v miestnom Äasovom pÃ¡sme"
+    },
+    "InspectionLotStartTime": {
+     "type": "cds.Time",
+     "@sap.label": "Kontrola spustenÃ¡ o"
+    },
+    "InspectionLotEndDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "UkonÄenie kontroly",
+     "@sap.quickinfo": "DÃ¡tum ukonÄenia kontroly v miestnom Äasovom pÃ¡sme"
+    },
+    "InspectionLotEndTime": {
+     "type": "cds.Time",
+     "@sap.label": "Äas ukonÄenia kontroly"
+    },
+    "BillOfOperationsType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh pracovnÃ©ho postupu"
+    },
+    "BillOfOperationsGroup": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina pracovnÃ½ch post.",
+     "@sap.quickinfo": "Skupina pracovnÃ½ch postupov"
+    },
+    "BillOfOperationsUsage": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PouÅ¾itie pracovnÃ©ho postupu"
+    },
+    "BillOfOperationsVariant": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÄÃ­taÄ skupÃ­n pracovnÃ½ch postupov"
+    },
+    "BillOfOperationsChangeStateID": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "ÄÃ­taÄ",
+     "@sap.quickinfo": "InternÃ½ ÄÃ­taÄ"
+    },
+    "InspectionSubsetType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Typ kontr.bodu"
+    },
+    "SmplDrawingProcedure": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MetÃ³da odberu vzorky"
+    },
+    "SmplDrawingProcedureVersion": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Verzia",
+     "@sap.quickinfo": "ÄÃ­slo verzie metÃ³dy odberu vzoriek"
+    },
+    "SmplDrwgProcedIsConfRequired": {
+     "type": "cds.Boolean",
+     "@sap.label": "VyÅ¾aduje sa potvrdenie",
+     "@sap.quickinfo": "PoÅ¾adovanÃ© potvrdenie pre odber vzorky"
+    },
+    "InspLotSelectionMaterial": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu"
+    },
+    "InspLotSelMatlRevisionLvl": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Stav revÃ­zie"
+    },
+    "InspLotSelectionPlant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod"
+    },
+    "InspLotSelectionSupplier": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DodÃ¡vateÄ¾",
+     "@sap.quickinfo": "ÄÃ­slo ÃºÄtu dodÃ¡vateÄ¾a"
+    },
+    "InspLotSelectionManufacturer": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VÃ½robca",
+     "@sap.quickinfo": "ÄÃ­slo vÃ½robcu"
+    },
+    "InspLotSelectionCustomer": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡kaznÃ­k",
+     "@sap.quickinfo": "ÄÃ­slo ÃºÄtu zÃ¡kaznÃ­ka"
+    },
+    "InspLotSelBillOfOperationsUsge": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PouÅ¾itie",
+     "@sap.quickinfo": "PouÅ¾itie postupu"
+    },
+    "InspLotSelectionValidFromDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "RozhodujÃºci deÅ",
+     "@sap.quickinfo": "RozhodujÃºci deÅ pre vÃ½ber zÃ¡znamov alebo zmenu plÃ¡nov"
+    },
+    "ProductionVersion": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VÃ½robnÃ¡ verzia"
+    },
+    "SalesOperationsPlanningOrder": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "HlaviÄka plÃ¡nu spustenia"
+    },
+    "IsBusinessPurposeCompleted": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÃÄel splnenÃ½",
+     "@sap.quickinfo": "Znak pre splnenÃ½ obchodnÃ½ ÃºÄel"
+    },
+    "Customer": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡kaznÃ­k (prÃ­jemca materiÃ¡lu)"
+    },
+    "Supplier": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DodÃ¡vateÄ¾",
+     "@sap.quickinfo": "ÄÃ­slo ÃºÄtu dodÃ¡vateÄ¾a"
+    },
+    "BatchBySupplier": {
+     "type": "cds.String",
+     "length": 15,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Å arÅ¾a dodÃ¡vateÄ¾a",
+     "@sap.quickinfo": "ÄÃ­slo Å¡arÅ¾e dodÃ¡vateÄ¾a"
+    },
+    "Manufacturer": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VÃ½robca",
+     "@sap.quickinfo": "ÄÃ­slo vÃ½robcu"
+    },
+    "ManufacturerPartNmbr": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l vÃ½robcu"
+    },
+    "MaterialRevisionLevel": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Stav revÃ­zie"
+    },
+    "MaterialIsBatchManaged": {
+     "type": "cds.Boolean",
+     "@sap.label": "DÃ¡vka povinnÃ¡"
+    },
+    "BatchStorageLocation": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sklad pre Å¡arÅ¾u"
+    },
+    "MaterialCompIsSpecialStock": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZvlÃ¡Å¡t.zÃ¡soba",
+     "@sap.quickinfo": "Znak zvlÃ¡Å¡tnej zÃ¡soby"
+    },
+    "PurchasingOrganization": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NÃ¡kupnÃ¡ organizÃ¡cia"
+    },
+    "PurchasingDocument": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NÃ¡kupnÃ½ doklad"
+    },
+    "PurchasingDocumentItem": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "PoloÅ¾ka nÃ¡kupnÃ©ho dokladu"
+    },
+    "ScheduleLine": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Rozvrhnutie",
+     "@sap.quickinfo": "ÄÃ­taÄ rozvrhnutia"
+    },
+    "AccountingDocumentType": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Typ dokumentu"
+    },
+    "MaterialDocumentYear": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Rok materiÃ¡lovÃ©ho dokladu"
+    },
+    "MaterialDocument": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Mater.doklad",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lovÃ©ho dokladu"
+    },
+    "MaterialDocumentItem": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "PoloÅ¾ka materiÃ¡lovÃ©ho dokladu"
+    },
+    "MatlDocLatestPostgDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum ÃºÄtovania",
+     "@sap.quickinfo": "DÃ¡tum ÃºÄtovania v doklade"
+    },
+    "GoodsMovementType": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh pohybu",
+     "@sap.quickinfo": "Druh pohybu (vedenie zÃ¡sob)"
+    },
+    "InspectionLotPlant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod pre kontrolovanÃº dÃ¡vku"
+    },
+    "InspectionLotStorageLocation": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sklad pre zÃ¡sobu ku kontr.dÃ¡vke",
+     "@sap.quickinfo": "Sklad, v ktorom sa nachÃ¡dza zÃ¡soba ku kontr.dÃ¡vke"
+    },
+    "Warehouse": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÄÃ­slo skladu",
+     "@sap.quickinfo": "ÄÃ­slo skladu/skladovÃ½ komplex"
+    },
+    "StorageType": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Typ skladu"
+    },
+    "StorageBin": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skl.miesto",
+     "@sap.quickinfo": "SkladovÃ© miesto"
+    },
+    "SalesOrder": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡kazka odberateÄ¾a",
+     "@sap.quickinfo": "ÄÃ­slo zÃ¡kazky odberateÄ¾a"
+    },
+    "SalesOrderItem": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "PoloÅ¾ka zÃ¡kazky odberateÄ¾a"
+    },
+    "DeliveryDocument": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DodacÃ­ doklad"
+    },
+    "DeliveryDocumentItem": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "PoloÅ¾ka dodacieho dokladu"
+    },
+    "DeliveryCategory": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Typ dodÃ¡vky"
+    },
+    "InspectionDeliveryCategory": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Typ dodÃ¡vky"
+    },
+    "Route": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Trasa"
+    },
+    "BillToPartyCountry": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Å tÃ¡t/regiÃ³n cieÄ¾a"
+    },
+    "SoldToParty": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡kaznÃ­k (zadÃ¡vateÄ¾ zÃ¡kazky)"
+    },
+    "SalesOrganization": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PredajnÃ¡ organizÃ¡cia"
+    },
+    "MaterialByCustomer": {
+     "type": "cds.String",
+     "length": 35,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Mater.zÃ¡kazn.",
+     "@sap.quickinfo": "MateriÃ¡l zÃ¡kaznÃ­ka"
+    },
+    "Language": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "JazykovÃ½ kÄ¾ÃºÄ"
+    },
+    "InspLotNmbrAddlRecordedCharc": {
+     "type": "cds.Integer",
+     "@sap.label": "ZaznamenanÃ© atribÃºty",
+     "@sap.quickinfo": "PoÄet dodatoÄnÃ½ch zÃ¡znamov atribÃºtov"
+    },
+    "InspLotNmbrOpenShortTermCharc": {
+     "type": "cds.Integer",
+     "@sap.label": "KrÃ¡tkodobÃ© atribÃºty",
+     "@sap.quickinfo": "PoÄet otvor.krÃ¡tkodob.atribÃºtov s povinnosÅ¥ou potvrdenia"
+    },
+    "InspectionLotContainer": {
+     "type": "cds.Decimal",
+     "precision": 6,
+     "scale": 3,
+     "@sap.unit": "InspectionLotContainerUnit",
+     "@sap.label": "PoÄet kontajnerov",
+     "@sap.quickinfo": "PoÄet kontejnerov relevantnÃ½ch pre QM"
+    },
+    "InspectionLotContainerUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Jednotka kontajnera",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "InspectionLotSampleQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotSampleUnit",
+     "@sap.label": "VeÄ¾kosÅ¥ vzorky"
+    },
+    "InspectionLotSampleUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "MernÃ¡ jednotka vzorky",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "InspLotDynamicRule": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Pravidlo dynamickej modifikÃ¡cie"
+    },
+    "InspLotDynamicTrggrPoint": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Obd.dyn.mod.",
+     "@sap.quickinfo": "Obdobie dynam.modifikÃ¡cie v kontr.dÃ¡vke"
+    },
+    "InspectionDynamicStage": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "StupeÅ kontroly"
+    },
+    "InspectionSeverity": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "PrÃ­snosÅ¥ kontroly"
+    },
+    "InspLotQtyToFree": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotQuantityUnit",
+     "@sap.label": "VoÄ¾ne pouÅ¾iteÄ¾nÃ¡ zÃ¡soba"
+    },
+    "InspLotQtyToScrap": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotQuantityUnit",
+     "@sap.label": "MnoÅ¾stvo nepodarkov"
+    },
+    "InspLotQtyToSample": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotQuantityUnit",
+     "@sap.label": "Vzorka",
+     "@sap.quickinfo": "MnoÅ¾stvo zaÃºÄtovanÃ© do vzorky"
+    },
+    "InspLotQtyToBlocked": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotQuantityUnit",
+     "@sap.label": "BlokovanÃ¡ zÃ¡soba"
+    },
+    "InspLotQtyToReserves": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotQuantityUnit",
+     "@sap.label": "Rezerva",
+     "@sap.quickinfo": "MnoÅ¾stvo zaÃºÄtovanÃ© do rezerv"
+    },
+    "InspLotQtyToAnotherMaterial": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotQuantityUnit",
+     "@sap.label": "NovÃ½ materiÃ¡l"
+    },
+    "InspLotMaterialPostedTo": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l zaÃºÄtovanÃ½ do"
+    },
+    "InspLotBatchTransferredTo": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Å arÅ¾a prenesenÃ¡ do"
+    },
+    "InspLotQtyReturnedToSupplier": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotQuantityUnit",
+     "@sap.label": "DodÃ¡vka vrÃ¡tenÃ¡ dodÃ¡vateÄ¾ovi"
+    },
+    "InspLotQtyToSpecialStock": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotQuantityUnit",
+     "@sap.label": "InÃ© mnoÅ¾stvo"
+    },
+    "InspLotQtyToOtherStock": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotQuantityUnit",
+     "@sap.label": "InÃ© mnoÅ¾stvo 2"
+    },
+    "InspLotQtyToBePosted": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotQuantityUnit",
+     "@sap.label": "MnoÅ¾stvo na zaÃºÄtovanie"
+    },
+    "InspLotSmplQtyForLongTermChar": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotSampleUnit",
+     "@sap.label": "DlhodobÃ© mnoÅ¾stvo vzoriek"
+    },
+    "InspLotQtyInspected": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotSampleUnit",
+     "@sap.label": "SkontrolovanÃ© mnoÅ¾stvo"
+    },
+    "InspLotQtyDestroyed": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionLotSampleUnit",
+     "@sap.label": "ZniÄenÃ© mnoÅ¾stvo"
+    },
+    "InspectionLotScrapRatio": {
+     "type": "cds.Double",
+     "@sap.label": "Podiel nepodar.",
+     "@sap.quickinfo": "Podiel nepodarkov v kontr.dÃ¡vke"
+    },
+    "InspLotUsageDecisionTool": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ReÅ¾im RP",
+     "@sap.quickinfo": "ReÅ¾im rozhodnutia o pouÅ¾itÃ­ (pÃ´vod rozh.o pouÅ¾.)"
+    },
+    "InspectionLotAllowedScrapRatio": {
+     "type": "cds.Double",
+     "@sap.label": "PrÃ­p.podiel nepod.",
+     "@sap.quickinfo": "PrÃ­pustnÃ½ podiel nepodarkov"
+    },
+    "QualityCostCollector": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡kazka QM",
+     "@sap.quickinfo": "ÄÃ­slo zÃ¡kazky pre zÃ¡znam nÃ¡kladov na kontrolu"
+    },
+    "ConsumptionPosting": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Spotreba",
+     "@sap.quickinfo": "ÃÄtovanie spotreby"
+    },
+    "AccountAssignmentCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Typ priradenia ÃºÄtu"
+    },
+    "PurchasingDocumentItemCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Typ poloÅ¾ky",
+     "@sap.quickinfo": "Typ poloÅ¾ky v nÃ¡kupnom doklade"
+    },
+    "InspLotAcctAssgmtKey": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÄ¾ÃºÄ prirad.ÃºÄtu",
+     "@sap.quickinfo": "KÄ¾ÃºÄ priradenia ÃºÄtu - kontr.dÃ¡vka"
+    },
+    "CostCenter": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NÃ¡kl.stredisko",
+     "@sap.quickinfo": "NÃ¡kladovÃ© stredisko"
+    },
+    "ReservationItem": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "PoloÅ¾ka",
+     "@sap.quickinfo": "ÄÃ­slo poloÅ¾ky rezervÃ¡cie / sekundÃ¡rnej potreby"
+    },
+    "MasterFixedAsset": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DlhodobÃ½ majetok",
+     "@sap.quickinfo": "HlavnÃ© ÄÃ­slo dlhodobÃ©ho majetku"
+    },
+    "FixedAsset": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PodÄÃ­slo",
+     "@sap.quickinfo": "PodÄÃ­slo IM"
+    },
+    "SalesOrdStockWBSElement": {
+     "type": "cds.String",
+     "length": 24,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Prvok Å PP",
+     "@sap.quickinfo": "Prvok Å PP ocenenej jednotlivej zÃ¡soby zÃ¡kaznÃ­ka"
+    },
+    "ProjectNetwork": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "SieÅ¥.diagram",
+     "@sap.quickinfo": "ÄÃ­slo sieÅ¥.diagramu pre priradenie ÃºÄtu"
+    },
+    "NetworkActivityInternalID": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "ÄÃ­taÄ",
+     "@sap.quickinfo": "InternÃ½ ÄÃ­taÄ"
+    },
+    "InventorySpclStkSalesDocument": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Pred.doklad zvlÃ¡Å¡t.zÃ¡soby riad.skladu",
+     "@sap.quickinfo": "PredajnÃ½ doklad zvlÃ¡Å¡tnej zÃ¡soby riad.skladu"
+    },
+    "InventorySpclStkSalesDocItm": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "PolZÃ¡kOdberateÄ¾a",
+     "@sap.quickinfo": "PoloÅ¾ka zÃ¡kazky odberateÄ¾a ocenenej jednotl.zÃ¡soby zÃ¡kaznÃ­ka"
+    },
+    "ProfitabilitySegment": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VÃ½sledkovÃ½ objekt"
+    },
+    "ProfitCenter": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZiskovÃ© stredisko"
+    },
+    "BusinessArea": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PracovnÃ½ Ãºsek"
+    },
+    "GLAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÃÄet hlavnej knihy",
+     "@sap.quickinfo": "ÄÃ­slo ÃºÄtu hlavnej knihy"
+    },
+    "ControllingArea": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NÃ¡kladovÃ½ okruh"
+    },
+    "CompanyCode": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÃÄtovnÃ½ okruh"
+    },
+    "SerialNumberProfile": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Profil sÃ©riov.ÄÃ­sla",
+     "@sap.quickinfo": "Profil sÃ©riovÃ©ho ÄÃ­sla"
+    },
+    "InspLotCostCollectorSalesOrder": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡kazka odberateÄ¾a",
+     "@sap.quickinfo": "ÄÃ­slo zÃ¡kazky odberateÄ¾a"
+    },
+    "InspLotCostCollectorSlsOrdItem": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "PolZÃ¡kOdberateÄ¾a",
+     "@sap.quickinfo": "ÄÃ­slo poloÅ¾ky v zÃ¡kazke odberateÄ¾a"
+    },
+    "InspLotCostCollectorWBSElement": {
+     "type": "cds.String",
+     "length": 24,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Prvok Å PP",
+     "@sap.quickinfo": "Prvok Å¡truktÃºrovanÃ©ho plÃ¡nu projektu (prvok Å PP)"
+    },
+    "InspLotExternalNumber": {
+     "type": "cds.String",
+     "length": 30,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÄÃ­slo kontrolnÃ©ho dokladu"
+    },
+    "InspectionLotPriorityPoints": {
+     "type": "cds.Integer",
+     "@sap.label": "PrioritnÃ© body"
+    },
+    "MaintenancePlan": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PlÃ¡n ÃºdrÅ¾by"
+    },
+    "MaintenancePlanItemIntID": {
+     "type": "cds.String",
+     "length": 16,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PoloÅ¾ka ÃºdrÅ¾by"
+    },
+    "MaintenanceStrategy": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "StratÃ©gia ÃºdrÅ¾by"
+    },
+    "to_InspectionLotWithStatus": {
+     "type": "cds.Association",
+     "target": "API_INSPECTIONLOT_SRV_0001.A_InspectionLotWithStatus",
+     "keys": []
+    }
+   }
+  },
+  "API_INSPECTIONLOT_SRV_0001.A_InspectionLotWithStatus": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "Statusy kontrolovanej dÃ¡vky",
+   "elements": {
+    "InspectionLot": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Kontr.dÃ¡vka",
+     "@sap.quickinfo": "ÄÃ­slo kontrolovanej dÃ¡vky",
+     "notNull": true
+    },
+    "InspectionLotStatusCreated": {
+     "type": "cds.String",
+     "length": 1
+    },
+    "InspectionLotStatusReleased": {
+     "type": "cds.String",
+     "length": 1
+    },
+    "InspectionLotStatusSkip": {
+     "type": "cds.String",
+     "length": 1
+    },
+    "InspLotStatusRsltsConfirmed": {
+     "type": "cds.String",
+     "length": 1
+    },
+    "InspLotStsDefectsRecorded": {
+     "type": "cds.String",
+     "length": 1
+    },
+    "InspLotStsShrtTrmInspCmpltd": {
+     "type": "cds.String",
+     "length": 1
+    },
+    "InspLotStatusInspCompleted": {
+     "type": "cds.String",
+     "length": 1
+    },
+    "InspLotStatusCanceled": {
+     "type": "cds.String",
+     "length": 1
+    },
+    "InspLotStatusRepair": {
+     "type": "cds.String",
+     "length": 1
+    }
+   }
+  },
+  "API_INSPECTIONLOT_SRV_0001.A_InspectionOperation": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "KontrolnÃ© operÃ¡cie",
+   "elements": {
+    "InspectionLot": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Kontr.dÃ¡vka",
+     "@sap.quickinfo": "ÄÃ­slo kontrolovanej dÃ¡vky",
+     "notNull": true
+    },
+    "InspPlanOperationInternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "AktuÃ¡l.ÄÃ­slo uzla",
+     "@sap.quickinfo": "AktuÃ¡lne ÄÃ­slo uzla z ÄÃ­taÄa zÃ¡kaziek",
+     "notNull": true
+    },
+    "OrderInternalBillOfOperations": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "ÄÃ­slo post.operÃ¡ciÃ­",
+     "@sap.quickinfo": "ÄÃ­slo postupu pre operÃ¡cie v zÃ¡kazke"
+    },
+    "InspectionOperation": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "OperÃ¡cia",
+     "@sap.quickinfo": "ÄÃ­slo operÃ¡cie"
+    },
+    "InspectionOperationPlant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod"
+    },
+    "BillOfOperationsType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Typ postupu"
+    },
+    "BOOOperationInternalID": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Uzol postupu",
+     "@sap.quickinfo": "ÄÃ­slo uzla postupu"
+    },
+    "WorkCenterInternalID": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "ID objektu",
+     "@sap.quickinfo": "ID objektu zdroja"
+    },
+    "StatusObject": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÄÃ­s.objektu",
+     "@sap.quickinfo": "ÄÃ­slo objektu"
+    },
+    "OperationControlProfile": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Riadiaci kÄ¾ÃºÄ"
+    },
+    "OperationConfirmation": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "SpÃ¤tnÃ© hlÃ¡senie",
+     "@sap.quickinfo": "ÄÃ­slo spÃ¤t.hlÃ¡senia operÃ¡cie"
+    },
+    "InspectionSubSystem": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "SystÃ©m QDR",
+     "@sap.quickinfo": "IdentifikÃ¡cia subsystÃ©mu pre rozhranie subsystÃ©mu QM"
+    },
+    "OperationText": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "KrÃ¡tky text operÃ¡cie"
+    }
+   }
+  },
+  "API_INSPECTIONLOT_SRV_0001.A_InspectionResult": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "SÃºhrnnÃ© vÃ½sledky kontroly",
+   "elements": {
+    "InspectionLot": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Kontr.dÃ¡vka",
+     "@sap.quickinfo": "ÄÃ­slo kontrolovanej dÃ¡vky",
+     "notNull": true
+    },
+    "InspPlanOperationInternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "AktuÃ¡l.ÄÃ­slo uzla",
+     "@sap.quickinfo": "AktuÃ¡lne ÄÃ­slo uzla z ÄÃ­taÄa zÃ¡kaziek",
+     "notNull": true
+    },
+    "InspectionCharacteristic": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "AtribÃºt kontroly",
+     "@sap.quickinfo": "ÄÃ­slo atribÃºtu kontroly",
+     "notNull": true
+    },
+    "InspectionResultStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Status",
+     "@sap.quickinfo": "Status zÃ¡znamu vÃ½sledkov"
+    },
+    "InspectionResultAttribute": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "AtribÃºt",
+     "@sap.quickinfo": "AtribÃºt zÃ¡zn.vÃ½sledkov (platnÃ½, neplatnÃ½...)"
+    },
+    "InspectionResultOrigin": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PÃ´vod dÃ¡t",
+     "@sap.quickinfo": "PÃ´vod dÃ¡t vÃ½sledkov"
+    },
+    "Inspector": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KontrolÃ³r",
+     "@sap.quickinfo": "Meno kontrolÃ³ra"
+    },
+    "InspectionValuationResult": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Vyhodnot.",
+     "@sap.quickinfo": "Vyhodnotenie vÃ½sledku kontroly"
+    },
+    "InspectionResultMeanValue": {
+     "type": "cds.Double",
+     "@sap.label": "StrednÃ¡ hodnota",
+     "@sap.quickinfo": "AritmetickÃ½ priemer platnÃ½ch nameranÃ½ch hodnÃ´t",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspResultFrmtdMeanValue": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "StrednÃ¡ hodnota",
+     "@sap.quickinfo": "AritmetickÃ¡ strednÃ¡ hodnota platnÃ½ch namer.hodnÃ´t (formÃ¡t.)"
+    },
+    "InspectionResultHasMeanValue": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NeiniciÃ¡lna",
+     "@sap.quickinfo": "Ak je hodnota nastavenÃ¡, je neiniciÃ¡lna",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspectionResultMaximumValue": {
+     "type": "cds.Double",
+     "@sap.label": "Maxim.platnÃ¡ hodnota",
+     "@sap.quickinfo": "MaximÃ¡lna hodnota platnÃ½ch nameranÃ½ch hodnÃ´t",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspResultFrmtdMaximumValue": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Maxim.platnÃ¡ hodnota",
+     "@sap.quickinfo": "MaximÃ¡lna hodnota platnÃ½ch nameranÃ½ch hodnÃ´t - formÃ¡tovanÃ¡"
+    },
+    "InspResultHasMaximumValue": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NeiniciÃ¡lna",
+     "@sap.quickinfo": "Ak je hodnota nastavenÃ¡, je neiniciÃ¡lna",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspectionResultMinimumValue": {
+     "type": "cds.Double",
+     "@sap.label": "Minim.platnÃ¡ hodnota",
+     "@sap.quickinfo": "MinimÃ¡lna hodnota platnÃ½ch nameranÃ½ch hodnÃ´t",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspResultFrmtdMinimumValue": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Minim.platnÃ¡ hodnota",
+     "@sap.quickinfo": "MinimÃ¡l.hodnota platnÃ½ch nameranÃ½ch hodnÃ´t (formÃ¡tov.)"
+    },
+    "InspResultHasMinimumValue": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NeiniciÃ¡lna",
+     "@sap.quickinfo": "Ak je hodnota nastavenÃ¡, je neiniciÃ¡lna",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspectionResultOriginalValue": {
+     "type": "cds.String",
+     "length": 25,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "OriginÃ¡l.hodnota",
+     "@sap.quickinfo": "OriginÃ¡l.hodnota pred spracovanÃ­m zadania"
+    },
+    "InspResultValidValuesNumber": {
+     "type": "cds.Integer",
+     "@sap.label": "SkontrolovanÃ©",
+     "@sap.quickinfo": "PoÄet kontrolov.jednotiek vzoriek"
+    },
+    "InspectionResultText": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "Popis kontroly pre sumarizovanÃ½ vÃ½sledok"
+    },
+    "InspectionResultHasLongText": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DlhÃ½ text",
+     "@sap.quickinfo": "DlhÃ½ text k atribÃºtu plÃ¡nu kontroly existuje"
+    },
+    "CharacteristicAttributeCatalog": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh katalÃ³gu",
+     "@sap.quickinfo": "Druh katalÃ³gu prirad.skupiny kÃ³dov alebo vÃ½berovej mnoÅ¾iny"
+    },
+    "CharacteristicAttributeCodeGrp": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov"
+    },
+    "CharacteristicAttributeCode": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d"
+    },
+    "InspRsltFreeDefinedTestEquip": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.label": "DoplnkovÃ¡ informÃ¡cia",
+     "@sap.quickinfo": "VÅ¡eobecnÃ© informÃ¡cie"
+    },
+    "InspRsltBelowToleranceValsNmbr": {
+     "type": "cds.Integer",
+     "@sap.label": "PoÄet pod",
+     "@sap.quickinfo": "PoÄet nameranÃ½ch hodnÃ´t pod toleranÄnÃ½m intervalom"
+    },
+    "InspRsltAboveToleranceValsNmbr": {
+     "type": "cds.Integer",
+     "@sap.label": "PoÄet nad",
+     "@sap.quickinfo": "PoÄet nameranÃ½ch hodnÃ´t nad toleranÄnÃ½m intervalom"
+    },
+    "InspRsltNonconformingValsNmbr": {
+     "type": "cds.Integer",
+     "@sap.label": "ChybnÃ©",
+     "@sap.quickinfo": "PoÄet chybnÃ½ch jednotiek vzoriek"
+    },
+    "InspectionNumberOfDefects": {
+     "type": "cds.Integer",
+     "@sap.label": "PoÄet chÃ½b",
+     "@sap.quickinfo": "PoÄet zistenÃ½ch chÃ½b"
+    },
+    "DefectClass": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Trieda chÃ½b",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspRsltAboveToleranceFraction": {
+     "type": "cds.Double",
+     "@sap.label": "Podiel nad",
+     "@sap.quickinfo": "OdhadnutÃ½ podiel nad toleranÄnÃ½m intervalom",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspRsltFrmtdAbvTolFraction": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Podiel nad",
+     "@sap.quickinfo": "OdhadovanÃ½ podiel nad toleraÄnÃ½m intervalom (formÃ¡tov.)",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspRsltBelowToleranceFraction": {
+     "type": "cds.Double",
+     "@sap.label": "Podiel pod",
+     "@sap.quickinfo": "OdhadnutÃ½ podiel pod toleranÄnÃ½m intervalom",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspRsltFrmtdBelowTolFraction": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Podiel pod",
+     "@sap.quickinfo": "OdhadovanÃ½ podiel pod toleranÄnÃ½m intervalom (formÃ¡tov.)",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspResultVariance": {
+     "type": "cds.Double",
+     "@sap.label": "Rozptyl",
+     "@sap.quickinfo": "Rozptyl (odchÃ½lka) platnÃ½ch namer.hodnÃ´t",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspResultFrmtdVariance": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "OdchÃ½lka",
+     "@sap.quickinfo": "OdchÃ½lka platnÃ½ch nameranÃ½ch hodnÃ´t (formÃ¡tov.)"
+    },
+    "InspectionResultCatalog2": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh katalÃ³gu",
+     "@sap.quickinfo": "Druh katalÃ³gu prirad.skupiny kÃ³dov alebo vÃ½berovej mnoÅ¾iny"
+    },
+    "InspectionResultCatalog3": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh katalÃ³gu",
+     "@sap.quickinfo": "Druh katalÃ³gu prirad.skupiny kÃ³dov alebo vÃ½berovej mnoÅ¾iny"
+    },
+    "InspectionResultCatalog4": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh katalÃ³gu",
+     "@sap.quickinfo": "Druh katalÃ³gu prirad.skupiny kÃ³dov alebo vÃ½berovej mnoÅ¾iny"
+    },
+    "InspectionResultCatalog5": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh katalÃ³gu",
+     "@sap.quickinfo": "Druh katalÃ³gu prirad.skupiny kÃ³dov alebo vÃ½berovej mnoÅ¾iny"
+    },
+    "InspectionResultCode2": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d"
+    },
+    "InspectionResultCode3": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d"
+    },
+    "InspectionResultCode4": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d"
+    },
+    "InspectionResultCode5": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d"
+    },
+    "InspectionResultCodeGroup2": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov"
+    },
+    "InspectionResultCodeGroup3": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov"
+    },
+    "InspectionResultCodeGroup4": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov"
+    },
+    "InspectionResultCodeGroup5": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov"
+    },
+    "InspectionPartialSampleSize": {
+     "type": "cds.Integer",
+     "@sap.label": "Äiast.vzorky",
+     "@sap.quickinfo": "PoÄet ÄiastkovÃ½ch vzoriek pre atribÃºt"
+    },
+    "InspectionStartDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum zaÄ.kontroly",
+     "@sap.quickinfo": "DÃ¡tum zaÄatia v miest.Äas.pÃ¡sme kontroly"
+    },
+    "InspectionStartTime": {
+     "type": "cds.Time",
+     "@sap.label": "Äas zaÄatia kontroly",
+     "@sap.quickinfo": "Äas zaÄatia v miest.Äas.pÃ¡sme kontroly"
+    },
+    "InspectionEndDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum ukonÄ.kontroly"
+    },
+    "InspectionEndTime": {
+     "type": "cds.Time",
+     "@sap.label": "Äas ukonÄ.kontroly",
+     "@sap.quickinfo": "Äas ukonÄenia miest.Äasov.pÃ¡sma kontroly"
+    },
+    "CreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Vytvoril",
+     "@sap.quickinfo": "Autor dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "CreationDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum vytvor.",
+     "@sap.quickinfo": "SystÃ©movÃ½ dÃ¡tum vytvorenia dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "LastChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Zmenil",
+     "@sap.quickinfo": "Meno pouÅ¾Ã­vateÄ¾a, ktorÃ½ naposledy zmenil dÃ¡tovÃ½ zÃ¡znam",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "LastChangeDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum zmeny",
+     "@sap.quickinfo": "SystÃ©movÃ½ dÃ¡tum zmeny dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "ChangedDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@sap.label": "KrÃ¡t.forma vyzn.Äasu",
+     "@sap.quickinfo": "VyznaÄenie Äasu UTC v krÃ¡tkej forme (RRRRMMTThhmmss)",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    }
+   }
+  },
+  "API_INSPECTIONLOT_SRV_0001.A_InspectionResultValue": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "Jednotl.vÃ½sledky kontroly",
+   "elements": {
+    "InspectionLot": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Kontr.dÃ¡vka",
+     "@sap.quickinfo": "ÄÃ­slo kontrolovanej dÃ¡vky",
+     "notNull": true
+    },
+    "InspPlanOperationInternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "AktuÃ¡l.ÄÃ­slo uzla",
+     "@sap.quickinfo": "AktuÃ¡lne ÄÃ­slo uzla z ÄÃ­taÄa zÃ¡kaziek",
+     "notNull": true
+    },
+    "InspectionCharacteristic": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "AtribÃºt kontroly",
+     "@sap.quickinfo": "ÄÃ­slo atribÃºtu kontroly",
+     "notNull": true
+    },
+    "InspResultValueInternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "JednotlivÃ½ vÃ½sledok",
+     "@sap.quickinfo": "ÄÃ­slo jednotlivÃ©ho vÃ½sledku",
+     "notNull": true
+    },
+    "InspectionResultAttribute": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "AtribÃºt",
+     "@sap.quickinfo": "AtribÃºt zÃ¡zn.vÃ½sledkov (platnÃ½, neplatnÃ½...)"
+    },
+    "InspResultItemInternalID": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Ä.kontr.jednotky",
+     "@sap.quickinfo": "VypoÄÃ­t.ÄÃ­slo kontr.jednotky"
+    },
+    "InspectionSubsetInternalID": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "ÄÃ­slo vzorky"
+    },
+    "InspectionResultMeasuredValue": {
+     "type": "cds.Double",
+     "@sap.label": "NameranÃ¡ hodnota",
+     "@sap.quickinfo": "Namer.hodnota pre jednotku vzoriek",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspResultFrmtdMeasuredValue": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NameranÃ¡ hodnota",
+     "@sap.quickinfo": "NameranÃ¡ hodnota pre jednotku vzorky - formÃ¡tovanÃ¡"
+    },
+    "InspResultHasMeasuredValue": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Namer.hodn.neinic.",
+     "@sap.quickinfo": "NameranÃ¡ hodnota nie je iniciÃ¡lna",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspectionResultOriginalValue": {
+     "type": "cds.String",
+     "length": 25,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "OriginÃ¡l.hodnota",
+     "@sap.quickinfo": "OriginÃ¡l.hodnota pred spracovanÃ­m zadania"
+    },
+    "InspectionNumberOfDefects": {
+     "type": "cds.Integer",
+     "@odata.Type": "Edm.Byte",
+     "@sap.label": "PoÄet chÃ½b",
+     "@sap.quickinfo": "PoÄet zistenÃ½ch chÃ½b"
+    },
+    "DefectClass": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Trieda chÃ½b",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspectionResultText": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "PoznÃ¡m.ku kontr.pre jednotl.hodnotu"
+    },
+    "InspLotSingleUnitNumber": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "ÄÃ­slo jednotl.kusu",
+     "@sap.quickinfo": "ÄÃ­slo jednotl.kusu v kontrolovanej dÃ¡vke"
+    },
+    "InspectionResultItem": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "SÃ©r.ÄÃ­slo",
+     "@sap.quickinfo": "ÄÃ­s.jednotl.kusu kontr.jednotky"
+    },
+    "InspRsltFreeDefinedTestEquip": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.label": "DoplnkovÃ¡ informÃ¡cia",
+     "@sap.quickinfo": "VÅ¡eobecnÃ© informÃ¡cie"
+    },
+    "InspectionValuationResult": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Vyhodnot.",
+     "@sap.quickinfo": "Vyhodnotenie vÃ½sledku kontroly"
+    },
+    "CharacteristicAttributeCodeGrp": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov"
+    },
+    "InspectionResultCodeGroup2": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov"
+    },
+    "InspectionResultCodeGroup3": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov"
+    },
+    "InspectionResultCodeGroup4": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov"
+    },
+    "InspectionResultCodeGroup5": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov"
+    },
+    "CharacteristicAttributeCode": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d"
+    },
+    "InspectionResultCode2": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d"
+    },
+    "InspectionResultCode3": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d"
+    },
+    "InspectionResultCode4": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d"
+    },
+    "InspectionResultCode5": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d"
+    },
+    "CharacteristicAttributeCatalog": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KatalÃ³g",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspectionResultCatalog2": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KatalÃ³g",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspectionResultCatalog3": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KatalÃ³g",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspectionResultCatalog4": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KatalÃ³g",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspectionResultCatalog5": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KatalÃ³g",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "Inspector": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KontrolÃ³r",
+     "@sap.quickinfo": "Meno kontrolÃ³ra"
+    },
+    "InspectionStartDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum zaÄ.kontroly",
+     "@sap.quickinfo": "DÃ¡tum zaÄatia v miest.Äas.pÃ¡sme kontroly"
+    },
+    "InspectionStartTime": {
+     "type": "cds.Time",
+     "@sap.label": "Äas zaÄatia kontroly",
+     "@sap.quickinfo": "Äas zaÄatia v miest.Äas.pÃ¡sme kontroly"
+    },
+    "InspectionEndDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "UkonÄenie kontroly",
+     "@sap.quickinfo": "DÃ¡tum ukonÄenia v miest.Äas.pÃ¡sme kontroly"
+    },
+    "InspectionEndTime": {
+     "type": "cds.Time",
+     "@sap.label": "Äas ukonÄ.kontroly",
+     "@sap.quickinfo": "Äas ukonÄenia miest.Äasov.pÃ¡sma kontroly"
+    },
+    "CreationDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum vytvor.",
+     "@sap.quickinfo": "SystÃ©movÃ½ dÃ¡tum vytvorenia dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "CreationTime": {
+     "type": "cds.Time",
+     "@sap.label": "Äas",
+     "@sap.quickinfo": "SystÃ©movÃ½ Äas vytvorenia dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "CreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Vytvoril",
+     "@sap.quickinfo": "Autor dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "LastChangeDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum zmeny",
+     "@sap.quickinfo": "SystÃ©movÃ½ dÃ¡tum zmeny dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "ChangedTime": {
+     "type": "cds.Time",
+     "@sap.label": "Äas",
+     "@sap.quickinfo": "SystÃ©movÃ½ Äas zmeny dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "LastChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Zmenil",
+     "@sap.quickinfo": "Meno pouÅ¾Ã­vateÄ¾a, ktorÃ½ naposledy zmenil dÃ¡tovÃ½ zÃ¡znam",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "ChangedDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@sap.label": "KrÃ¡t.forma vyzn.Äasu",
+     "@sap.quickinfo": "VyznaÄenie Äasu UTC v krÃ¡tkej forme (RRRRMMTThhmmss)",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    }
+   }
+  },
+  "API_INSPECTIONLOT_SRV_0001.A_InspectionSubset": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "KontrolnÃ© body",
+   "elements": {
+    "InspectionLot": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Kontr.dÃ¡vka",
+     "@sap.quickinfo": "ÄÃ­slo kontrolovanej dÃ¡vky",
+     "notNull": true
+    },
+    "InspPlanOperationInternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "AktuÃ¡l.ÄÃ­slo uzla",
+     "@sap.quickinfo": "AktuÃ¡lne ÄÃ­slo uzla z ÄÃ­taÄa zÃ¡kaziek",
+     "notNull": true
+    },
+    "InspectionSubsetInternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Vzorka",
+     "@sap.quickinfo": "ÄÃ­slo vzorky (vzÅ¥ah.na jeden kontr.bod)",
+     "notNull": true
+    },
+    "Trigger_valuation_ac": {
+     "type": "cds.Boolean",
+     "@sap.label": "Dyn. Action Control",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "@sap.sortable": "false",
+     "@sap.filterable": "false"
+    },
+    "MaterialSample": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Vzorka",
+     "@sap.quickinfo": "ÄÃ­slo fyzickej vzorky"
+    },
+    "Equipment": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Vybavenie",
+     "@sap.quickinfo": "ÄÃ­slo vybavenia"
+    },
+    "FunctionalLocation": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "TechnickÃ© miesto"
+    },
+    "ShopFloorItem": {
+     "type": "cds.Integer64",
+     "@sap.label": "ID serializ.mater.",
+     "@sap.quickinfo": "ID serializovanÃ©ho materiÃ¡lu"
+    },
+    "SelectedCodeSetPlant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod"
+    },
+    "SelectedCodeSet": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VybranÃ¡ mnoÅ¾ina RoP",
+     "@sap.quickinfo": "VybranÃ¡ mnoÅ¾ina rozhodnutia o pouÅ¾itÃ­"
+    },
+    "InspSubsetUsageDcsnCodeGroup": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov RP",
+     "@sap.quickinfo": "Skupina kÃ³dov rozhodnutia o pouÅ¾itÃ­"
+    },
+    "InspSubsetUsageDcsnCode": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d rozh.o pouÅ¾itÃ­",
+     "@sap.quickinfo": "KÃ³d rozhodnutia o pouÅ¾itÃ­"
+    },
+    "InspSubsetUsageDcsnValuation": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Vyhodnotenie kÃ³du"
+    },
+    "InspectionSubsetTime": {
+     "type": "cds.Time",
+     "@sap.label": "PouÅ¾.pole pre Äas"
+    },
+    "InspectionSubsetDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "PouÅ¾.pole pre dÃ¡tum"
+    },
+    "InspSubsetLongNumericKey": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "PouÅ¾.pole pre l0 ÄÃ­slic"
+    },
+    "InspSubsetShortNumericKey": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "PouÅ¾.pole pre 3 ÄÃ­slice"
+    },
+    "InspectionSubsetLongCharKey": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PouÅ¾.pole pre l8 znakov"
+    },
+    "InspectionSubsetShortCharKey": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PouÅ¾.pole pre l0 znakov"
+    },
+    "InspectionPartialLot": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "ÄiastkovÃ¡ dÃ¡vka",
+     "@sap.quickinfo": "ÄÃ­slo Äiastkovej dÃ¡vky"
+    },
+    "Inspector": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KontrolÃ³r",
+     "@sap.quickinfo": "Meno kontrolÃ³ra"
+    },
+    "InspectionSubsetYieldQty": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionSubsetQtyUnit",
+     "@sap.label": "VÃ½Å¥aÅ¾ok kont.bodu",
+     "@sap.quickinfo": "MnoÅ¾.dobr.vÃ½robkov kontr.bodu"
+    },
+    "InspectionSubsetScrapQty": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionSubsetQtyUnit",
+     "@sap.label": "Nepodar.kont.bodu",
+     "@sap.quickinfo": "Nepodar.ku kontr.bodu"
+    },
+    "InspectionSubsetReworkQty": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspectionSubsetQtyUnit",
+     "@sap.label": "MnoÅ¾stvo dodat.prÃ¡ce",
+     "@sap.quickinfo": "MnoÅ¾.dodat.prÃ¡ce pre kontrolnÃ½ bod"
+    },
+    "InspectionSubsetQtyUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "MJ kontr.bodu",
+     "@sap.quickinfo": "MernÃ¡ jednotka kontrol.bodu",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "InspSbstFuncnlLocProperty": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PouÅ¾Ã­v.pole aktÃ­vne",
+     "@sap.quickinfo": "Pole aktÃ­vne",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspSbstEquipProperty": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PouÅ¾Ã­v.pole aktÃ­vne",
+     "@sap.quickinfo": "Pole aktÃ­vne",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspSbstMatlSmplProperty": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PouÅ¾Ã­v.pole aktÃ­vne",
+     "@sap.quickinfo": "Pole aktÃ­vne",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspectionSubsetSortKey": {
+     "type": "cds.String",
+     "length": 70,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KontrolnÃ½ bod",
+     "@sap.quickinfo": "KÄ¾ÃºÄ poÄ¾a (tried.poÄ¾a) kontr.bod",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspSbstDateFldProperty": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PouÅ¾Ã­v.pole aktÃ­vne",
+     "@sap.quickinfo": "Pole aktÃ­vne",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspSbstLongNmbrFldProperty": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PouÅ¾Ã­v.pole aktÃ­vne",
+     "@sap.quickinfo": "Pole aktÃ­vne",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspSbstShrtNmbrFldProperty": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PouÅ¾Ã­v.pole aktÃ­vne",
+     "@sap.quickinfo": "Pole aktÃ­vne",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspSbstLongTxtFldProperty": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PouÅ¾Ã­v.pole aktÃ­vne",
+     "@sap.quickinfo": "Pole aktÃ­vne",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspSbstTimeFldProperty": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PouÅ¾Ã­v.pole aktÃ­vne",
+     "@sap.quickinfo": "Pole aktÃ­vne",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspSbstShrtTxtFldProperty": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PouÅ¾Ã­v.pole aktÃ­vne",
+     "@sap.quickinfo": "Pole aktÃ­vne",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "CreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Vytvoril",
+     "@sap.quickinfo": "Meno referenta, ktorÃ½ pridal objekt",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "CreationDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum vytvor.",
+     "@sap.quickinfo": "SystÃ©movÃ½ dÃ¡tum vytvorenia dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "CreationTime": {
+     "type": "cds.Time",
+     "@sap.label": "VytvorenÃ© o",
+     "@sap.quickinfo": "SystÃ©movÃ½ Äas vytvorenia dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "LastChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Zmenil",
+     "@sap.quickinfo": "Meno referenta, ktorÃ½ zmenil objekt",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "LastChangeDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum zmeny",
+     "@sap.quickinfo": "SystÃ©movÃ½ dÃ¡tum zmeny dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "LastChangeTime": {
+     "type": "cds.Time",
+     "@sap.label": "Äas zmeny",
+     "@sap.quickinfo": "SystÃ©movÃ½ Äas zmeny dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "ChangedDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@sap.label": "KrÃ¡t.forma vyzn.Äasu",
+     "@sap.quickinfo": "VyznaÄenie Äasu UTC v krÃ¡tkej forme (RRRRMMTThhmmss)",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    }
+   },
+   "actions": {
+    "A_InspectionSubsetTrigger_valuation": {
+     "kind": "action",
+     "returns": {
+      "type": "API_INSPECTIONLOT_SRV_0001.A_InspectionSubset"
+     }
+    }
+   }
+  },
+  "API_INSPECTIONLOT_SRV_0001.A_InspLotMatlDocItem": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "ÃÄtovania zÃ¡sob",
+   "elements": {
+    "InspectionLot": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Kontr.dÃ¡vka",
+     "@sap.quickinfo": "ÄÃ­slo kontrolovanej dÃ¡vky",
+     "notNull": true
+    },
+    "InspLotMatlDocItem": {
+     "key": true,
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "ÄÃ­taÄ",
+     "@sap.quickinfo": "InternÃ½ ÄÃ­taÄ pre objekty DB",
+     "notNull": true
+    },
+    "InspLotQtyPosted": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "InspLotMatlDocItmQtyUnit",
+     "@sap.label": "MnoÅ¾stvo v jednotke zadania",
+     "@sap.quickinfo": "MnoÅ¾stvo v MJ zadÃ¡v.mnoÅ¾stva"
+    },
+    "InspLotMatlDocItmQtyUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "MJ zadÃ¡vanÃ©ho mnoÅ¾stva",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "UsageDecisionStockType": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NÃ¡vrh ÃºÄtovania RP",
+     "@sap.quickinfo": "NÃ¡vrh ÃºÄtovania v RP"
+    },
+    "StorageLocation": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sklad"
+    },
+    "InspLotMaterialPostedTo": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PrijÃ­majÃºci materiÃ¡l"
+    },
+    "InspLotBatchTransferredTo": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Å arÅ¾a preskladnenia"
+    },
+    "MaterialDocumentItemText": {
+     "type": "cds.String",
+     "length": 50,
+     "@sap.label": "Text",
+     "@sap.quickinfo": "Text poloÅ¾ky"
+    },
+    "InspLotMatlDocItemType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ReferenÄnÃ½ druh",
+     "@sap.quickinfo": "Druh odkazu medzi kontr.dÃ¡vkou a materiÃ¡l.dokladom",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "MaterialDocument": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Mater.doklad",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lovÃ©ho dokladu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "MaterialDocumentYear": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Rok mater.dokladu",
+     "@sap.quickinfo": "Rok materiÃ¡lovÃ©ho dokladu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "MaterialDocumentItem": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "PoloÅ¾ka mater.dokl.",
+     "@sap.quickinfo": "PoloÅ¾ka v materiÃ¡lovom doklade",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "CreationDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum zadania",
+     "@sap.quickinfo": "DeÅ zadania ÃºÄtovnÃ©ho dokladu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "ChangedDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@sap.label": "KrÃ¡t.forma vyzn.Äasu",
+     "@sap.quickinfo": "VyznaÄenie Äasu UTC v krÃ¡tkej forme (RRRRMMTThhmmss)"
+    },
+    "to_InspLotMatlDocItmSrlNmbr": {
+     "type": "cds.Association",
+     "target": "API_INSPECTIONLOT_SRV_0001.A_InspLotMatlDocItmSrlNmbr",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    }
+   }
+  },
+  "API_INSPECTIONLOT_SRV_0001.A_InspLotMatlDocItmSrlNmbr": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "SÃ©riovÃ© ÄÃ­sla pre ÃºÄtovanie zÃ¡sob",
+   "elements": {
+    "InspectionLot": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Kontr.dÃ¡vka",
+     "@sap.quickinfo": "ÄÃ­slo kontrolovanej dÃ¡vky",
+     "notNull": true
+    },
+    "InspLotMatlDocItem": {
+     "key": true,
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "ÄÃ­taÄ",
+     "@sap.quickinfo": "InternÃ½ ÄÃ­taÄ pre objekty DB",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "Equipment": {
+     "key": true,
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Vybavenie",
+     "@sap.quickinfo": "ÄÃ­slo vybavenia",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false",
+     "notNull": true
+    },
+    "SerialNumber": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "SÃ©riovÃ© ÄÃ­slo"
+    },
+    "InspLotMatlDocItemType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ReferenÄnÃ½ druh",
+     "@sap.quickinfo": "Druh odkazu medzi kontr.dÃ¡vkou a materiÃ¡l.dokladom",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    }
+   }
+  },
+  "API_INSPECTIONLOT_SRV_0001.A_InspLotSerialNumber": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "SÃ©riovÃ© ÄÃ­sla kontrolovanej dÃ¡vky",
+   "elements": {
+    "InspectionLot": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Kontr.dÃ¡vka",
+     "@sap.quickinfo": "ÄÃ­slo kontrolovanej dÃ¡vky",
+     "notNull": true
+    },
+    "SerialNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "SÃ©riovÃ© ÄÃ­slo",
+     "notNull": true
+    }
+   }
+  },
+  "API_INSPECTIONLOT_SRV_0001.A_InspLotUsageDecision": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "Rozhodnutie o pouÅ¾itÃ­",
+   "elements": {
+    "InspectionLot": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Kontr.dÃ¡vka",
+     "@sap.quickinfo": "ÄÃ­slo kontrolovanej dÃ¡vky",
+     "notNull": true
+    },
+    "InspLotUsageDecisionLevel": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Typ rozhod.o pouÅ¾itÃ­",
+     "@sap.quickinfo": "Znak: DÃ¡vka v KK, Äiast.dÃ¡vka, jednotl.kus, takt"
+    },
+    "InspectionLotQualityScore": {
+     "type": "cds.Decimal",
+     "precision": 3,
+     "scale": 0,
+     "@sap.label": "UkazovateÄ¾ kvality"
+    },
+    "InspLotUsageDecisionCatalog": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KatalÃ³g"
+    },
+    "SelectedCodeSetPlant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod"
+    },
+    "InspLotUsgeDcsnSelectedSet": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VybranÃ¡ mnoÅ¾ina RoP",
+     "@sap.quickinfo": "VybranÃ¡ mnoÅ¾ina rozhodnutia o pouÅ¾itÃ­"
+    },
+    "InspLotUsageDecisionCodeGroup": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov rozhodnutia o pouÅ¾itÃ­"
+    },
+    "InspectionLotUsageDecisionCode": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d rozh.o pouÅ¾itÃ­",
+     "@sap.quickinfo": "KÃ³d rozhodnutia o pouÅ¾itÃ­"
+    },
+    "InspLotUsgeDcsnDynValuation": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Vyhodn.dyn.modif.",
+     "@sap.quickinfo": "Vyhodnot.dynam.modifikÃ¡cie podÄ¾a princÃ­pu najhorÅ¡.prÃ­padu"
+    },
+    "InspLotUsageDecisionValuation": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Vyhodnotenie kÃ³du"
+    },
+    "InspLotUsgeDcsnFollowUpAction": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NÃ¡slednÃ¡ akcia"
+    },
+    "InspectionLotUsageDecidedBy": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Rozhodnutie o pouÅ¾itÃ­ vykonal"
+    },
+    "InspectionLotUsageDecidedOn": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Rozhod.o pouÅ¾itÃ­ vykonanÃ© dÅa",
+     "@sap.quickinfo": "DÃ¡tum zaznamenania rozhodnutia o pouÅ¾itÃ­"
+    },
+    "InspLotUsageDecisionTime": {
+     "type": "cds.Time",
+     "@sap.label": "Äas vykonania rozhodnutia o pouÅ¾itÃ­"
+    },
+    "InspLotUsageDecisionChangedBy": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Rozhodnutie o pouÅ¾itÃ­ zmenil"
+    },
+    "InspLotUsageDecisionChangedOn": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum zmeny rozhodnutia o pouÅ¾itÃ­"
+    },
+    "InspLotUsgeDcsnChangedTime": {
+     "type": "cds.Time",
+     "@sap.label": "Rozhodnutie o pouÅ¾itÃ­ zmenenÃ© o",
+     "@sap.quickinfo": "Äas zmeny rozhodnutia o pouÅ¾itÃ­"
+    },
+    "InspLotUsgeDcsnHasLongText": {
+     "type": "cds.Boolean",
+     "@sap.label": "Rozhodnutie o pouÅ¾itÃ­ mÃ¡ dlhÃ½ text"
+    },
+    "ChangedDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@sap.label": "KrÃ¡t.forma vyzn.Äasu",
+     "@sap.quickinfo": "VyznaÄenie Äasu UTC v krÃ¡tkej forme (RRRRMMTThhmmss)"
+    }
+   }
+  },
+  "API_INSPECTIONLOT_SRV_0001.A_InspSampleCharacteristic": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "AtribÃºty kontroly kontrolnÃ½ch bodov",
+   "elements": {
+    "InspectionLot": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Kontr.dÃ¡vka",
+     "@sap.quickinfo": "ÄÃ­slo kontrolovanej dÃ¡vky",
+     "notNull": true
+    },
+    "InspPlanOperationInternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "AktuÃ¡l.ÄÃ­slo uzla",
+     "@sap.quickinfo": "AktuÃ¡lne ÄÃ­slo uzla z ÄÃ­taÄa zÃ¡kaziek",
+     "notNull": true
+    },
+    "InspectionCharacteristic": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "AtribÃºt kontroly",
+     "@sap.quickinfo": "ÄÃ­slo atribÃºtu kontroly",
+     "notNull": true
+    },
+    "InspectionSubsetInternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "ÄÃ­slo vzorky",
+     "notNull": true
+    },
+    "InspectionCharacteristicStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Stat.Å¡td.hodn.",
+     "@sap.quickinfo": "Status zÃ¡znamu Å¡tandardnej hodnoty"
+    },
+    "QualityControlChart": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "RegulaÄnÃ½ diagram",
+     "@sap.quickinfo": "ÄÃ­slo regulaÄnÃ©ho diagramu"
+    },
+    "InspSampleAcceptanceNumber": {
+     "type": "cds.Integer",
+     "@sap.label": "PoÄet prijatÃ­"
+    },
+    "InspSampleRejectionNumber": {
+     "type": "cds.Integer",
+     "@sap.label": "PoÄet zamietnutÃ­"
+    },
+    "InspSampleValuationRule": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Pravidlo vyhodn."
+    },
+    "InspectionSampleSize": {
+     "type": "cds.Integer",
+     "@sap.label": "Na kontrolu",
+     "@sap.quickinfo": "Rozsah vzoriek na kontrolu"
+    },
+    "InspLotDynRuleStage": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "StupeÅ kontroly"
+    },
+    "InspectionSeverity": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "PrÃ­snosÅ¥ kontroly"
+    },
+    "InspSubsetCharcCreationDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum vytvor.",
+     "@sap.quickinfo": "SystÃ©movÃ½ dÃ¡tum vytvorenia dÃ¡tovÃ©ho zÃ¡znamu"
+    },
+    "ChangedDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@sap.label": "KrÃ¡t.forma vyzn.Äasu",
+     "@sap.quickinfo": "VyznaÄenie Äasu UTC v krÃ¡tkej forme (RRRRMMTThhmmss)",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    }
+   }
+  },
+  "API_INSPECTIONLOT_SRV_0001.A_InspSampleResult": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "SumarizovanÃ½ vÃ½sledok kontroly pre kontrolnÃ½ bod",
+   "elements": {
+    "InspectionLot": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Kontr.dÃ¡vka",
+     "@sap.quickinfo": "ÄÃ­slo kontrolovanej dÃ¡vky",
+     "notNull": true
+    },
+    "InspPlanOperationInternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "AktuÃ¡l.ÄÃ­slo uzla",
+     "@sap.quickinfo": "AktuÃ¡lne ÄÃ­slo uzla z ÄÃ­taÄa zÃ¡kaziek",
+     "notNull": true
+    },
+    "InspectionCharacteristic": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "AtribÃºt kontroly",
+     "@sap.quickinfo": "ÄÃ­slo atribÃºtu kontroly",
+     "notNull": true
+    },
+    "InspectionSubsetInternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Äiastk.vzorka",
+     "@sap.quickinfo": "ÄÃ­slo Äiastkovej vzorky",
+     "notNull": true
+    },
+    "Inspector": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KontrolÃ³r",
+     "@sap.quickinfo": "Meno kontrolÃ³ra"
+    },
+    "InspectionResultStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Status",
+     "@sap.quickinfo": "Status zÃ¡znamu vÃ½sledkov"
+    },
+    "InspectionResultOrigin": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PÃ´vod dÃ¡t",
+     "@sap.quickinfo": "PÃ´vod dÃ¡t vÃ½sledkov"
+    },
+    "InspectionStartDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum zaÄ.kontroly",
+     "@sap.quickinfo": "DÃ¡tum zaÄatia v miest.Äas.pÃ¡sme kontroly"
+    },
+    "InspectionStartTime": {
+     "type": "cds.Time",
+     "@sap.label": "Äas zaÄatia kontroly",
+     "@sap.quickinfo": "Äas zaÄatia v miest.Äas.pÃ¡sme kontroly"
+    },
+    "InspectionEndDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "UkonÄenie kontroly",
+     "@sap.quickinfo": "DÃ¡tum ukonÄenia v miest.Äas.pÃ¡sme kontroly"
+    },
+    "InspectionEndTime": {
+     "type": "cds.Time",
+     "@sap.label": "Äas ukonÄ.kontroly",
+     "@sap.quickinfo": "Äas ukonÄenia miest.Äasov.pÃ¡sma kontroly"
+    },
+    "InspectionResultAttribute": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "AtribÃºt",
+     "@sap.quickinfo": "AtribÃºt zÃ¡zn.vÃ½sledkov (platnÃ½, neplatnÃ½...)"
+    },
+    "InspectionValuationResult": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Vyhodnot.",
+     "@sap.quickinfo": "Vyhodnotenie vÃ½sledku kontroly"
+    },
+    "InspResultFrmtdMeanValue": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "StrednÃ¡ hodnota",
+     "@sap.quickinfo": "AritmetickÃ¡ strednÃ¡ hodnota platnÃ½ch namer.hodnÃ´t (formÃ¡t.)"
+    },
+    "InspectionResultHasMeanValue": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NeiniciÃ¡lna",
+     "@sap.quickinfo": "Ak je hodnota nastavenÃ¡, je neiniciÃ¡lna",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspResultFrmtdMaximumValue": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Maxim.platnÃ¡ hodnota",
+     "@sap.quickinfo": "MaximÃ¡lna hodnota platnÃ½ch nameranÃ½ch hodnÃ´t - formÃ¡tovanÃ¡"
+    },
+    "InspResultHasMaximumValue": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NeiniciÃ¡lna",
+     "@sap.quickinfo": "Ak je hodnota nastavenÃ¡, je neiniciÃ¡lna",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspResultFrmtdMinimumValue": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Minim.platnÃ¡ hodnota",
+     "@sap.quickinfo": "MinimÃ¡l.hodnota platnÃ½ch nameranÃ½ch hodnÃ´t (formÃ¡tov.)"
+    },
+    "InspResultHasMinimumValue": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NeiniciÃ¡lna",
+     "@sap.quickinfo": "Ak je hodnota nastavenÃ¡, je neiniciÃ¡lna",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspectionResultOriginalValue": {
+     "type": "cds.String",
+     "length": 25,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "OriginÃ¡l.hodnota",
+     "@sap.quickinfo": "OriginÃ¡l.hodnota pred spracovanÃ­m zadania"
+    },
+    "InspResultValidValuesNumber": {
+     "type": "cds.Integer",
+     "@sap.label": "SkontrolovanÃ©",
+     "@sap.quickinfo": "PoÄet kontrolov.jednotiek vzoriek"
+    },
+    "InspResultNmbrOfRecordedRslts": {
+     "type": "cds.Integer",
+     "@sap.label": "Zaznam.",
+     "@sap.quickinfo": "PoÄ.zaznamenanÃ½ch jednotiek vzoriek"
+    },
+    "InspectionResultText": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "Popis kontroly pre vzorovÃ½ vÃ½sledok"
+    },
+    "InspectionResultHasLongText": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DlhÃ½ text",
+     "@sap.quickinfo": "DlhÃ½ text k atribÃºtu plÃ¡nu kontroly existuje",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "Language": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "JazykovÃ½ kÄ¾ÃºÄ",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspRsltFreeDefinedTestEquip": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.label": "DoplnkovÃ¡ informÃ¡cia",
+     "@sap.quickinfo": "VÅ¡eobecnÃ© informÃ¡cie"
+    },
+    "InspRsltBelowToleranceValsNmbr": {
+     "type": "cds.Integer",
+     "@sap.label": "PoÄet pod",
+     "@sap.quickinfo": "PoÄet nameranÃ½ch hodnÃ´t pod toleranÄnÃ½m intervalom"
+    },
+    "InspRsltAboveToleranceValsNmbr": {
+     "type": "cds.Integer",
+     "@sap.label": "PoÄet nad",
+     "@sap.quickinfo": "PoÄet nameranÃ½ch hodnÃ´t nad toleranÄnÃ½m intervalom"
+    },
+    "InspRsltFrmtdAbvTolFraction": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Podiel nad",
+     "@sap.quickinfo": "OdhadovanÃ½ podiel nad toleraÄnÃ½m intervalom (formÃ¡tov.)",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspRsltFrmtdBelowTolFraction": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Podiel pod",
+     "@sap.quickinfo": "OdhadovanÃ½ podiel pod toleranÄnÃ½m intervalom (formÃ¡tov.)",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "InspResultFrmtdVariance": {
+     "type": "cds.String",
+     "length": 22,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "OdchÃ½lka",
+     "@sap.quickinfo": "OdchÃ½lka platnÃ½ch nameranÃ½ch hodnÃ´t (formÃ¡tov.)"
+    },
+    "InspRsltNonconformingValsNmbr": {
+     "type": "cds.Integer",
+     "@sap.label": "ChybnÃ©",
+     "@sap.quickinfo": "PoÄet chybnÃ½ch jednotiek vzoriek"
+    },
+    "InspectionNumberOfDefects": {
+     "type": "cds.Integer",
+     "@sap.label": "PoÄet chÃ½b",
+     "@sap.quickinfo": "PoÄet zistenÃ½ch chÃ½b",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "CharacteristicAttributeCodeGrp": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov"
+    },
+    "InspectionResultCodeGroup2": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov"
+    },
+    "InspectionResultCodeGroup3": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov"
+    },
+    "InspectionResultCodeGroup4": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov"
+    },
+    "InspectionResultCodeGroup5": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina kÃ³dov"
+    },
+    "CharacteristicAttributeCode": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d"
+    },
+    "InspectionResultCode2": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d"
+    },
+    "InspectionResultCode3": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d"
+    },
+    "InspectionResultCode4": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d"
+    },
+    "InspectionResultCode5": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d"
+    },
+    "CharacteristicAttributeCatalog": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh katalÃ³gu",
+     "@sap.quickinfo": "Druh katalÃ³gu prirad.skupiny kÃ³dov alebo vÃ½berovej mnoÅ¾iny"
+    },
+    "InspectionResultCatalog2": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh katalÃ³gu",
+     "@sap.quickinfo": "Druh katalÃ³gu prirad.skupiny kÃ³dov alebo vÃ½berovej mnoÅ¾iny"
+    },
+    "InspectionResultCatalog3": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh katalÃ³gu",
+     "@sap.quickinfo": "Druh katalÃ³gu prirad.skupiny kÃ³dov alebo vÃ½berovej mnoÅ¾iny"
+    },
+    "InspectionResultCatalog4": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh katalÃ³gu",
+     "@sap.quickinfo": "Druh katalÃ³gu prirad.skupiny kÃ³dov alebo vÃ½berovej mnoÅ¾iny"
+    },
+    "InspectionResultCatalog5": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh katalÃ³gu",
+     "@sap.quickinfo": "Druh katalÃ³gu prirad.skupiny kÃ³dov alebo vÃ½berovej mnoÅ¾iny"
+    },
+    "CreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Vytvoril",
+     "@sap.quickinfo": "Autor dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "CreationDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum vytvor.",
+     "@sap.quickinfo": "SystÃ©movÃ½ dÃ¡tum vytvorenia dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "CreationTime": {
+     "type": "cds.Time",
+     "@sap.label": "Äas",
+     "@sap.quickinfo": "SystÃ©movÃ½ Äas vytvorenia dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "LastChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Zmenil",
+     "@sap.quickinfo": "Meno pouÅ¾Ã­vateÄ¾a, ktorÃ½ naposledy zmenil dÃ¡tovÃ½ zÃ¡znam",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "LastChangeDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum zmeny",
+     "@sap.quickinfo": "SystÃ©movÃ½ dÃ¡tum zmeny dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "ChangedDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@sap.label": "KrÃ¡t.forma vyzn.Äasu",
+     "@sap.quickinfo": "VyznaÄenie Äasu UTC v krÃ¡tkej forme (RRRRMMTThhmmss)",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "ChangedTime": {
+     "type": "cds.Time",
+     "@sap.label": "Äas",
+     "@sap.quickinfo": "SystÃ©movÃ½ Äas zmeny dÃ¡tovÃ©ho zÃ¡znamu",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    }
+   }
+  }
+ }
+}

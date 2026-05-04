@@ -2,19 +2,14 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "cds serve",
+      "name": "Debug (CAP with polling)",
+      "type": "node-terminal",
       "request": "launch",
-      "type": "node",
+      "command": "CHOKIDAR_USEPOLLING=true cds watch",
       "cwd": "${workspaceFolder}",
-      "runtimeExecutable": "cds",
-      "args": [
-        "serve",
-        "--with-mocks",
-        "--in-memory?"
-      ],
-      "skipFiles": [
-        "<node_internals>/**"
-      ]
+      "env": {
+        "NODE_ENV": "development"
+      }
     }
   ]
 }

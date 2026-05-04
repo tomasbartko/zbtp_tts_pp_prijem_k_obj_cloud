@@ -1,0 +1,3916 @@
+{
+ "meta": {
+  "creator": "cds-dk 8.9.3"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "API_PRODUCT_SRV_0001": {
+   "kind": "service",
+   "@cds.external": true,
+   "@m.IsDefaultEntityContainer": "true",
+   "@sap.supported.formats": "atom json xlsx"
+  },
+  "API_PRODUCT_SRV_0001.A_Product": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "Produkt",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "ProductType": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Typ produktu"
+    },
+    "CrossPlantStatus": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "StatProdNadRÃ¡mZÃ¡vodu",
+     "@sap.quickinfo": "Status produktu nad rÃ¡mec zÃ¡vodu"
+    },
+    "CrossPlantStatusValidityDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "PlatnÃ© od",
+     "@sap.quickinfo": "DÃ¡tum, od ktorÃ©ho je platnÃ½ status mat. nad rÃ¡mec zÃ¡vodu"
+    },
+    "CreationDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "ZaloÅ¾enÃ© dÅa",
+     "@sap.quickinfo": "DÃ¡tum vytvorenia",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "CreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Vytvoril",
+     "@sap.quickinfo": "Meno referenta, ktorÃ½ pridal objekt",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "LastChangeDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "PoslednÃ¡ zmena",
+     "@sap.quickinfo": "DÃ¡tum poslednej zmeny",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "LastChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Zmenil",
+     "@sap.quickinfo": "Meno referenta, ktorÃ½ zmenil objekt",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "LastChangeDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@odata.Precision": 7,
+     "@sap.label": "PoslednÃ¡ zmena",
+     "@sap.quickinfo": "VyznaÄenie Äasu zmeny",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "IsMarkedForDeletion": {
+     "type": "cds.Boolean",
+     "@sap.label": "OznaÄenÃ© na vÃ½maz",
+     "@sap.quickinfo": "Znak vÃ½mazu"
+    },
+    "ProductOldID": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "StarÃ© ÄÃ­slo produktu"
+    },
+    "GrossWeight": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "WeightUnit",
+     "@sap.label": "Hmotn.brutto"
+    },
+    "PurchaseOrderQuantityUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Objedn.mer.jednotka",
+     "@sap.quickinfo": "ObjednÃ¡vacia mernÃ¡ jednotka",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "SourceOfSupply": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Zdroj odberu"
+    },
+    "WeightUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Jednotka hmotnosti",
+     "@sap.quickinfo": "Jedn.hmotnosti",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "NetWeight": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "WeightUnit",
+     "@sap.label": "Hmotn.netto"
+    },
+    "CountryOfOrigin": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Å tÃ¡t/regiÃ³n pÃ´vodu",
+     "@sap.quickinfo": "Å tÃ¡t/regiÃ³n pÃ´vodu materiÃ¡lu (pÃ´vod IHK)"
+    },
+    "CompetitorID": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Konkurent"
+    },
+    "ProductGroup": {
+     "type": "cds.String",
+     "length": 9,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina produktov"
+    },
+    "BaseUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ZÃ¡kl. mernÃ¡ jednotka",
+     "@sap.quickinfo": "ZÃ¡kladnÃ¡ mernÃ¡ jednotka",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "ItemCategoryGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VÅ¡eobSkupTypPoloÅ¾",
+     "@sap.quickinfo": "VÅ¡eobecnÃ¡ skupina typov poloÅ¾iek"
+    },
+    "ProductHierarchy": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Hierarchia prod.",
+     "@sap.quickinfo": "Hierarchia produktov"
+    },
+    "Division": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Kateg."
+    },
+    "VarblPurOrdUnitIsActive": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VariabilnÃ¡ OMJ",
+     "@sap.quickinfo": "VariabilnÃ¡ objednÃ¡vacia MJ aktÃ­vna"
+    },
+    "VolumeUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Jednotka objemu",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "MaterialVolume": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "VolumeUnit",
+     "@sap.label": "Objem"
+    },
+    "ANPCode": {
+     "type": "cds.String",
+     "length": 9,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "ANP Code"
+    },
+    "Brand": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZnaÄka"
+    },
+    "ProcurementRule": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Pravidlo obstarania"
+    },
+    "ValidityStartDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "PlatnÃ© od",
+     "@sap.quickinfo": "DÃ¡tum platnÃ½ od"
+    },
+    "LowLevelCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DispoziÄnÃ¡ ÃºroveÅ"
+    },
+    "ProdNoInGenProdInPrepackProd": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "HromadnÃ½ materiÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu hromadnÃ©ho materiÃ¡lu pri mater.prepacku"
+    },
+    "SerialIdentifierAssgmtProfile": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Profil sÃ©riov.ÄÃ­sla",
+     "@sap.quickinfo": "Profil sÃ©riovÃ©ho ÄÃ­sla"
+    },
+    "SizeOrDimensionText": {
+     "type": "cds.String",
+     "length": 32,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VeÄ¾kosÅ¥/rozmer"
+    },
+    "IndustryStandardName": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "OznaÄenie normy",
+     "@sap.quickinfo": "OznaÄenie normy (napr.DIN)"
+    },
+    "ProductStandardID": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "GTIN",
+     "@sap.quickinfo": "Global Trade Item Number (EAN/UPC/GTIN)"
+    },
+    "InternationalArticleNumberCat": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Typ EAN",
+     "@sap.quickinfo": "Typ ÄÃ­sla EAN"
+    },
+    "ProductIsConfigurable": {
+     "type": "cds.Boolean",
+     "@sap.label": "KonfigurovateÄ¾.",
+     "@sap.quickinfo": "Produkt je konfigurovateÄ¾nÃ½"
+    },
+    "IsBatchManagementRequired": {
+     "type": "cds.Boolean",
+     "@sap.label": "Vedenie Å¡arÅ¾Ã­",
+     "@sap.quickinfo": "Znak pre povinnosÅ¥ vedenia Å¡arÅ¾Ã­"
+    },
+    "ExternalProductGroup": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Ext.skup.produktov",
+     "@sap.quickinfo": "ExternÃ¡ skupina produktov"
+    },
+    "CrossPlantConfigurableProduct": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KP nad rÃ¡m.zÃ¡vodu",
+     "@sap.quickinfo": "Produkt konfigurovateÄ¾nÃ½ nad rÃ¡mec zÃ¡vodu"
+    },
+    "SerialNoExplicitnessLevel": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÃroveÅ serializÃ¡cie",
+     "@sap.quickinfo": "ÃroveÅ jednoznaÄnosti pre sÃ©riovÃ© ÄÃ­slo"
+    },
+    "ProductManufacturerNumber": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÄÃ­s.dielov vÃ½robcu",
+     "@sap.quickinfo": "ÄÃ­slo dielu vÃ½robcu"
+    },
+    "ManufacturerNumber": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VÃ½robca",
+     "@sap.quickinfo": "ÄÃ­slo vÃ½robcu"
+    },
+    "ManufacturerPartProfile": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Profil diel.vÃ½r.",
+     "@sap.quickinfo": "Profil dielov vÃ½robcu"
+    },
+    "QltyMgmtInProcmtIsActive": {
+     "type": "cds.Boolean",
+     "@sap.label": "QM v obstaranÃ­-akt.",
+     "@sap.quickinfo": "QM v obstaranÃ­ - aktÃ­vne"
+    },
+    "IndustrySector": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Odvetvie"
+    },
+    "ChangeNumber": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÄÃ­slo zmeny"
+    },
+    "MaterialRevisionLevel": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Stav revÃ­zie"
+    },
+    "HandlingIndicator": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Znak manipulÃ¡cie"
+    },
+    "WarehouseProductGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sklad - sk.materiÃ¡lu",
+     "@sap.quickinfo": "Sklad - skup.materiÃ¡lu"
+    },
+    "WarehouseStorageCondition": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sklad.podmienka",
+     "@sap.quickinfo": "Skladovacia podmienka"
+    },
+    "StandardHandlingUnitType": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Å tandardnÃ½ typ MJ",
+     "@sap.quickinfo": "Å tandard.typ manipulaÄnej jednotky"
+    },
+    "SerialNumberProfile": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Profil sÃ©riov.ÄÃ­sla",
+     "@sap.quickinfo": "Profil sÃ©riovÃ©ho ÄÃ­sla"
+    },
+    "AdjustmentProfile": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Profil Ãºpravy"
+    },
+    "PreferredUnitOfMeasure": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "PreferovanÃ¡ MJ",
+     "@sap.quickinfo": "PreferovanÃ¡ alternatÃ­vna mer.jednotka pre skladovÃ© operÃ¡cie",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "IsPilferable": {
+     "type": "cds.Boolean",
+     "@sap.label": "Riziko krÃ¡deÅ¾e"
+    },
+    "IsRelevantForHzdsSubstances": {
+     "type": "cds.Boolean",
+     "@sap.label": "Rel.pre nebezp.lÃ¡t.",
+     "@sap.quickinfo": "RelevantnÃ© pre nebezpeÄnÃº lÃ¡tku"
+    },
+    "QuarantinePeriod": {
+     "type": "cds.Decimal",
+     "precision": 3,
+     "scale": 0,
+     "@sap.label": "Doba karantÃ©ny"
+    },
+    "TimeUnitForQuarantinePeriod": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ÄasovÃ¡ jednotka",
+     "@sap.quickinfo": "ÄasovÃ¡ jednotka pre dobu karantÃ©ny",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "QualityInspectionGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skup.kontr.kvality",
+     "@sap.quickinfo": "Skupina kontroly kvality"
+    },
+    "AuthorizationGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina oprÃ¡vnenÃ­"
+    },
+    "DocumentIsCreatedByCAD": {
+     "type": "cds.Boolean",
+     "@sap.label": "Znak CAD"
+    },
+    "HandlingUnitType": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Typ manip.jedn."
+    },
+    "HasVariableTareWeight": {
+     "type": "cds.Boolean",
+     "@sap.label": "Vlast.hmotn.var.",
+     "@sap.quickinfo": "VlastnÃ¡ hmotnosÅ¥ variabilnÃ¡"
+    },
+    "MaximumPackagingLength": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "@sap.unit": "UnitForMaxPackagingDimensions",
+     "@sap.label": "Max.dÄºÅ¾ka balenia",
+     "@sap.quickinfo": "MaximÃ¡lna dÄºÅ¾ka balenia pomoc.prostr.balenia"
+    },
+    "MaximumPackagingWidth": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "@sap.unit": "UnitForMaxPackagingDimensions",
+     "@sap.label": "Max.Å¡Ã­rka balenia",
+     "@sap.quickinfo": "MaximÃ¡lna povolenÃ¡ Å¡Ã­rka balenia pre pomoc.prostr.balenia"
+    },
+    "MaximumPackagingHeight": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "@sap.unit": "UnitForMaxPackagingDimensions",
+     "@sap.label": "Max.vÃ½Å¡ka balenia",
+     "@sap.quickinfo": "MaximÃ¡lna vÃ½Å¡ka balenia pomoc.prostr.balenia"
+    },
+    "UnitForMaxPackagingDimensions": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "MernÃ¡ jednotka",
+     "@sap.quickinfo": "MernÃ¡ jednotka pre maximÃ¡lnu dÄºÅ¾ku/Å¡Ã­rku/vÃ½Å¡ku obalu",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "to_Description": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductDescription",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "to_Plant": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductPlant",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "to_ProductBasicText": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductBasicText",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "to_ProductInspectionText": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductInspectionText",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "to_ProductProcurement": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductProcurement",
+     "keys": []
+    },
+    "to_ProductPurchaseText": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductPurchaseText",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "to_ProductQualityMgmt": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductQualityMgmt",
+     "keys": []
+    },
+    "to_ProductSales": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductSales",
+     "keys": []
+    },
+    "to_ProductSalesTax": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductSalesTax",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "to_ProductStorage": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductStorage",
+     "keys": []
+    },
+    "to_ProductUnitsOfMeasure": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductUnitsOfMeasure",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "to_SalesDelivery": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductSalesDelivery",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "to_Valuation": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductValuation",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductBasicText": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.content.version": "1",
+   "@sap.label": "ZÃ¡kladnÃ½ text",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu",
+     "notNull": true
+    },
+    "Language": {
+     "key": true,
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "JazykovÃ½ kÄ¾ÃºÄ",
+     "notNull": true
+    },
+    "LongText": {
+     "type": "cds.LargeString",
+     "@sap.label": "ZnakovÃ½ reÅ¥azec",
+     "@sap.heading": ""
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductDescription": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.content.version": "1",
+   "@sap.label": "Popis produktu",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "Language": {
+     "key": true,
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "JazykovÃ½ kÄ¾ÃºÄ",
+     "notNull": true
+    },
+    "ProductDescription": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "Popis produktu"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductInspectionText": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.content.version": "1",
+   "@sap.label": "Text kontroly",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu",
+     "notNull": true
+    },
+    "Language": {
+     "key": true,
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "JazykovÃ½ kÄ¾ÃºÄ",
+     "notNull": true
+    },
+    "LongText": {
+     "type": "cds.LargeString",
+     "@sap.label": "ZnakovÃ½ reÅ¥azec",
+     "@sap.heading": ""
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductMLAccount": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "ÃÄtovnÃ¡ kniha materiÃ¡lu - ÃºÄet",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu",
+     "notNull": true
+    },
+    "ValuationArea": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Okruh ocenenia",
+     "notNull": true
+    },
+    "ValuationType": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh ocenenia",
+     "notNull": true
+    },
+    "CurrencyRole": {
+     "key": true,
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "Mena/ocenenie",
+     "@sap.quickinfo": "Typ externej meny a nÃ¡hÄ¾ad ocenenia",
+     "notNull": true
+    },
+    "Currency": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Mena",
+     "@sap.quickinfo": "KÄ¾ÃºÄ meny",
+     "@sap.semantics": "currency-code"
+    },
+    "ProductPriceControl": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Riadenie ceny",
+     "@sap.quickinfo": "Znak riadenia ceny"
+    },
+    "PriceUnitQty": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 0,
+     "@sap.label": "CenovÃ¡ jednotka"
+    },
+    "MovingAveragePrice": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "Per.zÃºÄt.cena",
+     "@sap.quickinfo": "PeriodickÃ¡ zÃºÄtovacia cena"
+    },
+    "StandardPrice": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "Å tandardnÃ¡ cena"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductMLPrices": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "Ceny ÃºÄtovnej knihy materiÃ¡lu",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu",
+     "notNull": true
+    },
+    "ValuationArea": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Okruh ocenenia",
+     "notNull": true
+    },
+    "ValuationType": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh ocenenia",
+     "notNull": true
+    },
+    "CurrencyRole": {
+     "key": true,
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "Mena/ocenenie",
+     "@sap.quickinfo": "Typ externej meny a nÃ¡hÄ¾ad ocenenia",
+     "notNull": true
+    },
+    "Currency": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Mena",
+     "@sap.quickinfo": "KÄ¾ÃºÄ meny",
+     "@sap.semantics": "currency-code"
+    },
+    "FuturePrice": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "BudÃºca cena"
+    },
+    "FuturePriceValidityStartDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "PlatÃ­ od"
+    },
+    "PlannedPrice": {
+     "type": "cds.Decimal",
+     "precision": 24,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "NÃ¡klady"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductPlant": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta zÃ¡vodu",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu",
+     "notNull": true
+    },
+    "Plant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod",
+     "notNull": true
+    },
+    "PurchasingGroup": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina nÃ¡kupu"
+    },
+    "CountryOfOrigin": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Å tÃ¡t/regiÃ³n pÃ´vodu",
+     "@sap.quickinfo": "Å tÃ¡t/regiÃ³n pÃ´vodu materiÃ¡lu (pÃ´vod IHK)"
+    },
+    "RegionOfOrigin": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "RegiÃ³n pÃ´vodu",
+     "@sap.quickinfo": "RegiÃ³n pÃ´vodu materiÃ¡lu (nepreferenÄnÃ½ pÃ´vod)"
+    },
+    "ProductionInvtryManagedLoc": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sklad"
+    },
+    "ProfileCode": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Status mater.",
+     "@sap.quickinfo": "Status materiÃ¡lu Å¡pecifickÃ©ho pre zÃ¡vod"
+    },
+    "ProfileValidityStartDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "PlatnÃ© od",
+     "@sap.quickinfo": "DÃ¡tum, od ktorÃ©ho je platnÃ½ status mater.Å¡pecif.pre zÃ¡vod"
+    },
+    "AvailabilityCheckType": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Kontrola disponibil.",
+     "@sap.quickinfo": "KontrolnÃ¡ skupina na kontrolu disponibility"
+    },
+    "FiscalYearVariant": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Variant fiÅ¡k.roka",
+     "@sap.quickinfo": "Variant fiÅ¡kÃ¡lneho roka"
+    },
+    "PeriodType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Znak obdobia"
+    },
+    "ProfitCenter": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZiskovÃ© stredisko"
+    },
+    "Commodity": {
+     "type": "cds.String",
+     "length": 17,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Å tatist.Ä.tovaru",
+     "@sap.quickinfo": "Å tatistickÃ© ÄÃ­slo tovaru"
+    },
+    "GoodsReceiptDuration": {
+     "type": "cds.Decimal",
+     "precision": 3,
+     "scale": 0,
+     "@sap.label": "Doba spracovania PM",
+     "@sap.quickinfo": "Doba spracovania pre prÃ­jem materiÃ¡lu v dÅoch"
+    },
+    "MaintenanceStatusName": {
+     "type": "cds.String",
+     "length": 15,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Status ÃºdrÅ¾by"
+    },
+    "IsMarkedForDeletion": {
+     "type": "cds.Boolean",
+     "@sap.label": "Ozn.vÃ½mazu-Ãºrov.zÃ¡v.",
+     "@sap.quickinfo": "OznaÄenie materiÃ¡lu na Ãºrovni zÃ¡vodu k vÃ½mazu"
+    },
+    "MRPType": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DispoziÄnÃ½ atribÃºt"
+    },
+    "MRPResponsible": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Disponent"
+    },
+    "ABCIndicator": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Znak ABC"
+    },
+    "MinimumLotSizeQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Min.veÄ¾k.dÃ¡vky",
+     "@sap.quickinfo": "MinimÃ¡lna veÄ¾kosÅ¥ dÃ¡vky"
+    },
+    "MaximumLotSizeQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Max.veÄ¾kosÅ¥ dÃ¡vky",
+     "@sap.quickinfo": "MaximÃ¡lna veÄ¾kosÅ¥ dÃ¡vky"
+    },
+    "FixedLotSizeQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "PevnÃ¡ veÄ¾kosÅ¥ dÃ¡vky"
+    },
+    "ConsumptionTaxCtrlCode": {
+     "type": "cds.String",
+     "length": 16,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Riadiaci kÃ³d",
+     "@sap.quickinfo": "Riadiaci kÃ³d pre spotrebnÃ© dane v zahraniÄnom obchode"
+    },
+    "IsCoProduct": {
+     "type": "cds.Boolean",
+     "@sap.label": "SÃºbeÅ¾nÃ½ vÃ½robok"
+    },
+    "ProductIsConfigurable": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KonfigurovatProdukt",
+     "@sap.quickinfo": "KonfigurovateÄ¾nÃ½ produkt"
+    },
+    "StockDeterminationGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sk.stanovenia zÃ¡sob",
+     "@sap.quickinfo": "Skupina stanovenia zÃ¡sob"
+    },
+    "StockInTransferQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit"
+    },
+    "StockInTransitQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit"
+    },
+    "HasPostToInspectionStock": {
+     "type": "cds.Boolean",
+     "@sap.label": "ZaÃºÄtov.do zÃ¡soby KK",
+     "@sap.quickinfo": "MÃ¡ ÃºÄtovanie do zÃ¡soby v kontrole kvality"
+    },
+    "IsBatchManagementRequired": {
+     "type": "cds.Boolean",
+     "@sap.label": "PoÅ¾NaSprÅ arÅ¾Ã­(zÃ¡vod)",
+     "@sap.quickinfo": "Znak poÅ¾iadavky na sprÃ¡vu Å¡arÅ¾Ã­ pre zÃ¡vod"
+    },
+    "SerialNumberProfile": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Profil sÃ©riov.ÄÃ­sla",
+     "@sap.quickinfo": "Profil sÃ©riovÃ©ho ÄÃ­sla"
+    },
+    "IsNegativeStockAllowed": {
+     "type": "cds.Boolean",
+     "@sap.label": "Neg.zÃ¡soby v zÃ¡vode",
+     "@sap.quickinfo": "NegatÃ­vne zÃ¡soby v zÃ¡vode prÃ­pustnÃ©"
+    },
+    "GoodsReceiptBlockedStockQty": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit"
+    },
+    "HasConsignmentCtrl": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Riad. konsign.",
+     "@sap.quickinfo": "Riadenie konsignÃ¡cie"
+    },
+    "FiscalYearCurrentPeriod": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative"
+    },
+    "FiscalMonthCurrentPeriod": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "NonNegative"
+    },
+    "ProcurementType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh obstarania"
+    },
+    "IsInternalBatchManaged": {
+     "type": "cds.Boolean",
+     "@sap.label": "Vedenie Å¡arÅ¾Ã­",
+     "@sap.quickinfo": "Znak vedenia Å¡arÅ¾Ã­ (internÃ½)"
+    },
+    "ProductCFOPCategory": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l: Typ CFOP"
+    },
+    "ProductIsExciseTaxRelevant": {
+     "type": "cds.Boolean",
+     "@sap.label": "Je rel.pre spotrebnÃº daÅ",
+     "@sap.quickinfo": "Znak relevancie spotrebnej dane"
+    },
+    "BaseUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ZÃ¡kl. mernÃ¡ jednotka",
+     "@sap.quickinfo": "ZÃ¡kladnÃ¡ mernÃ¡ jednotka",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "ConfigurableProduct": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Konfig.materiÃ¡l",
+     "@sap.quickinfo": "KonfigurovateÄ¾nÃ½ materiÃ¡l"
+    },
+    "GoodsIssueUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "VÃ½daj.mernÃ¡ jednotka",
+     "@sap.quickinfo": "VÃ½dajovÃ¡ mernÃ¡ jednotka",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "MaterialFreightGroup": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skup.prepravy mater.",
+     "@sap.quickinfo": "Skupina prepravy materiÃ¡lu"
+    },
+    "OriginalBatchReferenceMaterial": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Refer.materiÃ¡- PÅ",
+     "@sap.quickinfo": "ReferenÄnÃ½ materiÃ¡l pre pÃ´vodnÃ© Å¡arÅ¾e"
+    },
+    "OriglBatchManagementIsRequired": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Vykonanie PÅ",
+     "@sap.quickinfo": "Znak pre sprÃ¡vu pÃ´vodnÃ½ch Å¡arÅ¾Ã­"
+    },
+    "ProductIsCriticalPrt": {
+     "type": "cds.Boolean",
+     "@sap.label": "KritickÃ½ diel",
+     "@sap.quickinfo": "Znak: KritickÃ½ diel"
+    },
+    "ProductLogisticsHandlingGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Logist.skup.nÃ¡kladov",
+     "@sap.quickinfo": "LogistickÃ¡ skupina nÃ¡kladov pre vÃ½poÄet pracov. vyÅ¥aÅ¾enosti"
+    },
+    "to_PlantMRPArea": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductPlantMRPArea",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "to_PlantQualityMgmt": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductPlantQualityMgmt",
+     "keys": []
+    },
+    "to_PlantSales": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductPlantSales",
+     "keys": []
+    },
+    "to_PlantStorage": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductPlantStorage",
+     "keys": []
+    },
+    "to_PlantText": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductPlantText",
+     "keys": []
+    },
+    "to_ProdPlantInternationalTrade": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductPlantIntlTrd",
+     "keys": []
+    },
+    "to_ProductPlantCosting": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductPlantCosting",
+     "keys": []
+    },
+    "to_ProductPlantForecast": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductPlantForecasting",
+     "keys": []
+    },
+    "to_ProductPlantProcurement": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductPlantProcurement",
+     "keys": []
+    },
+    "to_ProductSupplyPlanning": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductSupplyPlanning",
+     "keys": []
+    },
+    "to_ProductWorkScheduling": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductWorkScheduling",
+     "keys": []
+    },
+    "to_StorageLocation": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductStorageLocation",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductPlantCosting": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta kalkulÃ¡cie na Ãºrovni zÃ¡vodu",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "Plant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod",
+     "notNull": true
+    },
+    "IsCoProduct": {
+     "type": "cds.Boolean",
+     "@sap.label": "SÃºbeÅ¾nÃ½ vÃ½robok"
+    },
+    "CostingLotSize": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "VeÄ¾.dÃ¡vky pre kalk.",
+     "@sap.quickinfo": "VeÄ¾kosÅ¥ dÃ¡vky pre kalkulÃ¡ciu vÃ½robku"
+    },
+    "VarianceKey": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÄ¾ÃºÄ odchÃ½lky"
+    },
+    "BaseUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ZÃ¡kl. mernÃ¡ jednotka",
+     "@sap.quickinfo": "ZÃ¡kladnÃ¡ mernÃ¡ jednotka",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "TaskListGroupCounter": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÄÃ­taÄ skupÃ­n"
+    },
+    "TaskListGroup": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina postupov",
+     "@sap.quickinfo": "KÄ¾ÃºÄ skupiny postupov"
+    },
+    "TaskListType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Typ postupu"
+    },
+    "CostingProductionVersion": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VÃ½robnÃ¡ verzia",
+     "@sap.quickinfo": "VÃ½robnÃ¡ verzia urÄenÃ¡ ku kalkulÃ¡cii"
+    },
+    "IsFixedPriceCoProduct": {
+     "type": "cds.Boolean",
+     "@sap.label": "SÃºb.vÃ½rob.s pev.cen.",
+     "@sap.quickinfo": "SÃºbeÅ¾nÃ½ vÃ½robok s pevnou cenou"
+    },
+    "CostingSpecialProcurementType": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh Å¡peciÃ¡l.obstarania",
+     "@sap.quickinfo": "Druh Å¡peciÃ¡lneho obstarania pre kalkulÃ¡ciu"
+    },
+    "SourceBOMAlternative": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "AlternatÃ­va kusovn.",
+     "@sap.quickinfo": "AlternatÃ­va kusovnÃ­ka"
+    },
+    "ProductBOMUsage": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PouÅ¾itie kusovnÃ­ka"
+    },
+    "ProductIsCostingRelevant": {
+     "type": "cds.Boolean",
+     "@sap.label": "NekalkulovaÅ¥"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductPlantForecasting": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta prognÃ³zy",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "Plant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod",
+     "notNull": true
+    },
+    "ConsumptionRefUsageEndDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum do",
+     "@sap.quickinfo": "KoneÄ.dÃ¡tum pre refer.materiÃ¡l: Spotreba"
+    },
+    "ConsumptionQtyMultiplier": {
+     "type": "cds.Decimal",
+     "precision": 4,
+     "scale": 2,
+     "@sap.label": "MultiplikÃ¡tor",
+     "@sap.quickinfo": "MultiplikÃ¡tor pre mater.na odber pre spotrebu"
+    },
+    "ConsumptionReferenceProduct": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Ref.mater.:Spotreba",
+     "@sap.quickinfo": "Refer.materiÃ¡l: Spotreba"
+    },
+    "ConsumptionReferencePlant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ReferZÃ¡vod: Spotreba",
+     "@sap.quickinfo": "ReferenÄnÃ½ zÃ¡vod pre spotrebu"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductPlantIntlTrd": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta medzinÃ¡rodnÃ©ho obchodu",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "Plant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod",
+     "notNull": true
+    },
+    "CountryOfOrigin": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Å tÃ¡t/regiÃ³n pÃ´vodu",
+     "@sap.quickinfo": "Å tÃ¡t/regiÃ³n pÃ´vodu produktu"
+    },
+    "RegionOfOrigin": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "RegiÃ³n pÃ´vodu"
+    },
+    "ConsumptionTaxCtrlCode": {
+     "type": "cds.String",
+     "length": 16,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Riadiaci kÃ³d",
+     "@sap.quickinfo": "Riadiaci kÃ³d pre spotrebnÃ© dane v zahraniÄnom obchode"
+    },
+    "ProductCASNumber": {
+     "type": "cds.String",
+     "length": 15,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "CAS-RN (farmÃ¡cia)",
+     "@sap.quickinfo": "ÄÃ­slo CAS pre farmaceutickÃ© vÃ½robky v zahraniÄnom obchode"
+    },
+    "ProdIntlTradeClassification": {
+     "type": "cds.String",
+     "length": 9,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÄÃ­slo PRODCOM/GP",
+     "@sap.quickinfo": "Å tat.vÃ½roby: ÄÃ­slo hlÃ¡senia PRODCOM/GP pre zahr.obchod"
+    },
+    "ExportAndImportProductGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina Intrastat",
+     "@sap.quickinfo": "Skupina materiÃ¡lov pre Intrastat"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductPlantMRPArea": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta dispoziÄnej oblasti",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu",
+     "notNull": true
+    },
+    "Plant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod disp.obl.",
+     "@sap.quickinfo": "Disp.oblasÅ¥: ZÃ¡vod",
+     "notNull": true
+    },
+    "MRPArea": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Disp.oblasÅ¥",
+     "notNull": true
+    },
+    "MRPType": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DispoziÄnÃ½ atribÃºt"
+    },
+    "MRPResponsible": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Disponent"
+    },
+    "MRPGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Disp.skupina",
+     "@sap.quickinfo": "DispoziÄnÃ¡ skupina"
+    },
+    "ReorderThresholdQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Objedn.hladina",
+     "@sap.quickinfo": "ObjednÃ¡vacia hladina"
+    },
+    "PlanningTimeFence": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Horizont fixÃ¡cie"
+    },
+    "LotSizingProcedure": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Met.vÃ½p.veÄ¾k.dÃ¡vky",
+     "@sap.quickinfo": "MetÃ³da vÃ½poÄtu veÄ¾kosti dÃ¡vky v plÃ¡novanÃ­ materiÃ¡lov"
+    },
+    "LotSizeRoundingQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Zaokr.hodnota",
+     "@sap.quickinfo": "Zaokr.hodn.objedn.mnoÅ¾stva"
+    },
+    "MinimumLotSizeQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Min.veÄ¾k.dÃ¡vky",
+     "@sap.quickinfo": "MinimÃ¡lna veÄ¾kosÅ¥ dÃ¡vky"
+    },
+    "MaximumLotSizeQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Max.veÄ¾kosÅ¥ dÃ¡vky",
+     "@sap.quickinfo": "MaximÃ¡lna veÄ¾kosÅ¥ dÃ¡vky"
+    },
+    "MaximumStockQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Max.skladovÃ¡ zÃ¡soba",
+     "@sap.quickinfo": "MaximÃ¡lna skladovÃ¡ zÃ¡soba"
+    },
+    "AssemblyScrapPercent": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 2,
+     "@sap.label": "Nepodar.konÅ¡.cel.(%)",
+     "@sap.quickinfo": "Nepodarok konÅ¡tr.celku v perc."
+    },
+    "ProcurementSubType": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Å peciÃ¡lne obstaranie",
+     "@sap.quickinfo": "Druh Å¡peciÃ¡lneho obstarania"
+    },
+    "DfltStorageLocationExtProcmt": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sklad",
+     "@sap.quickinfo": "PredvolenÃ½ sklad pre externÃ© obstaranie"
+    },
+    "MRPPlanningCalendar": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PlÃ¡novacÃ­ kalendÃ¡r"
+    },
+    "SafetyStockQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "PoistnÃ¡ zÃ¡soba"
+    },
+    "RangeOfCvrgPrflCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Profil dosahu"
+    },
+    "SafetyDuration": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Doba Äas.rez.",
+     "@sap.quickinfo": "Doba Äasovej rezervy (v prac.dÅoch)"
+    },
+    "FixedLotSizeQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "PevnÃ¡ veÄ¾kosÅ¥ dÃ¡vky"
+    },
+    "LotSizeIndependentCosts": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "Fix.nÃ¡kl.na VD",
+     "@sap.quickinfo": "Fix.nÃ¡klady na VD"
+    },
+    "IsStorageCosts": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d.sklad.nÃ¡kladov",
+     "@sap.quickinfo": "KÃ³d percent skladovacÃ­ch nÃ¡kladov"
+    },
+    "RqmtQtyRcptTaktTmeInWrkgDays": {
+     "type": "cds.Decimal",
+     "precision": 3,
+     "scale": 0,
+     "@sap.label": "Doba taktu"
+    },
+    "SrvcLvl": {
+     "type": "cds.Decimal",
+     "precision": 3,
+     "scale": 1,
+     "@sap.label": "StupDodÃ¡vPriprav(%)",
+     "@sap.quickinfo": "Stup.priprav.dodÃ¡vky"
+    },
+    "IsMarkedForDeletion": {
+     "type": "cds.Boolean",
+     "@sap.label": "OznaÄenie na vÃ½maz",
+     "@sap.quickinfo": "OznaÄ.na vÃ½maz"
+    },
+    "PerdPrflForSftyTme": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÄasovÃ½ profil",
+     "@sap.quickinfo": "Profil obdobia Äasovej rezervy"
+    },
+    "IsMRPDependentRqmt": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Relev.p.disp.",
+     "@sap.quickinfo": "RelevantnosÅ¥ dispozÃ­cie pre sekundÃ¡rne potreby"
+    },
+    "IsSafetyTime": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZnDobyÄasRez",
+     "@sap.quickinfo": "Znak doby Äasovej rezervy (s alebo bez doby Äas.rezervy)"
+    },
+    "PlannedDeliveryDurationInDays": {
+     "type": "cds.Decimal",
+     "precision": 3,
+     "scale": 0,
+     "@sap.label": "PlÃ¡n.dodacia lehota",
+     "@sap.quickinfo": "PlÃ¡n.dod.lehota v dÅoch"
+    },
+    "IsPlannedDeliveryTime": {
+     "type": "cds.Boolean",
+     "@sap.label": "ZohÄ¾.plÃ¡n.dod.leh.",
+     "@sap.quickinfo": "ZohÄ¾adnenie plÃ¡novanej dodacej lehoty dispoziÄnej oblasti"
+    },
+    "Currency": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Mena",
+     "@sap.quickinfo": "KÄ¾ÃºÄ meny",
+     "@sap.semantics": "currency-code"
+    },
+    "BaseUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ZÃ¡kl. mernÃ¡ jednotka",
+     "@sap.quickinfo": "ZÃ¡kladnÃ¡ mernÃ¡ jednotka",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "PlanAndOrderDayDetermination": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DispoziÄnÃ½ rytmus"
+    },
+    "RoundingProfile": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Profil zaokrÃºhlenia",
+     "@sap.quickinfo": "Profil zaokrÃºhl."
+    },
+    "StorageLocation": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sklad"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductPlantProcurement": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta obstarania",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "Plant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod",
+     "notNull": true
+    },
+    "IsAutoPurOrdCreationAllowed": {
+     "type": "cds.Boolean",
+     "@sap.label": "Aut.objednÃ¡vka",
+     "@sap.quickinfo": "Znak: &quot;AutomatickÃ¡ objednÃ¡vka dovolenÃ¡&quot;"
+    },
+    "IsSourceListRequired": {
+     "type": "cds.Boolean",
+     "@sap.label": "Povin.zaraÄovaÄa",
+     "@sap.quickinfo": "Znak: PovinnosÅ¥ zaraÄovaÄa"
+    },
+    "SourceOfSupplyCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Zdroj odberu"
+    },
+    "ItmIsRlvtToJITDelivSchedules": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "JIT DodÃ¡vka",
+     "@sap.quickinfo": "JIT PlÃ¡ny dodÃ¡vok"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductPlantQualityMgmt": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta riadenia kvality",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "Plant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod",
+     "notNull": true
+    },
+    "MaximumStoragePeriod": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 0,
+     "@sap.label": "Max.doba skladov.",
+     "@sap.quickinfo": "Maxim.doba skladovania"
+    },
+    "QualityMgmtCtrlKey": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Riadiaci kÄ¾ÃºÄ QM",
+     "@sap.quickinfo": "Riadiaci kÄ¾ÃºÄ pre riadenie kvality v obstarÃ¡vanÃ­"
+    },
+    "MatlQualityAuthorizationGroup": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "OprÃ¡vn.pre mat.- QM",
+     "@sap.quickinfo": "Skupina oprÃ¡vnenÃ­ pre materiÃ¡l pre aktivity v QM"
+    },
+    "HasPostToInspectionStock": {
+     "type": "cds.Boolean",
+     "@sap.label": "ZaÃºÄtov.do zÃ¡soby KK",
+     "@sap.quickinfo": "MÃ¡ ÃºÄtovanie do zÃ¡soby v kontrole kvality"
+    },
+    "InspLotDocumentationIsRequired": {
+     "type": "cds.Boolean",
+     "@sap.label": "PovinnosÅ¥ dokument.",
+     "@sap.quickinfo": "Znak pre povinnosÅ¥ dokumentÃ¡cie"
+    },
+    "SuplrQualityManagementSystem": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "CieÄ¾ovÃ½ systÃ©m QM",
+     "@sap.quickinfo": "CieÄ¾ovÃ½ systÃ©m QM pre dodÃ¡vateÄ¾a"
+    },
+    "RecrrgInspIntervalTimeInDays": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 0,
+     "@sap.label": "Interval kontroly",
+     "@sap.quickinfo": "Interval aÅ¾ do nasledujÃºcej opakovanej kontroly"
+    },
+    "ProductQualityCertificateType": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Typ osvedÄenia"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductPlantSales": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta predaja na Ãºrovni zÃ¡vodu",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "Plant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod",
+     "notNull": true
+    },
+    "LoadingGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "SkupNaklÃ¡d"
+    },
+    "ReplacementPartType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VÃ½mennÃ½ diel"
+    },
+    "CapPlanningQuantityInBaseUoM": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "ZÃ¡kl.mnoÅ¾.",
+     "@sap.quickinfo": "ZÃ¡klad.mnoÅ¾.pre plÃ¡novanie kapacÃ­t v expedÃ­cii"
+    },
+    "ProductShippingProcessingTime": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 2,
+     "@sap.label": "Doba spracovania",
+     "@sap.quickinfo": "Doba spracovania expedÃ­cie"
+    },
+    "WrkCentersShipgSetupTimeInDays": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 2,
+     "@sap.label": "PrÃ­pravnÃ½ Äas",
+     "@sap.quickinfo": "Äas prÃ­pravy na expedÃ­ciu"
+    },
+    "AvailabilityCheckType": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Kontrola disponibil.",
+     "@sap.quickinfo": "KontrolnÃ¡ skupina na kontrolu disponibility"
+    },
+    "BaseUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ZÃ¡kl. mernÃ¡ jednotka",
+     "@sap.quickinfo": "ZÃ¡kladnÃ¡ mernÃ¡ jednotka",
+     "@sap.semantics": "unit-of-measure"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductPlantStorage": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta skladu na Ãºrovni zÃ¡vodu",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "Plant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod",
+     "notNull": true
+    },
+    "InventoryForCycleCountInd": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Znak inventÃºry-ÄC",
+     "@sap.quickinfo": "Znak inventÃºry pre cyklickÃº inventÃºru"
+    },
+    "ProvisioningServiceLevel": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Stup.priprav.dodÃ¡vky",
+     "@sap.quickinfo": "StupeÅ pripravenosti dodÃ¡vky SMH /systÃ©m mat.hospodÃ¡rstva/"
+    },
+    "CycleCountingIndicatorIsFixed": {
+     "type": "cds.Boolean",
+     "@sap.label": "Znak CC fixnÃ½",
+     "@sap.quickinfo": "Znak CC je fixnÃ½"
+    },
+    "ProdMaximumStoragePeriodUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Äas.jednotka",
+     "@sap.quickinfo": "Jednotka pre maximÃ¡l.dobu skladovania",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "WrhsMgmtPtwyAndStkRemovalStrgy": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Uskl./vysk.mat.",
+     "@sap.quickinfo": "StratÃ©gia uskladnenia a vyskladnenia materiÃ¡lu"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductPlantText": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.content.version": "1",
+   "@sap.label": "Text k zÃ¡vodu",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu",
+     "notNull": true
+    },
+    "Plant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod",
+     "notNull": true
+    },
+    "LongText": {
+     "type": "cds.LargeString",
+     "@sap.label": "ZnakovÃ½ reÅ¥azec",
+     "@sap.heading": ""
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductProcurement": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "ZÃ¡kladnÃ© dÃ¡ta obstarania",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu",
+     "notNull": true
+    },
+    "PurchaseOrderQuantityUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Objedn.mer.jednotka",
+     "@sap.quickinfo": "ObjednÃ¡vacia mernÃ¡ jednotka",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "VarblPurOrdUnitStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VariabilnÃ¡ OMJ",
+     "@sap.quickinfo": "VariabilnÃ¡ objednÃ¡vacia MJ aktÃ­vna"
+    },
+    "PurchasingAcknProfile": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÄ¾ÃºÄ hodnoty nÃ¡kupu",
+     "@sap.quickinfo": "KÄ¾ÃºÄ hodnÃ´t nÃ¡kupu"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductPurchaseText": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.content.version": "1",
+   "@sap.label": "Text nÃ¡kupu",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu",
+     "notNull": true
+    },
+    "Language": {
+     "key": true,
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "JazykovÃ½ kÄ¾ÃºÄ",
+     "notNull": true
+    },
+    "LongText": {
+     "type": "cds.LargeString",
+     "@sap.label": "ZnakovÃ½ reÅ¥azec",
+     "@sap.heading": ""
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductQualityMgmt": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "ZÃ¡kl.dÃ¡ta riadenia kvality",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "QltyMgmtInProcmtIsActive": {
+     "type": "cds.Boolean",
+     "@sap.label": "QM v obstaranÃ­-akt.",
+     "@sap.quickinfo": "QM v obstaranÃ­ - aktÃ­vne"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductSales": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "ZÃ¡kladnÃ© dÃ¡ta predaja",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu",
+     "notNull": true
+    },
+    "SalesStatus": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "StMatPresLinOdb",
+     "@sap.quickinfo": "Status materiÃ¡lu presahujÃºci lÃ­niu odbytu"
+    },
+    "SalesStatusValidityDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "PlatnosÅ¥ produktu nad rÃ¡mec lÃ­nie odbytu",
+     "@sap.quickinfo": "ZaÄiatok platnosti statusu produktu nad rÃ¡mec lÃ­nie odbytu"
+    },
+    "TaxClassification": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DaÅovÃ¡ klasifikÃ¡cia",
+     "@sap.quickinfo": "DaÅovÃ¡ klasifikÃ¡cia pre materiÃ¡l"
+    },
+    "TransportationGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina prepravy"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductSalesDelivery": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta predajnej organizÃ¡cie",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "ProductSalesOrg": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PredajnÃ¡ organizÃ¡cia",
+     "notNull": true
+    },
+    "ProductDistributionChnl": {
+     "key": true,
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Cesta odbytu",
+     "notNull": true
+    },
+    "MinimumOrderQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Min.zÃ¡kazk.mnoÅ¾stvo",
+     "@sap.quickinfo": "MinimÃ¡l.zÃ¡kazk.mnoÅ¾.v zÃ¡kl.mernej jednotke"
+    },
+    "SupplyingPlant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ExpediÄnÃ½ zÃ¡vod",
+     "@sap.quickinfo": "ExpediÄnÃ½ zÃ¡vod (vlastnÃ½ alebo externÃ½)"
+    },
+    "PriceSpecificationProductGroup": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina stanov.cien",
+     "@sap.quickinfo": "Skupina stanovenia ceny produktu"
+    },
+    "AccountDetnProductGroup": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skup.prir.ÃºÄtu mat.",
+     "@sap.quickinfo": "Skupina prirad.ÃºÄtu pre materiÃ¡l"
+    },
+    "DeliveryNoteProcMinDelivQty": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Min.mnoÅ¾stvo dodÃ¡vky",
+     "@sap.quickinfo": "MinimÃ¡lne mnoÅ¾stvo dodÃ¡vky pri spracovanÃ­ dodacieho listu"
+    },
+    "ItemCategoryGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina typov poloÅ¾.",
+     "@sap.quickinfo": "Skupina typov poloÅ¾iek z kmeÅ.sÃºb.materiÃ¡lu"
+    },
+    "DeliveryQuantityUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "MernÃ¡ jednotka",
+     "@sap.quickinfo": "MernÃ¡ jednotka dodÃ¡vky",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "DeliveryQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "DeliveryQuantityUnit",
+     "@sap.label": "MernÃ¡ jedn.dodÃ¡vky",
+     "@sap.quickinfo": "MernÃ¡ jednotka dodÃ¡vky"
+    },
+    "ProductSalesStatus": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Status odbytu",
+     "@sap.quickinfo": "Å¡pecifickÃ¡ lÃ­nia odbytu statusu materiÃ¡lu"
+    },
+    "ProductSalesStatusValidityDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "PlatnÃ© od",
+     "@sap.quickinfo": "DÃ¡tum, od ktorÃ©ho platÃ­ status materiÃ¡lu &quot;Odbyt&quot;"
+    },
+    "SalesMeasureUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "MernÃ¡ jedn.predaja",
+     "@sap.quickinfo": "MernÃ¡ jednotka predaja",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "IsMarkedForDeletion": {
+     "type": "cds.Boolean",
+     "@sap.label": "OznKVÃ½m-lÃ­nia odbytu",
+     "@sap.quickinfo": "Znak: OznaÄenie k vÃ½mazu materiÃ¡lu na Ãºrovni lÃ­nie odbytu"
+    },
+    "ProductHierarchy": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Hierarchia prod.",
+     "@sap.quickinfo": "Hierarchia produktov"
+    },
+    "FirstSalesSpecProductGroup": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina produktov 1"
+    },
+    "SecondSalesSpecProductGroup": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina produktov 2"
+    },
+    "ThirdSalesSpecProductGroup": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina produktov 3"
+    },
+    "FourthSalesSpecProductGroup": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina produktov 4"
+    },
+    "FifthSalesSpecProductGroup": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina produktov 5"
+    },
+    "MinimumMakeToOrderOrderQty": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Minim.mnoÅ¾.kus.vÃ½r.",
+     "@sap.quickinfo": "MinimÃ¡lne mnoÅ¾stvo kusovej vÃ½roby"
+    },
+    "BaseUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ZÃ¡kl. mernÃ¡ jednotka",
+     "@sap.quickinfo": "ZÃ¡kladnÃ¡ mernÃ¡ jednotka",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "LogisticsStatisticsGroup": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Å tat.skup.materiÃ¡lu",
+     "@sap.quickinfo": "Å tatist.skup.materiÃ¡lu"
+    },
+    "VolumeRebateGroup": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina bonusov"
+    },
+    "ProductCommissionGroup": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina provÃ­ziÃ­"
+    },
+    "CashDiscountIsDeductible": {
+     "type": "cds.Boolean",
+     "@sap.label": "SkontovateÄ¾nÃ½",
+     "@sap.quickinfo": "Znak: SkontovateÄ¾nÃ½"
+    },
+    "PricingReferenceProduct": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Mat.pre predl.ceny"
+    },
+    "RoundingProfile": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Profil zaokrÃºhlenia",
+     "@sap.quickinfo": "Profil zaokrÃºhl."
+    },
+    "ProductUnitGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina mer.jednot.",
+     "@sap.quickinfo": "Skupina mernÃ½ch jednotiek"
+    },
+    "VariableSalesUnitIsNotAllowed": {
+     "type": "cds.Boolean",
+     "@sap.label": "MJP nie je variabil.",
+     "@sap.quickinfo": "VariabilnÃ¡ mernÃ¡ jednotka predaja nie je povolenÃ¡"
+    },
+    "ProductHasAttributeID01": {
+     "type": "cds.Boolean",
+     "@sap.label": "AtribÃºt produktu 1",
+     "@sap.quickinfo": "ID pre atribÃºt produktu 1"
+    },
+    "ProductHasAttributeID02": {
+     "type": "cds.Boolean",
+     "@sap.label": "AtribÃºt vÃ½robku 2",
+     "@sap.quickinfo": "ID pre atribÃºt vÃ½robku 2"
+    },
+    "ProductHasAttributeID03": {
+     "type": "cds.Boolean",
+     "@sap.label": "AtribÃºt vÃ½robku 3",
+     "@sap.quickinfo": "ID pre atribÃºt vÃ½robku 3"
+    },
+    "ProductHasAttributeID04": {
+     "type": "cds.Boolean",
+     "@sap.label": "AtribÃºt vÃ½robku 4",
+     "@sap.quickinfo": "ID pre atribÃºt vÃ½robku 4"
+    },
+    "ProductHasAttributeID05": {
+     "type": "cds.Boolean",
+     "@sap.label": "AtribÃºt vÃ½robku 5",
+     "@sap.quickinfo": "ID pre atribÃºt vÃ½robku 5"
+    },
+    "ProductHasAttributeID06": {
+     "type": "cds.Boolean",
+     "@sap.label": "AtribÃºt vÃ½robku 6",
+     "@sap.quickinfo": "ID pre atribÃºt vÃ½robku 6"
+    },
+    "ProductHasAttributeID07": {
+     "type": "cds.Boolean",
+     "@sap.label": "AtribÃºtu vÃ½robku 7",
+     "@sap.quickinfo": "ID pre atribÃºt vÃ½robku 7"
+    },
+    "ProductHasAttributeID08": {
+     "type": "cds.Boolean",
+     "@sap.label": "AtribÃºt vÃ½robku 8",
+     "@sap.quickinfo": "ID pre atribÃºt vÃ½robku 8"
+    },
+    "ProductHasAttributeID09": {
+     "type": "cds.Boolean",
+     "@sap.label": "AtribÃºt vÃ½robku 9",
+     "@sap.quickinfo": "ID pre atribÃºt vÃ½robku 9"
+    },
+    "ProductHasAttributeID10": {
+     "type": "cds.Boolean",
+     "@sap.label": "AtribÃºt vÃ½robku 10",
+     "@sap.quickinfo": "ID pre atribÃºt vÃ½robku 10"
+    },
+    "to_SalesTax": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductSalesTax",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "to_SalesText": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductSalesText",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductSalesTax": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta DPH",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "Country": {
+     "key": true,
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Å tÃ¡t/regiÃ³n odosl.",
+     "@sap.quickinfo": "Å tÃ¡t/regiÃ³n odoslania (z ktorÃ©ho sa tovar odosiela)",
+     "notNull": true
+    },
+    "TaxCategory": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh daÅ.podmienky",
+     "@sap.quickinfo": "Typ daÅovej podmienky (daÅ z predaja, daÅ z prid.hodnoty...)",
+     "notNull": true
+    },
+    "TaxClassification": {
+     "key": true,
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductSalesText": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.content.version": "1",
+   "@sap.label": "Text predaja",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "ProductSalesOrg": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PredajnÃ¡ organizÃ¡cia",
+     "notNull": true
+    },
+    "ProductDistributionChnl": {
+     "key": true,
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Cesta odbytu",
+     "notNull": true
+    },
+    "Language": {
+     "key": true,
+     "type": "cds.String",
+     "length": 2,
+     "@sap.label": "JazykovÃ½ kÄ¾ÃºÄ",
+     "notNull": true
+    },
+    "LongText": {
+     "type": "cds.LargeString",
+     "@sap.label": "ZnakovÃ½ reÅ¥azec",
+     "@sap.heading": ""
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductStorage": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "ZÃ¡kladnÃ© dÃ¡ta skladu",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu",
+     "notNull": true
+    },
+    "StorageConditions": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sklad.podmienky",
+     "@sap.quickinfo": "Skladovacie podmienky"
+    },
+    "TemperatureConditionInd": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "TeplotnÃ¡ podmienka",
+     "@sap.quickinfo": "Znak pre teplotnÃº podmienku"
+    },
+    "HazardousMaterialNumber": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÄÃ­s.nebezpeÄ.lÃ¡tky",
+     "@sap.quickinfo": "ÄÃ­slo nebezpeÄnej lÃ¡tky"
+    },
+    "NmbrOfGROrGISlipsToPrintQty": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "MnoÅ¾.prÃ­j.materiÃ¡lu",
+     "@sap.quickinfo": "MnoÅ¾stvo: Stanovenie poÄtu sprievodiek na tlaÄ"
+    },
+    "LabelType": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh etiketovania"
+    },
+    "LabelForm": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Forma etiketovania"
+    },
+    "MinRemainingShelfLife": {
+     "type": "cds.Decimal",
+     "precision": 4,
+     "scale": 0,
+     "@sap.label": "Zost.min.doba trvan.",
+     "@sap.quickinfo": "Min.zost.doba platnosti"
+    },
+    "ExpirationDate": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DÃ¡tum vÃ½behu",
+     "@sap.quickinfo": "DÃ¡tum minimÃ¡lnej trvanlivosti / dÃ¡tum expirÃ¡cie"
+    },
+    "ShelfLifeExpirationDatePeriod": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Znak obdobia DMT",
+     "@sap.quickinfo": "Znak obdobia pre dÃ¡tum minimÃ¡lnej trvanlivosti"
+    },
+    "TotalShelfLife": {
+     "type": "cds.Decimal",
+     "precision": 4,
+     "scale": 0,
+     "@sap.label": "Celk.trvanlivosÅ¥"
+    },
+    "BaseUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ZÃ¡kl. mernÃ¡ jednotka",
+     "@sap.quickinfo": "ZÃ¡kladnÃ¡ mernÃ¡ jednotka",
+     "@sap.semantics": "unit-of-measure"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductStorageLocation": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta skladu",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu",
+     "notNull": true
+    },
+    "Plant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod",
+     "notNull": true
+    },
+    "StorageLocation": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sklad",
+     "notNull": true
+    },
+    "WarehouseStorageBin": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "SkladovÃ© miesto",
+     "@sap.quickinfo": "Skl.miesto"
+    },
+    "MaintenanceStatus": {
+     "type": "cds.String",
+     "length": 15,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Status ÃºdrÅ¾by",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "PhysicalInventoryBlockInd": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Blokov.invent.",
+     "@sap.quickinfo": "Znak blokovania inventÃºry"
+    },
+    "CreationDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "ZaloÅ¾enÃ© dÅa",
+     "@sap.quickinfo": "DÃ¡tum vytvorenia",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "IsMarkedForDeletion": {
+     "type": "cds.Boolean",
+     "@sap.label": "OznKVÃ½m -Ãºrov.skladu",
+     "@sap.quickinfo": "OznaÄenie materiÃ¡lu na Ãºrovni skladu k vÃ½mazu"
+    },
+    "DateOfLastPostedCntUnRstrcdStk": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum posl.inventÃºry",
+     "@sap.quickinfo": "DÃ¡tum poslednej zaÃºÄtovanej inventÃºry"
+    },
+    "InventoryCorrectionFactor": {
+     "type": "cds.Double",
+     "@sap.label": "KorekÄ.koef.zÃ¡sob",
+     "@sap.quickinfo": "KorekÄ.koeficient zÃ¡sob"
+    },
+    "InvtryRestrictedUseStockInd": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Obmedzene pouÅ¾iteÄ¾nÃ¡",
+     "@sap.quickinfo": "Znak inventÃºry pre obmedzene pouÅ¾iteÄ¾nÃº zÃ¡sobu"
+    },
+    "InvtryCurrentYearStockInd": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "StavSkl.zÃ¡s.vTR",
+     "@sap.quickinfo": "Znak inventÃºry pre stav skladovacÃ­ch zÃ¡sob v tomto roku"
+    },
+    "InvtryQualInspCurrentYrStkInd": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡s.v kontr.kval.BR",
+     "@sap.quickinfo": "Znak inventÃºry pre zÃ¡sobu v kontr.kvality v sÃºÄasnom roku"
+    },
+    "InventoryBlockStockInd": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "BlokovanÃ¡ zÃ¡soba",
+     "@sap.quickinfo": "Znak inventÃºry pre zablokovanÃº zÃ¡sobu"
+    },
+    "InvtryRestStockPrevPeriodInd": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ObmedzPouÅ¾iteÄ¾nÃ¡",
+     "@sap.quickinfo": "Znak inventÃºry pre obmedzene pouÅ¾iteÄ¾.zÃ¡sobu predch.obdobÃ­"
+    },
+    "InventoryStockPrevPeriod": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "SkladovÃ¡ zÃ¡soba PR",
+     "@sap.quickinfo": "Zn.invent.pre stav skladovÃ½ch zÃ¡sob predch.obd."
+    },
+    "InvtryStockQltyInspPrevPeriod": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡sob.v KK pred.ob.",
+     "@sap.quickinfo": "Znak inventÃºry pre zÃ¡sobu v kontr.kvality predch.obdobia"
+    },
+    "HasInvtryBlockStockPrevPeriod": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "BlokovanÃ¡ zÃ¡soba PO",
+     "@sap.quickinfo": "Znak inventÃºry pre zablokovanÃº zÃ¡sobu predch.obdobia"
+    },
+    "FiscalYearCurrentPeriod": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative"
+    },
+    "FiscalMonthCurrentPeriod": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "NonNegative"
+    },
+    "FiscalYearCurrentInvtryPeriod": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "FiÅ¡kÃ¡lny rok aktuÃ¡lnych znakov inventÃºry",
+     "@sap.heading": ""
+    },
+    "LeanWrhsManagementPickingArea": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Obl.prÃ­p.mat.na odb.",
+     "@sap.quickinfo": "OblasÅ¥ prÃ­pravy materiÃ¡lu k odberu pre lean WM"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductSupplyPlanning": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta plÃ¡novania obstarania",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "Plant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod",
+     "notNull": true
+    },
+    "FixedLotSizeQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "PevnÃ¡ veÄ¾kosÅ¥ dÃ¡vky"
+    },
+    "MaximumLotSizeQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Max.veÄ¾kosÅ¥ dÃ¡vky",
+     "@sap.quickinfo": "MaximÃ¡lna veÄ¾kosÅ¥ dÃ¡vky"
+    },
+    "MinimumLotSizeQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Min.veÄ¾k.dÃ¡vky",
+     "@sap.quickinfo": "MinimÃ¡lna veÄ¾kosÅ¥ dÃ¡vky"
+    },
+    "LotSizeRoundingQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Zaokr.hodnota",
+     "@sap.quickinfo": "Zaokr.hodn.objedn.mnoÅ¾stva"
+    },
+    "LotSizingProcedure": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Met.vÃ½p.veÄ¾k.dÃ¡vky",
+     "@sap.quickinfo": "MetÃ³da vÃ½poÄtu veÄ¾kosti dÃ¡vky v plÃ¡novanÃ­ materiÃ¡lov"
+    },
+    "MRPType": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DispoziÄnÃ½ atribÃºt"
+    },
+    "MRPResponsible": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Disponent"
+    },
+    "SafetyStockQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "PoistnÃ¡ zÃ¡soba"
+    },
+    "MinimumSafetyStockQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Min.poist.zÃ¡s.",
+     "@sap.quickinfo": "MinimÃ¡lna poistnÃ¡ zÃ¡soba"
+    },
+    "PlanningTimeFence": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Horizont fixÃ¡cie"
+    },
+    "ABCIndicator": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Znak ABC"
+    },
+    "MaximumStockQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Max.skladovÃ¡ zÃ¡soba",
+     "@sap.quickinfo": "MaximÃ¡lna skladovÃ¡ zÃ¡soba"
+    },
+    "ReorderThresholdQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Objedn.hladina",
+     "@sap.quickinfo": "ObjednÃ¡vacia hladina"
+    },
+    "PlannedDeliveryDurationInDays": {
+     "type": "cds.Decimal",
+     "precision": 3,
+     "scale": 0,
+     "@sap.label": "PlÃ¡n.dodacia lehota",
+     "@sap.quickinfo": "PlÃ¡n.dod.lehota v dÅoch"
+    },
+    "SafetyDuration": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Doba Äas.rez.",
+     "@sap.quickinfo": "Doba Äasovej rezervy (v prac.dÅoch)"
+    },
+    "PlanningStrategyGroup": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skup.stratÃ©giÃ­",
+     "@sap.quickinfo": "Skupina stratÃ©giÃ­ plÃ¡novania"
+    },
+    "TotalReplenishmentLeadTime": {
+     "type": "cds.Decimal",
+     "precision": 3,
+     "scale": 0,
+     "@sap.label": "CelkovÃ¡ doba obnovy",
+     "@sap.quickinfo": "CelkovÃ¡ doba obnovy (pracovnÃ© dni)"
+    },
+    "ProcurementType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh obstarania"
+    },
+    "ProcurementSubType": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Å peciÃ¡lne obstaranie",
+     "@sap.quickinfo": "Druh Å¡peciÃ¡lneho obstarania"
+    },
+    "AssemblyScrapPercent": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 2,
+     "@sap.label": "Nepodar.konÅ¡.cel.(%)",
+     "@sap.quickinfo": "Nepodarok konÅ¡tr.celku v perc."
+    },
+    "AvailabilityCheckType": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Kontrola disponibil.",
+     "@sap.quickinfo": "KontrolnÃ¡ skupina na kontrolu disponibility"
+    },
+    "GoodsReceiptDuration": {
+     "type": "cds.Decimal",
+     "precision": 3,
+     "scale": 0,
+     "@sap.label": "Doba spracovania PM",
+     "@sap.quickinfo": "Doba spracovania pre prÃ­jem materiÃ¡lu v dÅoch"
+    },
+    "MRPGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Disp.skupina",
+     "@sap.quickinfo": "DispoziÄnÃ¡ skupina"
+    },
+    "DfltStorageLocationExtProcmt": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sklad",
+     "@sap.quickinfo": "PredvolenÃ½ sklad pre externÃ© obstaranie"
+    },
+    "ProdRqmtsConsumptionMode": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ReÅ¾im zÃºÄtovania"
+    },
+    "BackwardCnsmpnPeriodInWorkDays": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Obdobie spotreby: SpÃ¤Å¥",
+     "@sap.quickinfo": "Interval spÃ¤tnÃ©ho zÃºÄtovania"
+    },
+    "FwdConsumptionPeriodInWorkDays": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Obdobie spotreby: Dopredu"
+    },
+    "BaseUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ZÃ¡kl. mernÃ¡ jednotka",
+     "@sap.quickinfo": "ZÃ¡kladnÃ¡ mernÃ¡ jednotka",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "PlanAndOrderDayDetermination": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DispoziÄnÃ½ rytmus"
+    },
+    "RoundingProfile": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Profil zaokrÃºhlenia",
+     "@sap.quickinfo": "Profil zaokrÃºhl."
+    },
+    "LotSizeIndependentCosts": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "Fix.nÃ¡kl.na VD",
+     "@sap.quickinfo": "Fix.nÃ¡klady na VD"
+    },
+    "MRPPlanningCalendar": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PlÃ¡novacÃ­ kalendÃ¡r"
+    },
+    "RangeOfCvrgPrflCode": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Profil dosahu"
+    },
+    "IsSafetyTime": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZnDobyÄasRez",
+     "@sap.quickinfo": "Znak doby Äasovej rezervy (s alebo bez doby Äas.rezervy)"
+    },
+    "PerdPrflForSftyTme": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ÄasovÃ½ profil",
+     "@sap.quickinfo": "Profil obdobia Äasovej rezervy"
+    },
+    "IsMRPDependentRqmt": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Relev.p.disp.",
+     "@sap.quickinfo": "RelevantnosÅ¥ dispozÃ­cie pre sekundÃ¡rne potreby"
+    },
+    "InHouseProductionTime": {
+     "type": "cds.Decimal",
+     "precision": 3,
+     "scale": 0,
+     "@sap.label": "Doba vlastnej vÃ½roby"
+    },
+    "ProductIsForCrossProject": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Nad rÃ¡m.proj.",
+     "@sap.quickinfo": "Znak pre materiÃ¡l nad rÃ¡mec projektu"
+    },
+    "StorageCostsPercentageCode": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d.sklad.nÃ¡kladov",
+     "@sap.quickinfo": "KÃ³d percent skladovacÃ­ch nÃ¡kladov"
+    },
+    "SrvcLvl": {
+     "type": "cds.Decimal",
+     "precision": 3,
+     "scale": 1,
+     "@sap.label": "StupDodÃ¡vPriprav(%)",
+     "@sap.quickinfo": "Stup.priprav.dodÃ¡vky"
+    },
+    "MRPAvailabilityType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZmieÅ¡.dispozÃ­cia",
+     "@sap.quickinfo": "Znak zmieÅ¡anÃ½ch dispozÃ­ciÃ­"
+    },
+    "FollowUpProduct": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NÃ¡slednÃ½ materiÃ¡l"
+    },
+    "RepetitiveManufacturingIsAllwd": {
+     "type": "cds.Boolean",
+     "@sap.label": "SÃ©riovÃ¡ vÃ½roba aktivovanÃ¡"
+    },
+    "DependentRequirementsType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Jednotl./sÃºhr.",
+     "@sap.quickinfo": "Znak pre jednotlivÃ© a sÃºhrnnÃ© potreby"
+    },
+    "IsBulkMaterialComponent": {
+     "type": "cds.Boolean",
+     "@sap.label": "SypkÃ½ materiÃ¡l",
+     "@sap.quickinfo": "Znak: SypkÃ½ materiÃ¡l"
+    },
+    "RepetitiveManufacturingProfile": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Profil sÃ©riovej vÃ½roby"
+    },
+    "RqmtQtyRcptTaktTmeInWrkgDays": {
+     "type": "cds.Decimal",
+     "precision": 3,
+     "scale": 0,
+     "@sap.label": "Doba taktu"
+    },
+    "ForecastRequirementsAreSplit": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Znak rozdelenia"
+    },
+    "EffectiveOutDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum vÃ½behu"
+    },
+    "MRPProfile": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "DispoziÄnÃ½ profil",
+     "@sap.quickinfo": "MateriÃ¡l: DispoziÄnÃ½ profil"
+    },
+    "ComponentScrapInPercent": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 2,
+     "@sap.label": "Nepodark.kompon.(%)",
+     "@sap.quickinfo": "NepodarkovosÅ¥ komponentov v percentÃ¡ch"
+    },
+    "ProductIsToBeDiscontinued": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Znak vÃ½behu"
+    },
+    "ProdRqmtsAreConsolidated": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Zhrnutie potrieb",
+     "@sap.quickinfo": "Znak pre zhrnutie potrieb"
+    },
+    "MatlCompIsMarkedForBackflush": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "RetrogrÃ¡dny odber",
+     "@sap.quickinfo": "Znak: RetrogrÃ¡dny odber"
+    },
+    "ProposedProductSupplyArea": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "NavrhovanÃ¡ OZV",
+     "@sap.quickinfo": "NavrhovanÃ¡ OZV v kmeÅ.sÃºbore materiÃ¡lu"
+    },
+    "Currency": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Mena",
+     "@sap.quickinfo": "KÄ¾ÃºÄ meny",
+     "@sap.semantics": "currency-code"
+    },
+    "PlannedOrderActionControl": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Riadenie akcie",
+     "@sap.quickinfo": "Riadenie akcie: Spracovanie plÃ¡n.zÃ¡kazky"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductUnitsOfMeasure": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.content.version": "1",
+   "@sap.label": "MernÃ© jednotky",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "AlternativeUnit": {
+     "key": true,
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "AlternatÃ­vna MJ",
+     "@sap.quickinfo": "Alternat.mernÃ¡ jedn.k sklad.mernej jednotke",
+     "@sap.semantics": "unit-of-measure",
+     "notNull": true
+    },
+    "QuantityNumerator": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 0,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "Jednotky / mnoÅ¾stvo - zÃ¡kl.mernÃ¡ jedn.",
+     "@sap.quickinfo": "ÄitateÄ¾ pre prepoÄet na zÃ¡kladnÃ© mernÃ© jednotky"
+    },
+    "QuantityDenominator": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 0,
+     "@sap.unit": "AlternativeUnit",
+     "@sap.label": "Jednotky / mnoÅ¾stvo - alt.mernÃ¡ jednotka",
+     "@sap.quickinfo": "MenovateÄ¾ pre prepoÄet na zÃ¡kladnÃ© mernÃ© jednotky"
+    },
+    "MaterialVolume": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "VolumeUnit",
+     "@sap.label": "Objem"
+    },
+    "VolumeUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Jednotka objemu",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "GrossWeight": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "WeightUnit",
+     "@sap.label": "Hmotn.brutto"
+    },
+    "WeightUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Jednotka hmotnosti",
+     "@sap.quickinfo": "Jedn.hmotnosti",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "GlobalTradeItemNumber": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d EAN/UPC",
+     "@sap.quickinfo": "EurÃ³pske ÄÃ­slo artikla (EAN)"
+    },
+    "GlobalTradeItemNumberCategory": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KategÃ³ria GTIN",
+     "@sap.quickinfo": "KategÃ³ria Global Trade Item Number (GTIN)"
+    },
+    "UnitSpecificProductLength": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "ProductMeasurementUnit",
+     "@sap.label": "DÄºÅ¾ka"
+    },
+    "UnitSpecificProductWidth": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "ProductMeasurementUnit",
+     "@sap.label": "Å Ã­rka"
+    },
+    "UnitSpecificProductHeight": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "ProductMeasurementUnit",
+     "@sap.label": "VÃ½Å¡ka"
+    },
+    "ProductMeasurementUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Jednotka rozmeru",
+     "@sap.quickinfo": "Jednotka pre dÄºÅ¾ku/Å¡Ã­rku/vÃ½Å¡ku",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "LowerLevelPackagingUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "PodriadenÃ¡ mer.jedn.",
+     "@sap.quickinfo": "PodriadenÃ¡ mernÃ¡ jednotka v hierarchii balenia",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "RemainingVolumeAfterNesting": {
+     "type": "cds.Decimal",
+     "precision": 3,
+     "scale": 0,
+     "@sap.label": "Zost.objem po vnor.",
+     "@sap.quickinfo": "ZostatkovÃ½ objem po vnorenÃ­ (v percentÃ¡ch)"
+    },
+    "MaximumStackingFactor": {
+     "type": "cds.Integer",
+     "@odata.Type": "Edm.Byte",
+     "@sap.label": "Max.koef.stohovania",
+     "@sap.quickinfo": "MaximÃ¡lny koeficient stohovania"
+    },
+    "CapacityUsage": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "@sap.label": "VyÅ¥aÅ¾enie kapacity"
+    },
+    "BaseUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ZÃ¡kl. mernÃ¡ jednotka",
+     "@sap.quickinfo": "ZÃ¡kladnÃ¡ mernÃ¡ jednotka",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "to_InternationalArticleNumber": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductUnitsOfMeasureEAN",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductUnitsOfMeasureEAN": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta GTIN",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu",
+     "notNull": true
+    },
+    "AlternativeUnit": {
+     "key": true,
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "MernÃ¡ jednotka zobr.",
+     "@sap.quickinfo": "MernÃ¡ jednotka pre zobr.",
+     "@sap.semantics": "unit-of-measure",
+     "notNull": true
+    },
+    "ConsecutiveNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 5,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PoradovÃ© ÄÃ­slo",
+     "notNull": true
+    },
+    "ProductStandardID": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KÃ³d EAN/UPC",
+     "@sap.quickinfo": "EurÃ³pske ÄÃ­slo artikla (EAN)"
+    },
+    "InternationalArticleNumberCat": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "KategÃ³ria GTIN",
+     "@sap.quickinfo": "KategÃ³ria Global Trade Item Number (GTIN)"
+    },
+    "IsMainGlobalTradeItemNumber": {
+     "type": "cds.Boolean",
+     "@sap.label": "Znak hlavn.EAN",
+     "@sap.quickinfo": "IndikÃ¡tor: HlavnÃ½ EAN"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductValuation": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta oblasti ocenenia",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "MateriÃ¡l",
+     "@sap.quickinfo": "ÄÃ­slo materiÃ¡lu",
+     "notNull": true
+    },
+    "ValuationArea": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Okruh ocenenia",
+     "notNull": true
+    },
+    "ValuationType": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh ocenenia",
+     "notNull": true
+    },
+    "ValuationClass": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Trieda ocenenia"
+    },
+    "PriceDeterminationControl": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Stanovenie ceny",
+     "@sap.quickinfo": "Stanovenie ceny materiÃ¡lu: Riadenie"
+    },
+    "StandardPrice": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "Å tandard.cena",
+     "@sap.quickinfo": "Å tandardnÃ¡ cena"
+    },
+    "PriceUnitQty": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 0,
+     "@sap.label": "CenovÃ¡ jednotka"
+    },
+    "InventoryValuationProcedure": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Riadenie ceny"
+    },
+    "IsMarkedForDeletion": {
+     "type": "cds.Boolean",
+     "@sap.label": "Ozn.vÃ½mazu-druh ocen",
+     "@sap.quickinfo": "OznaÄenie na vÃ½maz pre vÅ¡etky dÃ¡ta materiÃ¡lu druhu ocenenia"
+    },
+    "MovingAveragePrice": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "Pohyb.priem.cena",
+     "@sap.quickinfo": "PohyblivÃ¡ priemer.cena/zÃºÄtovacia cena za obdobie"
+    },
+    "ValuationCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Typ ocenenia"
+    },
+    "ProductUsageType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PouÅ¾itie produktu"
+    },
+    "ProductOriginType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PÃ´vod produktu"
+    },
+    "IsProducedInhouse": {
+     "type": "cds.Boolean",
+     "@sap.label": "VlastnÃ¡ vÃ½roba"
+    },
+    "ProdCostEstNumber": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "ÄÃ­sKalkVÃ½r",
+     "@sap.quickinfo": "ÄÃ­slo kalkulÃ¡cie - kalkulÃ¡cia vÃ½robku"
+    },
+    "ProjectStockValuationClass": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Tr.ocen.projek.zÃ¡s.",
+     "@sap.quickinfo": "Trieda ocenenia pre projektovÃº zÃ¡sobu"
+    },
+    "ValuationClassSalesOrderStock": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Tr.oc.zÃ¡s.zÃ¡k.odber.",
+     "@sap.quickinfo": "Trieda ocenenia pre zÃ¡sobu na zÃ¡kazku odberateÄ¾a"
+    },
+    "PlannedPrice1InCoCodeCrcy": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "PlÃ¡n.cena 1",
+     "@sap.quickinfo": "BudÃºca plÃ¡nov.cena 1"
+    },
+    "PlannedPrice2InCoCodeCrcy": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "PlÃ¡n.cena 2",
+     "@sap.quickinfo": "BudÃºca plÃ¡novanÃ¡ cena 2"
+    },
+    "PlannedPrice3InCoCodeCrcy": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "PlÃ¡n.cena 3",
+     "@sap.quickinfo": "BudÃºca plÃ¡novanÃ¡ cena 3"
+    },
+    "FuturePlndPrice1ValdtyDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum plÃ¡n.ceny1",
+     "@sap.quickinfo": "DÃ¡tum, od ktorÃ©ho je platnÃ¡ budÃºca plÃ¡novanÃ¡ cena 1"
+    },
+    "FuturePlndPrice2ValdtyDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "Dtm plÃ¡n.ceny 2",
+     "@sap.quickinfo": "DÃ¡tum, od ktorÃ©ho je platnÃ¡ budÃºca plÃ¡n.cena 2"
+    },
+    "FuturePlndPrice3ValdtyDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "DÃ¡tum plÃ¡nCeny 3",
+     "@sap.quickinfo": "DÃ¡tum, od ktorÃ©ho je platnÃ¡ budÃºca plÃ¡n.cena 3"
+    },
+    "TaxBasedPricesPriceUnitQty": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 0,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "CenovÃ¡ jednotka",
+     "@sap.quickinfo": "CenovÃ¡ jednotka daÅovÃ½ch a obchodnÃ½ch ocenenÃ­"
+    },
+    "PriceLastChangeDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "PoslednÃ¡ zmena ceny",
+     "@sap.quickinfo": "DÃ¡tum poslednej zmeny ceny"
+    },
+    "PlannedPrice": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "BudÃºca plÃ¡n.cena"
+    },
+    "PrevInvtryPriceInCoCodeCrcy": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "PredchÃ¡dz.cena"
+    },
+    "Currency": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Mena",
+     "@sap.quickinfo": "KÄ¾ÃºÄ meny",
+     "@sap.semantics": "currency-code"
+    },
+    "BaseUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ZÃ¡kl. mernÃ¡ jednotka",
+     "@sap.quickinfo": "ZÃ¡kladnÃ¡ mernÃ¡ jednotka",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "to_MLAccount": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductMLAccount",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "to_MLPrices": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductMLPrices",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "to_ValuationAccount": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductValuationAccount",
+     "keys": []
+    },
+    "to_ValuationCosting": {
+     "type": "cds.Association",
+     "target": "API_PRODUCT_SRV_0001.A_ProductValuationCosting",
+     "keys": []
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductValuationAccount": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta ÃºÄtu ocenenia",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "ValuationArea": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Okruh ocenenia",
+     "notNull": true
+    },
+    "ValuationType": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh ocenenia",
+     "notNull": true
+    },
+    "CommercialPrice1InCoCodeCrcy": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "ObchodnÃ¡ cena 1",
+     "@sap.quickinfo": "ObchodnÃ¡ cena z ocenenia - stupeÅ 1"
+    },
+    "CommercialPrice2InCoCodeCrcy": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "ObchodnÃ¡ cena 2",
+     "@sap.quickinfo": "ObchodnÃ¡ cena z ocenenia - stupeÅ 2"
+    },
+    "CommercialPrice3InCoCodeCrcy": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "ÃÄtovnÃ¡ cena 3",
+     "@sap.quickinfo": "ÃÄtovnÃ¡ cena z ocenenia - stupeÅ 3"
+    },
+    "DevaluationYearCount": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Ukazov.znÃ­Å¾.hodnoty",
+     "@sap.quickinfo": "Najn.hodn.: UkazovateÄ¾ znÃ­Å¾enia hodnoty"
+    },
+    "FutureEvaluatedAmountValue": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.label": "BudÃºca cena"
+    },
+    "FuturePriceValidityStartDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "PlatnÃ© od",
+     "@sap.quickinfo": "ZaÄiatok doby platnosti ceny"
+    },
+    "IsLIFOAndFIFORelevant": {
+     "type": "cds.Boolean",
+     "@sap.label": "PRAVDA",
+     "@sap.quickinfo": "DÃ¡tovÃ½ prvok pre domÃ©nu BOOLE: TRUE (='X') a FALSE (= ' ')"
+    },
+    "LIFOValuationPoolNumber": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "LIFO-Pool",
+     "@sap.quickinfo": "ÄÃ­slo poolu pre ocenenie LIFO"
+    },
+    "TaxPricel1InCoCodeCrcy": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "DaÅovÃ¡ cena 1",
+     "@sap.quickinfo": "DaÅovÃ¡ cena z ocenenia - stupeÅ 1"
+    },
+    "TaxPrice2InCoCodeCrcy": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "DaÅovÃ¡ cena 2",
+     "@sap.quickinfo": "DaÅovÃ¡ cena z ocenenia - stupeÅ 2"
+    },
+    "TaxPrice3InCoCodeCrcy": {
+     "type": "cds.Decimal",
+     "precision": 12,
+     "scale": 3,
+     "@sap.unit": "Currency",
+     "@sap.label": "DaÅovÃ¡ cena 3",
+     "@sap.quickinfo": "DaÅovÃ¡ cena z ocenenia - stupeÅ 3"
+    },
+    "Currency": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Mena",
+     "@sap.quickinfo": "KÄ¾ÃºÄ meny",
+     "@sap.semantics": "currency-code"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductValuationCosting": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta kalkulÃ¡cie ocenenia",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "ValuationArea": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Okruh ocenenia",
+     "notNull": true
+    },
+    "ValuationType": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Druh ocenenia",
+     "notNull": true
+    },
+    "IsMaterialCostedWithQtyStruc": {
+     "type": "cds.Boolean",
+     "@sap.label": "So Å¡truktÃºrou mnoÅ¾.",
+     "@sap.quickinfo": "MateriÃ¡l sa zakalkuluje so Å¡truktÃºrou mnoÅ¾stva"
+    },
+    "IsMaterialRelatedOrigin": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "PÃ´vod materiÃ¡lu",
+     "@sap.quickinfo": "PÃ´vod odobranÃ©ho materiÃ¡lu"
+    },
+    "CostOriginGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina pÃ´vodu",
+     "@sap.quickinfo": "Skup.pÃ´vodu ako podradenÃ© Älenenie nÃ¡kl.druhu"
+    },
+    "CostingOverheadGroup": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skup.reÅ¾ij.nÃ¡kladov",
+     "@sap.quickinfo": "Skupina reÅ¾ijnÃ½ch nÃ¡kladov kalkulÃ¡cie"
+    }
+   }
+  },
+  "API_PRODUCT_SRV_0001.A_ProductWorkScheduling": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "DÃ¡ta plÃ¡novania prÃ¡ce",
+   "elements": {
+    "Product": {
+     "key": true,
+     "type": "cds.String",
+     "length": 40,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Produkt",
+     "@sap.quickinfo": "ÄÃ­slo produktu",
+     "notNull": true
+    },
+    "Plant": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "ZÃ¡vod",
+     "notNull": true
+    },
+    "MaterialBaseQuantity": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.unit": "BaseUnit",
+     "@sap.label": "ZÃ¡kl.mnoÅ¾.",
+     "@sap.quickinfo": "ZÃ¡kladnÃ© mnoÅ¾stvo"
+    },
+    "UnlimitedOverDelivIsAllowed": {
+     "type": "cds.Boolean",
+     "@sap.label": "Neob.nadlim.dodÃ¡v.",
+     "@sap.quickinfo": "Znak: NeobmedzenÃ¡ nadlimitnÃ¡ dodÃ¡vka dovolenÃ¡"
+    },
+    "OverDelivToleranceLimit": {
+     "type": "cds.Decimal",
+     "precision": 3,
+     "scale": 1,
+     "@sap.label": "Toler.nadlimit.dod.",
+     "@sap.quickinfo": "Hranica tolerancie pre nadlimitnÃº dodÃ¡vku"
+    },
+    "UnderDelivToleranceLimit": {
+     "type": "cds.Decimal",
+     "precision": 3,
+     "scale": 1,
+     "@sap.label": "Tol.podkroÄ.dodÃ¡vky",
+     "@sap.quickinfo": "Hranica tolerancie podkroÄenej dodÃ¡vky"
+    },
+    "ProductionInvtryManagedLoc": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Sklad"
+    },
+    "BaseUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "ZÃ¡kl. mernÃ¡ jednotka",
+     "@sap.quickinfo": "ZÃ¡kladnÃ¡ mernÃ¡ jednotka",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "ProductProcessingTime": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 2,
+     "@sap.label": "Doba spracovania"
+    },
+    "ProductionSupervisor": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "VedÃºci vÃ½roby",
+     "@sap.quickinfo": "VÃ½robnÃ½ dispeÄer"
+    },
+    "ProductProductionQuantityUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "VÃ½robnÃ¡ MJ",
+     "@sap.quickinfo": "MernÃ¡ jednotka vÃ½roby",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "ProdnOrderIsBatchRequired": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Zadanie Å¡arÅ¾e",
+     "@sap.quickinfo": "Riadenie obstarania Å¡arÅ¾Ã­ vo vÃ½robnej/procesnej zÃ¡kazke"
+    },
+    "TransitionMatrixProductsGroup": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Skupina materiÃ¡lu",
+     "@sap.quickinfo": "Skupina materiÃ¡lov pre maticu prechodu"
+    },
+    "OrderChangeManagementProfile": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "CelkovÃ½ profil zmen.",
+     "@sap.quickinfo": "CelkovÃ½ profil pre zmenovÃº sluÅ¾bu zÃ¡kaziek"
+    },
+    "MatlCompIsMarkedForBackflush": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "RetrogrÃ¡dny odber",
+     "@sap.quickinfo": "Znak: RetrogrÃ¡dny odber"
+    },
+    "SetupAndTeardownTime": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 2,
+     "@sap.label": "PrÃ­prÄas",
+     "@sap.quickinfo": "Äas prÃ­pr.a zakonÄenia"
+    },
+    "ProductionSchedulingProfile": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Profil riadenia vÃ½roby"
+    },
+    "TransitionTime": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 2,
+     "@sap.label": "PrechodnÃ¡ doba"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,254 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  xmlns:dnd="sap.ui.core.dnd"
+  xmlns:formatter="zbtpttsppodvodvyrobyapp.controller.formatter">
+
+  <!-- Dolný toolbar -->
+  <Toolbar width="100%" class="sapUiNoMargin sapUiNoContentPadding">
+    <Button icon="sap-icon://copy" text="{i18n>btn_copy_all}" press="copyToAll" class="sapUiNoMargin" />
+    <!--    <Button icon="sap-icon://duplicate" text="{i18n>btn_copy_vz}" press="onCopyVz" class="sapUiNoMargin" /> -->
+    <Button icon="sap-icon://delete" text="{i18n>btn_delete_reel}" press="onClickDeleteItem" class="sapUiNoMargin" />
+    <Button icon="sap-icon://measure" text="{i18n>btn_assign_weight}" press="onClickAssignWeight" class="sapUiNoMargin" visible="{masterModel>/IsMetalized}"/>
+    <Button icon="sap-icon://print" text="{i18n>btn_print_labels}" press="onClickPrintLabels" class="sapUiNoMargin" visible="{masterModel>/IsMetalized}"/>
+    <Button icon="sap-icon://sys-help" text="{i18n>btn_control_batch}" press="onControlBatch" class="sapUiNoMargin" />
+  </Toolbar>
+
+  <!-- Panel s tabuľkou -->
+  <Panel id="_IDGenPanelTable" headerText="{i18n>panel_title}" expandable="true" expanded="true">
+    <Table id="itemTable" inset="false" items="{masterModel>/Items}" width="2300PX" mode="SingleSelectMaster" selectionChange=".onRowPress" updateFinished="_onTableClick">
+
+      <!-- Drag & Drop konfigurácia -->
+      <!--       <dragDropConfig>
+        <dnd:DragDropInfo sourceAggregation="items" targetAggregation="items" drop="onDropItem" dragStart="onDragStart"/>
+      </dragDropConfig> -->
+
+      <!-- Stĺpce -->
+      <columns>
+        <Column width="4rem">
+          <Text text="{i18n>col_arm_no}" />
+        </Column>
+        <Column visible="{masterModel>/IsMetalized}" width="4rem">
+          <Text id="textRollSide" text="{i18n>col_roll_side}" visible="{masterModel>/IsMetalized}"/>
+        </Column >
+        <Column visible="{= !${masterModel>/IsMetalized}}" width="4rem">
+          <Text text="{i18n>col_drop}" />
+        </Column>
+        <Column width="6rem">
+          <Text text="{i18n>col_order}" />
+        </Column>
+        <Column width="6rem">
+          <Text text="{i18n>col_final_mat}" />
+        </Column>
+        <Column width="6rem">
+          <Text text="{i18n>col_reel_op}" />
+        </Column>
+        <Column visible="{masterModel>/IsMetalized}" width="4rem">
+          <Text id="textSemiProduct" text="Polotovar" visible="{masterModel>/IsMetalized}" />
+        </Column>
+        <!--    <Column visible="{masterModel>/IsMetalized}"><Text id="textYellowLabel" text="Žltá etiketa" visible="{masterModel>/IsMetalized}" /></Column> -->
+        <Column width="5rem">
+          <Text text="{i18n>col_error_code}" />
+        </Column>
+        <!--         <Column visible="{= !${masterModel>/IsMetalized}}"><Text text="{i18n>col_sample}" /></Column> -->
+        <Column width="4rem">
+          <Text text="{i18n>col_batch}" />
+        </Column>
+        <Column width="5rem">
+          <Text text="{i18n>col_weight}" />
+        </Column>
+        <Column width="5rem">
+          <Text text="{i18n>col_length}" />
+        </Column>
+        <Column width="5rem">
+          <Text text="{i18n>col_width}" />
+        </Column>
+        <Column width="5rem">
+          <Text text="{i18n>col_thickness_mass}" />
+        </Column>
+        <Column width="5rem">
+          <Text text="{i18n>col_thickness_micro}" />
+        </Column>
+        <Column visible="{= !${masterModel>/IsMetalized}}" width="5rem">
+          <Text text="{i18n>col_thickness_delta}" />
+        </Column>
+        <Column width="5rem">
+          <Text text="{i18n>col_break_1}" />
+        </Column>
+        <Column width="5rem">
+          <Text text="{i18n>col_break_2}" />
+        </Column>
+        <Column id="columnPackID" visible="{masterModel>/IsMetalized}" width="5rem">
+          <Text id="txtPackID" visible="{masterModel>/IsMetalized}" text="{i18n>col_pack_id}" />
+        </Column>
+        <Column id="columnHU" visible="{= !${masterModel>/IsMetalized}}" width="8rem">
+          <Text id="txtHU" text="{i18n>col_pallet_no}" />
+        </Column>
+        <Column id="columnHUMe" visible="{masterModel>/IsMetalized}" width="8rem">
+          <Text id="txtHUMe" text="{i18n>col_pallet_no}" />
+        </Column>
+        <Column visible="{masterModel>/ZOBRAZENIE_KVALITY}" width="5rem">
+          <Text text="{i18n>col_RollHardnessMax}" visible="{masterModel>/ZOBRAZENIE_KVALITY}" />
+        </Column>
+        <Column visible="{masterModel>/ZOBRAZENIE_KVALITY}" width="5rem">
+          <Text text="{i18n>col_RollHardnessMin}" visible="{masterModel>/ZOBRAZENIE_KVALITY}" />
+        </Column>
+        <Column visible="{masterModel>/ZOBRAZENIE_KVALITY}" width="5rem">
+          <Text text="{i18n>col_RollHardnessX}" visible="{masterModel>/ZOBRAZENIE_KVALITY}"/>
+        </Column>
+        <Column visible="{masterModel>/ZOBRAZENIE_KVALITY}" width="5rem">
+          <Text text="{i18n>col_RollHardnessDelta}" visible="{masterModel>/ZOBRAZENIE_KVALITY}" />
+        </Column>
+        <Column width="6rem">
+          <Text text="{i18n>col_reel_batch}" />
+        </Column>
+        <Column width="6rem">
+          <Text text="Control Batch ID" />
+        </Column>
+        <Column width="5rem">
+          <Text text="{i18n>col_core_weight}" />
+        </Column>
+        <Column width="10rem">
+          <Text text="{i18n>col_note}" />
+        </Column>
+      </columns>
+
+      <!-- Riadky -->
+      <items>
+        <ColumnListItem press=".onRowCellPress">
+          <cells>
+            <Text text="{masterModel>ArmNumber}" />
+            <!--             <Input value="{masterModel>RollSide}" visible="{masterModel>/IsMetalized}" editable="{= ${masterModel>ArmNumber} === '1' }" liveChange="onRollSideChange" />
+ -->
+            <Select selectedKey="{masterModel>RollSide}" visible="{masterModel>/IsMetalized}" enabled="{= ${masterModel>ArmNumber} === '1' }" change="onRollSideChange" items="{masterModel>/RollSideOption}">
+              <core:Item key="{masterModel>key}" text="{masterModel>text}" />
+
+              <customData>
+                <core:CustomData key="color" value="{= ${masterModel>itemStyle/RollSide} || 'success' }" writeToDom="true" />
+              </customData>
+            </Select>
+            <CheckBox selected="{masterModel>DropDuringCurrentCut}" visible="{= !${masterModel>/IsMetalized}}" />
+            <Input value="{masterModel>ManufacturingOrder}" type="Number" liveChange="onManufactLiveChange" editable="{= !${masterModel>/IsMetalized}}" />
+            <Text text="{masterModel>FinalMaterial}" />
+
+            <Select id="opSelect" class="myRedSelect" selectedKey="{masterModel>OperationCode}" forceSelection="false" change=".onOperationCodeChange">
+              <customData>
+                <core:CustomData key="color" value="{= ${masterModel>itemStyle/OperationCode} || 'success' }" writeToDom="true" />
+              </customData>
+              <items>
+                <core:Item key="1" text="{i18n>op_export}" />
+                <core:Item key="2" text="{i18n>op_waste}" />
+                <core:Item key="4" text="{i18n>op_semiProd}" />
+              </items>
+            </Select>
+            <CheckBox id="checkBoxSemiProduct" selected="{masterModel>SemiProduct}" visible="{masterModel>/IsMetalized}" select="onSelectSemiProduct"></CheckBox>
+            <!--         <CheckBox id="checkBoxYellowLabel" selected="{masterModel>YellowLabel}" visible="{masterModel>/IsMetalized}"></CheckBox> -->
+            <!--        <Select id="errSelect" items="{path:'/ErrorCodes', templateShareable:false}">
+              <core:Item key="{key}" text="{text}" />
+            </Select> -->
+
+            <!--  <Select id="errSelect" selectedKey="{masterModel>ErrorCode}" forceSelection="true" items="{
+                      path: 'masterModel>/ErrorCodes',
+                      templateShareable: false
+                    }">
+              <core:Item key="{masterModel>KODCHYBY}" text="{= ${masterModel>KODCHYBY} + ' - ' + ${masterModel>SAP_Description} }" />
+            </Select> -->
+            <ComboBox id="errSelect" selectedKey="{masterModel>ErrorCode}" items="{
+              path: 'masterModel>/ErrorCodes',
+              templateShareable: false
+            }" selectionChange="onErrorCodeChange">
+              <core:Item key="{masterModel>KODCHYBY}" text="{= ${masterModel>KODCHYBY} + ' - ' + ${masterModel>SAP_Description} }" />
+            </ComboBox>
+
+            <!--      <CheckBox selected="{masterModel>Sample}" visible="{= !${masterModel>/IsMetalized}}" /> -->
+            <CheckBox id="itemCheckBox" selected="{masterModel>CreateControlBatch}" select="onSelectCreateCB"  />
+
+            <Input id="itemQuantity" value="{masterModel>Quantity}" type="Number" liveChange=".onDecInputLiveChange" editable="{= !(${masterModel>/IsMetalized} &amp;&amp; ${masterModel>OperationCode} === '1')}">
+              <customData>
+                <core:CustomData key="nodeColor" value="{= ${masterModel>itemStyle/Quantity} || 'success' }" writeToDom="true" />
+              </customData>
+            </Input>
+
+            <Input id="itemLength" value="{masterModel>RollLength}" type="Number" liveChange=".onDecInputLiveChange">
+              <customData>
+                <core:CustomData key="nodeColor" value="{= ${masterModel>itemStyle/RollLength} || 'success' }" writeToDom="true" />
+              </customData>
+            </Input>
+
+            <Input value="{masterModel>RollWidth}" editable="{= ${masterModel>OperationCode} !== '1' }">
+              <customData>
+                <core:CustomData key="nodeColor" value="{= ${masterModel>itemStyle/RollWidth} || 'success' }" writeToDom="true" />
+              </customData>
+            </Input>
+
+            <Text text="{masterModel>MassThickness}">
+              <customData>
+                <core:CustomData key="color" value="{= ${masterModel>itemStyle/MassThickness} || 'success' }" writeToDom="true" />
+              </customData>
+            </Text>
+            <Text text="{masterModel>MicrometricThickness}">
+              <customData>
+                <core:CustomData key="color" value="{= ${masterModel>itemStyle/MicrometricThickness} || 'success' }" writeToDom="true" />
+              </customData>
+            </Text>
+            <Text text="{masterModel>DeltaThickness}" visible="{= !${masterModel>/IsMetalized}}">
+              <customData>
+                <core:CustomData key="color" value="{= ${masterModel>itemStyle/DeltaThickness} || 'success' }" writeToDom="true" />
+              </customData>
+            </Text>
+
+            <Input id="itemRupture1" value="{masterModel>Rupture1}" type="Number" liveChange=".onDecInputLiveChange">
+              <customData>
+                <core:CustomData key="nodeColor" value="{= ${masterModel>itemStyle/Rupture1} || 'success' }" writeToDom="true" />
+              </customData>
+            </Input>
+
+            <Input id="itemRupture2" value="{masterModel>Rupture2}" type="Number" liveChange=".onDecInputLiveChange">
+              <customData>
+                <core:CustomData key="nodeColor" value="{= ${masterModel>itemStyle/Rupture2} || 'success' }" writeToDom="true" />
+              </customData>
+            </Input>
+
+            <Text id="valuePackID" visible="{masterModel>/IsMetalized}" text="{masterModel>PackID}"></Text>
+            <Select id="haUnSelect" class="myRedSelect" visible="{=  !${masterModel>/IsMetalized}}" selectedKey="{masterModel>HandlingUnit}" forceSelection="false" items="{
+                      path: 'handlingUnitModel>/HUWithCapacity',
+                      templateShareable: false
+                    }" beforeOpen="onHUSelectBeforeOpen">
+              <customData>
+                <core:CustomData key="color" value="{= ${masterModel>itemStyle/HandlingUnit} || 'success' }" writeToDom="true" />
+              </customData>
+              <core:Item key="{handlingUnitModel>HandlingUnitExternalID}" text="{handlingUnitModel>HandlingUnitExternalID}" />
+            </Select>
+            <Text id="valueHandlingUnit" text="{masterModel>HandlingUnit}" visible="{masterModel>/IsMetalized}"></Text>
+
+            <Input value="{masterModel>RollHardnessMax}" type="Number" visible="{masterModel>/ZOBRAZENIE_KVALITY}" liveChange=".onDecInputLiveChange">
+              <customData>
+                <core:CustomData key="color" value="{= ${masterModel>itemStyle/RollHardnessMax} || 'success' }" writeToDom="true" />
+              </customData>
+            </Input>
+
+            <Input value="{masterModel>RollHardnessMin}" type="Number" visible="{masterModel>/ZOBRAZENIE_KVALITY}" liveChange=".onDecInputLiveChange">
+              <customData>
+                <core:CustomData key="color" value="{= ${masterModel>itemStyle/RollHardnessMin} || 'success' }" writeToDom="true" />
+              </customData>
+            </Input>
+
+            <Input value="{masterModel>RollHardnessX}" type="Number" visible="{masterModel>/ZOBRAZENIE_KVALITY}" liveChange=".onDecInputLiveChange">
+              <customData>
+                <core:CustomData key="color" value="{= ${masterModel>itemStyle/RollHardnessX} || 'success' }" writeToDom="true" />
+              </customData>
+            </Input>
+
+            <Text text="{masterModel>RollHardnessDelta}" visible="{masterModel>/ZOBRAZENIE_KVALITY}" />
+
+            <Text text="{masterModel>FinalBatch}" />
+            <Text text="{masterModel>ControlBatchID}" />
+            <Text text="{masterModel>CoreWeight}" />
+            <Input value="{masterModel>Note}" maxLength="50" />
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+  </Panel>
+
+</core:FragmentDefinition>

@@ -39,7 +39,7 @@
         "kind": "odata",
         "model": "srv/external/CE_PURCHASEORDER_0001",
         "credentials": {
-          "destination": "S4HC_start",
+          "destination": "S4HC_test_par",
           "path": "/sap/opu/odata4/sap/api_purchaseorder_2/srvd_a2x/sap/purchaseorder/0001/"
         }
       },
@@ -47,7 +47,7 @@
         "kind": "odata-v2",
         "model": "srv/external/API_MATERIAL_DOCUMENT_SRV",
         "credentials": {
-          "destination": "S4HC_start",
+          "destination": "S4HC_test_par",
           "path": "/sap/opu/odata/sap/API_MATERIAL_DOCUMENT_SRV"
         }
       },
@@ -55,7 +55,7 @@
         "kind": "odata-v2",
         "model": "srv/external/API_MRP_MATERIALS_SRV_01",
         "credentials": {
-          "destination": "S4HC_start",
+          "destination": "S4HC_test_par",
           "path": "/sap/opu/odata/sap/API_MRP_MATERIALS_SRV_01"
         }
       },
@@ -63,7 +63,7 @@
         "kind": "odata",
         "model": "srv/external/CE_WHSEPHYSICALSTOCKPRODUCTS_0001",
         "credentials": {
-          "destination": "S4HC_start",
+          "destination": "S4HC_test_par",
           "path": "/sap/opu/odata4/sap/api_whse_physstockprod/srvd_a2x/sap/whsephysicalstockproducts/0001/"
         }
       },
@@ -71,7 +71,7 @@
         "kind": "odata",
         "model": "srv/external/WHSEPHYSICALINVENTORYDOC_0001",
         "credentials": {
-          "destination": "S4HC_start",
+          "destination": "S4HC_test_par",
           "path": "/sap/opu/odata4/sap/api_whse_physstockprod/srvd_a2x/sap/whsephysicalstockproducts/0001"
         }
       },
@@ -79,7 +79,7 @@
         "kind": "odata",
         "model": "srv/external/WAREHOUSEORDER_0001",
         "credentials": {
-          "destination": "S4HC_start",
+          "destination": "S4HC_test_par",
           "path": "/sap/opu/odata4/sap/api_warehouse_order_task_2/srvd_a2x/sap/warehouseorder/0001/"
         }
       },
@@ -88,9 +88,13 @@
         "kind": "odata",
         "model": "srv/external/HANDLINGUNIT_0001",
         "credentials": {
-          "destination": "S4HC_start",
+          "destination": "S4HC_test_par",
           "path": "/sap/opu/odata4/sap/api_handlingunit/srvd_a2x/sap/handlingunit/0001/"
         }
+      },
+      "html5-runtime": true,
+      "[production]": {
+        "auth": "xsuaa"
       }
     },
     "server": {

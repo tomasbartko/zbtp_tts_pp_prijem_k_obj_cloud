@@ -2,6 +2,35 @@
   "xsappname": "zbtp_tts_pp_odvod_vyroby",
   "tenant-mode": "dedicated",
   "description": "Security profile of called application",
-  "scopes": [],
-  "role-templates": []
+  "scopes": [
+    {
+      "name": "zbtp_tts_pp_odvod_vyroby.admin",
+      "description": "admin"
+    },
+    {
+      "name": "zbtp_tts_pp_odvod_vyroby.read",
+      "description": "Read access"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "admin",
+      "description": "Admin access",
+      "scope-references": ["zbtp_tts_pp_odvod_vyroby.admin"],
+      "attribute-references": []
+    },
+    {
+      "name": "viewer",
+      "description": "Read-only access",
+      "scope-references": ["zbtp_tts_pp_odvod_vyroby.read"],
+      "attribute-references": []
+    }
+  ],
+  "attributes": [],
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "https://terichem-tervakoski--a-s--terichem-tervakoski-svit-f3jz3596da46.cfapps.eu10-005.hana.ondemand.com/login/callback",
+      "https://localhost:4004/login/callback"
+    ]
+  }
 }

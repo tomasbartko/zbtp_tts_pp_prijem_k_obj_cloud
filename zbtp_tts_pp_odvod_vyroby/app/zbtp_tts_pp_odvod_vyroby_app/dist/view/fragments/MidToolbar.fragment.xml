@@ -1,0 +1,29 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <Toolbar width="100%" class="sapUiNoMargin sapUiNoContentPadding">
+    <HBox justifyContent="Start" alignItems="Center" width="100%" renderType="Bare">
+      <Label text="{i18n>label_material_final}" labelFor="inputMaterialFinal" class="sapUiSmallMarginEnd" />
+      <Input id="inputMaterialFinal" width="10%" editable="false" />
+
+      <Label text="{i18n>label_order_number}" labelFor="inputManufacturingOrder" class="sapUiSmallMarginBegin sapUiSmallMarginEnd" />
+      <Input id="inputManufacturingOrder" width="10%" liveChange="" maxLength="7" value="" type="Number" />
+      <!-- 2000002 -> v.r. final, 2000060 ->  v.r. polotovar,, 4000062 met  ,, nova velke rez. 2000041-->
+
+      <Label text="{i18n>label_semi_order_number}" labelFor="inputSemiManufacturingOrder" class="sapUiSmallMarginBegin sapUiSmallMarginEnd" visible="{masterModel>/IsMetalized}" id="labelSemiManufacturingOrder" />
+      <Input id="inputSemiManufacturingOrder" width="10%" liveChange="" maxLength="7" value="" type="Number" visible="{masterModel>/IsMetalized}"/>
+
+      <Label text="{i18n>label_reel_count}" labelFor="inputItemCount" class="sapUiSmallMarginBegin sapUiSmallMarginEnd" />
+      <Input id="inputItemCount" width="4%" value="" type="Number"/>
+
+      <Button icon="sap-icon://create" text="{i18n>btn_create}" press=".onClickCreateItems" class="sapUiSmallMarginBegin myBorder" />
+
+      <Label text="{i18n>label_left_edge_width}" labelFor="inputLeftEdge" class="sapUiSmallMarginBegin sapUiSmallMarginEnd" visible="{= !${masterModel>/IsMetalized}}"/>
+      <Input id="inputLeftEdge" width="10%" type="Number" value="{masterModel>/Head/LeftMarginWidth}" liveChange=".onDecInputLiveChange" visible="{= !${masterModel>/IsMetalized}}" valueState="None" />
+
+      <Label text="{i18n>label_operator}" class="sapUiSmallMarginBegin" />
+      <Text id="txtShiftLog" class = "sapUiSmallMarginBegin" />
+    </HBox>
+  </Toolbar>
+
+</core:FragmentDefinition>

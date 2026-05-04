@@ -1,0 +1,87 @@
+<mvc:View controllerName="zpp.zppplnt.controller.Master" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns:dnd="sap.ui.core.dnd" xmlns="sap.m" xmlns:l="sap.ui.layout">
+    <Page id="master" busy="{component>/busy}" busyIndicatorDelay="0" showHeader="true" class="sapUiNoMargin sapUiNoContentPadding">
+        <headerContent>
+                        <Toolbar width="100%" class="sapUiNoMargin sapUiNoContentPadding">
+                            <Button icon="sap-icon://pushpin-on" press="onChangeSplitAppMode" class="sapUiNoMargin">						
+							</Button>                          
+                            <SearchField id="idMasterSearchField" placeholder="Search" search="onMasterSearch" width="100%" >
+
+                            </SearchField>
+                       <!--     <Button icon="sap-icon://filter" press="onOpenMasterSettingsDialog" class="sapUiNoMargin" tooltip="Filter" />  -->
+							<Button icon="sap-icon://date-time" press="onMasterChangeTimeProfile" class="sapUiNoMargin" tooltip="Výber časového profilu">							
+							</Button>							
+                            <Button icon="sap-icon://refresh" press="onMasterRefresh" class="sapUiNoMargin">						
+							</Button>                          
+                        </Toolbar>
+        </headerContent>
+        <content>
+            <IconTabBar id="idIconTabBarInlineMode" headerMode="Inline" expanded="{device>/isNoPhone}" class="sapUiResponsiveContentPadding">
+                <items>
+                
+                    <IconTabFilter text="Zákazky" key="orders" count="{Data>/Orders/NotDispatched/length}">
+                        <List id="idListOrders" items="{ path:'Data>/Orders/NotDispatched', sorter: [{path: 'EdatuTs', descending: false}, {path: 'GstrsTs', descending: false}] }" growing="true" growingScrollToLoad="true" itemPress="onOrderPressed" >
+                <!--        <List id="idListOrders" items="{ 
+                                path:'Data>/Orders/NotDispatched', 
+                                sorter: [{path: 'EdatuTs', descending: false}, {path: 'GstrsTs', descending: false}],
+                                templateShareable: false 
+                            }" 
+                            growing="true" growingScrollToLoad="true" itemPress="onOrderPressed" >
+                -->
+                   <!--         <ObjectListItem intro="{Data>Matnr} - {Data>Maktx}" 
+                                            title="{=${Data>IsImportant} ? '!':''}{Data>Aufnr}" 
+                                            number="{Data>Psmng}" numberUnit="{Data>Amein}" 
+                                            type="Active" 
+                                            icon="{path: 'Data>', formatter: '.formatter.formatOrderIcon'}">          -->                  
+                            <ObjectListItem intro="{Data>Matnr} - {Data>Maktx}" 
+                                            title="{=${Data>IsImportant} ? '!':''}{Data>Aufnr}" 
+                                            number="{ path: 'Data>Psmng', type: 'sap.ui.model.type.Float'}" numberUnit="{Data>Amein}" 
+                                            type="Active" 
+                                            icon="{path: 'Data>', formatter: '.formatter.formatOrderIcon'}">
+                                            
+                                <ObjectAttribute title="Odberateľ" text="{Data>Kunnr} {Data>Name1}" />
+                                <ObjectAttribute title="Termín dodania" text="{path: 'Data>EdatuTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" />
+                                <ObjectAttribute title="Predpokl.zač." text="{path: 'Data>GstrsTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' } }" />
+                                <ObjectAttribute title="Predpokl.kon." text="{path: 'Data>GltrsTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' } }" />
+                                <ObjectAttribute title="Dát.nahratia SD zák." text="{path: 'Data>VbakErdat', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" />                                
+                                <ObjectAttribute title="SAMPLE" text="{Data>SampleNumber}" visible="{Data>IsSample}" />
+                            </ObjectListItem>
+
+                            <dragDropConfig>
+                                <dnd:DragInfo groupName="moveToList" sourceAggregation="items" dragStart="onDragStart" />
+                                <dnd:DropInfo groupName="moveToList" targetAggregation="items" dropPosition="Between" drop=".onDrop" />
+                                <dnd:DragDropInfo sourceAggregation="items" targetAggregation="items" dropPosition="Between" />
+                                	<dnd:DragInfo groupName="moveToWorkCenter" sourceAggregation="items"/>
+                            </dragDropConfig>  
+                        </List>
+                    </IconTabFilter>
+
+                    <IconTabFilter text="Obj" key="salesorders" count="{Data>/SalesOrders/length}">
+                        <List id="idListSalesOrders" items="{
+                                path: 'Data>/SalesOrders', 
+                                sorter: [{path: 'EdatuTs', descending: false}],
+                                templateShareable: false 
+                            }"  
+                            growing="true" growingScrollToLoad="true" itemPress="onSalesOrderPressed" >
+                      <!--      <ObjectListItem intro="{Data>Matnr} - {Data>Maktx}" title="{Data>Vbeln}-{Data>Posnr}" number="{Data>Kwmeng}" numberUnit="{Data>Vrkme}" type="Active" > -->
+                            <ObjectListItem intro="{Data>Matnr} - {Data>Maktx}" title="{Data>Vbeln}-{Data>Posnr}" number="{ path: 'Data>Kwmeng', type: 'sap.ui.model.type.Float'}" numberUnit="{Data>Vrkme}" type="Active" >
+                                <ObjectAttribute title="Odberateľ" text="{Data>Kunnr} {Data>Kna1Name1}" />
+                                <ObjectAttribute title="Termín dodania" text="{path: 'Data>EdatuTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" />
+                                <ObjectAttribute title="Č.obj." text="{Data>Bstnk}" />
+                            </ObjectListItem>
+                        </List>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </content>
+
+      
+	<footer>
+		<Bar design="Footer">
+			<contentLeft>
+				<ToggleButton icon="sap-icon://feed" tooltip="Nové zákazky" pressed="{view>/newOrdersFeedPressed}" press="onNewOrdersFeedPress"/>
+			</contentLeft>
+		</Bar>
+	</footer>
+
+    </Page>
+</mvc:View>

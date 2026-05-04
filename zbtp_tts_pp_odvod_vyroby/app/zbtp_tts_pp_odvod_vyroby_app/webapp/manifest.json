@@ -112,7 +112,9 @@
         {
           "name": "RouteMaster",
           "pattern": ":?query:",
-          "target": ["TargetMaster"]
+          "target": [
+            "TargetMaster"
+          ]
         }
       ],
       "targets": {

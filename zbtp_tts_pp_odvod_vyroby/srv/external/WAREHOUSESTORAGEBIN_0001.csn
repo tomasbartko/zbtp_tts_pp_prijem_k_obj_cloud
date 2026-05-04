@@ -1,0 +1,630 @@
+{
+ "meta": {
+  "creator": "cds-dk 8.9.3"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "WAREHOUSESTORAGEBIN_0001.SAP__Message": {
+   "kind": "type",
+   "@cds.external": true,
+   "elements": {
+    "code": {
+     "type": "cds.LargeString",
+     "notNull": true
+    },
+    "message": {
+     "type": "cds.LargeString",
+     "notNull": true
+    },
+    "target": {
+     "type": "cds.LargeString"
+    },
+    "additionalTargets": {
+     "items": {
+      "type": "cds.LargeString",
+      "notNull": true
+     }
+    },
+    "transition": {
+     "type": "cds.Boolean",
+     "notNull": true
+    },
+    "numericSeverity": {
+     "type": "cds.Integer",
+     "@odata.Type": "Edm.Byte",
+     "notNull": true
+    },
+    "longtextUrl": {
+     "type": "cds.LargeString"
+    }
+   }
+  },
+  "WAREHOUSESTORAGEBIN_0001": {
+   "kind": "service",
+   "@cds.external": true,
+   "@CodeList.UnitsOfMeasure": {
+    "Url": "../../../../default/iwbep/common/0001/$metadata",
+    "CollectionPath": "UnitsOfMeasure"
+   },
+   "@Common.ApplyMultiUnitBehaviorForSortingAndFiltering": true,
+   "@Capabilities.FilterFunctions": [
+    "eq",
+    "ne",
+    "gt",
+    "ge",
+    "lt",
+    "le",
+    "and",
+    "or",
+    "contains",
+    "startswith",
+    "endswith",
+    "any",
+    "all"
+   ],
+   "@Capabilities.SupportedFormats": [
+    "application/json",
+    "application/pdf"
+   ],
+   "@PDF.Features": {
+    "DocumentDescriptionReference": "../../../../default/iwbep/common/0001/$metadata",
+    "DocumentDescriptionCollection": "MyDocumentDescriptions",
+    "ArchiveFormat": true,
+    "Border": true,
+    "CoverPage": true,
+    "FitToPage": true,
+    "FontName": true,
+    "FontSize": true,
+    "HeaderFooter": true,
+    "IANATimezoneFormat": true,
+    "Margin": true,
+    "Padding": true,
+    "ResultSizeDefault": 20000,
+    "ResultSizeMaximum": 20000,
+    "Signature": true,
+    "TextDirectionLayout": true,
+    "Treeview": true,
+    "UploadToFileShare": true
+   },
+   "@Capabilities.KeyAsSegmentSupported": true,
+   "@Capabilities.AsynchronousRequestsSupported": true
+  },
+  "WAREHOUSESTORAGEBIN_0001.WarehouseStorageBin": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "EWMWarehouse": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Warehouse",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Warehouse Number",
+     "@Common.Heading": "WhN",
+     "@Common.QuickInfo": "Warehouse Number/Warehouse Complex",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGNUM"
+    },
+    "EWMStorageBin": {
+     "key": true,
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Bin",
+     "@Common.Heading": "Bin",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGPLA"
+    },
+    "EWMStorageType": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "WarehouseStorageType",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Type",
+     "@Common.Heading": "Ty.",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGTYP"
+    },
+    "EWMStorageBinIsEmpty": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Empty Storage Bin",
+     "@Common.Heading": "Empty",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLAGP_KZLER"
+    },
+    "EWMStorageBinIsFull": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Full Indicator",
+     "@Common.Heading": "Full",
+     "@Common.QuickInfo": "Indicator Whether Storage Bin is Full",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLAGP_KZVOL"
+    },
+    "EWMStorBinVerifiedByMobileID": {
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Verification",
+     "@Common.Heading": "Verification Field for Mobile Data Entry",
+     "@Common.QuickInfo": "Verification Field for Mobile Data Entry"
+    },
+    "EWMStorBinIsBlockedForRemoval": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Stock Removal Block",
+     "@Common.Heading": "RB",
+     "@Common.QuickInfo": "Block Indicator: For Stock Removals",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLAGP_SKZUA"
+    },
+    "EWMStorBinIsBlockedForPutaway": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Putaway Block",
+     "@Common.Heading": "PB",
+     "@Common.QuickInfo": "Block Indicator: For Putaways",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLAGP_SKZUE"
+    },
+    "EWMStorBinIsBlockedDueToPInv": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Inventory Active",
+     "@Common.Heading": "IA",
+     "@Common.QuickInfo": "Storage Bin Blocked Because of Physical Inventory",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLAGP_SKZSI"
+    },
+    "EWMStorBinFreeDefinedAisleText": {
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Bin Aisle",
+     "@Common.Heading": "Bin Aisle"
+    },
+    "EWMStorBinFreeDefinedStackText": {
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Bin Stack",
+     "@Common.Heading": "Stack"
+    },
+    "EWMStorBinFreeDefinedLevelText": {
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Bin Level",
+     "@Common.Heading": "Bin Level"
+    },
+    "WeightUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Weight Unit",
+     "@Common.Heading": "Un",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDE_WGT_UOM"
+    },
+    "EWMStorageBinMaximumWeight": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "WeightUnit"
+     },
+     "@Common.Label": "Maximum Weight",
+     "@Common.Heading": "Max. Wt",
+     "@Common.QuickInfo": "Maximum Weight of Storage Bin",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLAGP_LGEWI"
+    },
+    "EWMStorageBinUsedWeight": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "WeightUnit"
+     },
+     "@Common.Label": "Weight Used",
+     "@Common.QuickInfo": "Weight of Materials in Storage Bin",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLAGP_MGEWI"
+    },
+    "VolumeUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Volume Unit",
+     "@Common.Heading": "VUn",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDE_VOL_UOM"
+    },
+    "EWMStorageBinMaximumVolume": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "VolumeUnit"
+     },
+     "@Common.Label": "Maximum Volume",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDE_MAXV"
+    },
+    "EWMStorageBinOccupiedVolume": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "VolumeUnit"
+     },
+     "@Common.Label": "Loading Volume",
+     "@Common.QuickInfo": "Loading or Net Volume"
+    },
+    "EWMStorBinTotalCapacityValue": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Common.Label": "Total Capacity",
+     "@Common.QuickInfo": "Total Capacity of Storage Bin",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLAGP_LKAPV"
+    },
+    "EWMStorBinAvailCapacityValue": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Remaining Capacity",
+     "@Common.Heading": "Remain.Capacity",
+     "@Common.QuickInfo": "Available Capacity in Storage Bin",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLAGP_RKAPV"
+    },
+    "EWMStorBinWidthCoordinateValue": {
+     "type": "cds.Decimal",
+     "precision": 10,
+     "scale": 3,
+     "notNull": true,
+     "@Common.Label": "X Coordinate",
+     "@Common.Heading": "X Coord."
+    },
+    "EWMStorBinLengthCoordinateVal": {
+     "type": "cds.Decimal",
+     "precision": 10,
+     "scale": 3,
+     "notNull": true,
+     "@Common.Label": "Y Coordinate",
+     "@Common.Heading": "Y Coord."
+    },
+    "EWMStorBinHeightCoordinateVal": {
+     "type": "cds.Decimal",
+     "precision": 10,
+     "scale": 3,
+     "notNull": true,
+     "@Common.Label": "Z Coordinate",
+     "@Common.Heading": "Z Coord."
+    },
+    "EWMPhysicalInventoryType": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "PI Type",
+     "@Common.Heading": "Ty.",
+     "@Common.QuickInfo": "Physical Inventory Type",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLVS_KZINV"
+    },
+    "PhysicalInventoryDocNumber": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "WarehousePhysicalInventoryDoc",
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "PI Document Number",
+     "@Common.QuickInfo": "Physical Inventory Document Number"
+    },
+    "PhysicalInventoryItemNumber": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "WarehousePhysicalInventoryDoc",
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Item"
+    },
+    "PInvCountedUTCDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Precision": 7,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Count Date PhysInv",
+     "@Common.Heading": "Date of Last Phys. Inv. Count",
+     "@Common.QuickInfo": "Entered Date of Physical Inventory Count (Time Stamp)"
+    },
+    "EWMStorageBinLastChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Last Changed By",
+     "@Common.Heading": "Last Changer",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLAGP_UNAME"
+    },
+    "EWMStorageBinLastChgDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Time Stamp",
+     "@Common.QuickInfo": "UTC Time Stamp in Short Form (YYYYMMDDhhmmss)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TIMESTAMP"
+    },
+    "EWMStorageBinLastWarehouseTask": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Warehouse Task",
+     "@Common.Heading": "Whse Task",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FTANUM_NOCONV"
+    },
+    "EWMStorageBinFirstPutawayDate": {
+     "type": "cds.Date",
+     "@Core.Computed": true,
+     "@Common.Label": "First Putaway",
+     "@Common.Heading": "First Ptwy",
+     "@Common.QuickInfo": "Date of First Putaway"
+    },
+    "EWMStorageBinLastMvtDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Last Movement",
+     "@Common.QuickInfo": "Last Movement to Bin"
+    },
+    "EWMStorageBinLastClrgDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Last Clearing",
+     "@Common.Heading": "Last Clrg",
+     "@Common.QuickInfo": "Last Bin Clearing"
+    },
+    "EWMStorageBinFixedBinType": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Fixed Stor. Bin Type",
+     "@Common.Heading": "FBinTp",
+     "@Common.QuickInfo": "Fixed Storage Bin Type"
+    },
+    "EWMStorageBinAngleValue": {
+     "type": "cds.Decimal",
+     "precision": 4,
+     "scale": 1,
+     "notNull": true,
+     "@Common.Label": "Bin Angle for Align.",
+     "@Common.Heading": "Angle",
+     "@Common.QuickInfo": "Angle for Alignment of a Storage Bin (Degrees)"
+    },
+    "EWMStorBinNumberOfHndlgUnits": {
+     "type": "cds.Decimal",
+     "precision": 6,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "No. of HUs",
+     "@Common.QuickInfo": "Number of Handling Units in Storage Bin",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLAGP_ANZLE"
+    },
+    "EWMStorBinMaxNmbrOfHndlgUnits": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Maximum No. of HUs",
+     "@Common.Heading": "Max HUs",
+     "@Common.QuickInfo": "Maximum Number of Handling Units in Storage Bin",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLAGP_MAXLE"
+    },
+    "EWMStorageSection": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Section",
+     "@Common.Heading": "Sec.",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGBER"
+    },
+    "EWMStorageBinType": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Bin Type",
+     "@Common.Heading": "BT",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLVS_LPTYP"
+    },
+    "EWMStorageBinAccessType": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Bin Access Type"
+    },
+    "EWMStorageBinSection": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Bin Section",
+     "@Common.Heading": "S",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLVS_PLAUF"
+    },
+    "EWMStorageBinPosition": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Bin position",
+     "@Common.Heading": "Pos",
+     "@Common.QuickInfo": "Position in Storage Bin",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLVS_PLPOS"
+    },
+    "EWMStorBinFreeDfndSectionText": {
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Bin Section",
+     "@Common.QuickInfo": "Bin Section of a Storage Bin",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDE_BINSC"
+    },
+    "EWMStorageBinSubdivision": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Division",
+     "@Common.Heading": "A",
+     "@Common.QuickInfo": "Storage Bin is Subdivided"
+    },
+    "EWMStorageGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Group",
+     "@Common.Heading": "StGrp",
+     "@Common.QuickInfo": "Storage Group for Layout-Oriented Storage Control",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDE_LGBER_LGST"
+    },
+    "SAP__Messages": {
+     "items": {
+      "type": "WAREHOUSESTORAGEBIN_0001.SAP__Message",
+      "notNull": true
+     }
+    }
+   },
+   "actions": {
+    "UnblockStockRemoval": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      }
+     }
+    },
+    "UnblockPutaway": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      }
+     }
+    },
+    "BlockStockRemoval": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      }
+     }
+    },
+    "BlockPutawayAndStockRemoval": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      }
+     }
+    },
+    "UnblockPutawayAndStockRemoval": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      }
+     }
+    },
+    "BlockPutaway": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      }
+     }
+    }
+   },
+   "@Common.Label": "Warehouse Storage Bin",
+   "@Common.Messages": {
+    "=": "SAP__Messages"
+   },
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.RequiredProperties": [
+    "EWMWarehouse",
+    "EWMStorageBin",
+    "EWMStorageType"
+   ],
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.FilterRestrictions.FilterExpressionRestrictions": [
+    {
+     "Property": {
+      "=": "EWMStorageBinMaximumWeight"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "EWMStorageBinUsedWeight"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "EWMStorageBinMaximumVolume"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "EWMStorageBinOccupiedVolume"
+     },
+     "AllowedExpressions": "MultiValue"
+    }
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true
+  }
+ }
+}

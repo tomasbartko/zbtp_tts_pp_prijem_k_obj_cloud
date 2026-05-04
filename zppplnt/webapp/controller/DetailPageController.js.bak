@@ -1,0 +1,783 @@
+/*global history */
+sap.ui.define([
+        "zpp/zppplnt/controller/BaseController",
+		"sap/ui/core/routing/History",
+        "zpp/zppplnt/controller/MessageDialog",
+        "zpp/zppplnt/controller/StrategyDialog",
+        "zpp/zppplnt/controller/ChangesDialog",
+        "zpp/zppplnt/model/formatter",
+        "sap/ui/model/json/JSONModel",
+        "sap/m/MessageBox",
+        "sap/m/MessageToast",
+        "zpp/zppplnt/controller/OrderDetailPopover",
+        "zpp/zppplnt/controller/VirtualBlockDetailPopover"
+	], function (BaseController, History, MessageDialog, StrategyDialog, ChangesDialog, formatter, JSONModel, MessageBox, MessageToast, OrderDetailPopover, VirtualBlockDetailPopover) {
+		"use strict";
+
+		return BaseController.extend("zpp.zppplnt.controller.DetailPageController", {
+			/*
+			 * Spolocne operacie pre vsetky controllery 
+			 */			
+
+            formatter: formatter,
+
+            _getOrderDetailPopover: function(oItem, oEvent) {
+                var sFragmentName;
+                var oOrderData;
+
+                if (oItem.getBindingContext("view")) {                    
+                    oOrderData = oItem.getBindingContext("view").getObject().Order; 
+                } else if (oItem.getBindingContext("Data")) {
+                    oOrderData = oItem.getBindingContext("Data").getObject();
+                }                 
+
+                if (oOrderData.PltObjectType === "3") {
+                    sFragmentName = "zpp.zppplnt.view.MaintenanceOrderDetailPopover1";
+                    if (!this._oPopoverMaintenanceOrderDetail) {
+                        this._oPopoverMaintenanceOrderDetail = new OrderDetailPopover(this, sFragmentName);                                                
+                    }
+                    this._oPopoverMaintenanceOrderDetail.openPopover(oItem, oEvent);                         
+                } else if (oOrderData.PltObjectType === "4") {
+                    sFragmentName = "zpp.zppplnt.view.VirtualBlockDetailPopover1";
+                    if (!this._oPopoverVirtualBlockDetail) {
+                        this._oPopoverVirtualBlockDetail = new VirtualBlockDetailPopover(this, sFragmentName);   
+                    }
+                    this._oPopoverVirtualBlockDetail.openPopover(oItem, oEvent);                 
+                } else {
+                    sFragmentName = "zpp.zppplnt.view.OrderDetailPopover1";
+                    if (!this._oPopoverOrderDetail) {
+                        this._oPopoverOrderDetail = new OrderDetailPopover(this, sFragmentName);                                                
+                    }
+                    this._oPopoverOrderDetail.openPopover(oItem, oEvent);                    
+                }                
+            },
+
+            loadTagInputDialogFragment: function(oController) {
+                return new Promise((resolve, reject) => {
+                    if (!this._oTagsInputDialog) {
+                        sap.ui.core.Fragment.load({
+                            id: this.getView().getId(),
+                            name: "zpp.zppplnt.view.OrderTagsInputDialog",
+                            type: "XML",
+                            controller: oController
+                        }).then((oDialog) => {
+                            this._oTagsInputDialog = oDialog;
+                            this.getView().addDependent(this._oTagsInputDialog);
+                            resolve(this._oTagsInputDialog);
+                        });    
+                    } else {
+                        resolve(this._oTagsInputDialog);
+                    }                  
+                });
+            },
+
+            _getOrderDetailPopover0: function(oItem, oEvent) {
+				var oOrderData;
+				//if (!oEvent.getParameter("shape")) {
+                if (oItem.getBindingContext("view")) {                    
+                    oOrderData = oItem.getBindingContext("view").getObject().Order; 
+                } else if (oItem.getBindingContext("Data")) {
+                    oOrderData = oItem.getBindingContext("Data").getObject();
+                } 
+
+                var sFragmentName;
+
+                if (oOrderData.PltObjectType === "3") {
+                    sFragmentName = "zpp.zppplnt.view.MaintenanceOrderDetailPopover";
+                    if (this._oPopoverMaintenanceOrderDetail) {
+                        this._oPopover = this._oPopoverMaintenanceOrderDetail;
+                    } else {
+                        this._oPopover = null;
+                    }
+                } else if (oOrderData.PltObjectType === "4") {
+                    sFragmentName = "zpp.zppplnt.view.VirtualBlockDetailPopover";
+                    if (this._oPopoverVirtualBlockDetail) {
+                        this._oPopover = this._oPopoverVirtualBlockDetail;
+                    } else {
+                        this._oPopover = null;
+                    }
+                } else {
+                    sFragmentName = "zpp.zppplnt.view.OrderDetailPopover";
+                    if (this._oPopoverOrderDetail) {
+                        this._oPopover = this._oPopoverOrderDetail;
+                    } else {
+                        this._oPopover = null;
+                    }
+                }
+
+				this.iPopoverOffsetX = oEvent.getParameter("popoverOffsetX");
+                if (this.iPopoverOffsetX === undefined) {
+                    this.iPopoverOffsetX = 0;
+                }
+
+                if (!this._oPopover) {
+                    sap.ui.core.Fragment.load({
+                        id: this.getView().getId(),
+                        name: sFragmentName,
+                        type: "XML",
+                        controller: this
+                    }).then(function(oPopover){
+                        if (oOrderData.PltObjectType === "3") {
+                            this._oPopoverMaintenanceOrderDetail = oPopover;
+                        } else if (oOrderData.PltObjectType === "4") {
+                            this._oPopoverVirtualBlockDetail = oPopover;
+                        } else {
+                            this._oPopoverOrderDetail = oPopover;
+                        } 
+                        this._oPopover = oPopover;
+                        this._oPopover.setModel(new JSONModel(), "popover");
+                        this.getView().addDependent(this._oPopover);
+                        this._oPopover.getModel("popover").setData( {
+                            editable: false,
+                            changed: false,                            
+                            originalOrderData: oOrderData,
+                            orderData: this.getOwnerComponent().getPltModel().copyPlanTableOrderObject(oOrderData),
+                            fields:{
+                                GstrsTs: { editable: true },
+                                GltrsTs: { editable: true },
+                                GstrpTs: { editable: true },
+                                GltrpTs: { editable: true }
+                            } 
+                        });
+
+                        this.getOwnerComponent().getPltModel().getMaterialClassification(oOrderData.Matnr).then(oResult => {
+                            this._oPopover.getModel("popover").setProperty("/materialClassification", oResult.results);
+                        }).always(()=> {
+                            this._oPopover.setOffsetX(this.iPopoverOffsetX).openBy(oItem);
+                        });     
+
+                        //this._oPopover.setOffsetX(this.iPopoverOffsetX).openBy(oItem);
+                    }.bind(this));
+    
+                } else {
+                    this._oPopover.getModel("popover").setData( {
+                        editable: false,
+                        changed: false,
+                        originalOrderData: oOrderData,
+                        orderData: this.getOwnerComponent().getPltModel().copyPlanTableOrderObject(oOrderData),
+                        fields:{
+                            GstrsTs: { editable: true },
+                            GltrsTs: { editable: true },
+                            GstrpTs: { editable: true },
+                            GltrpTs: { editable: true }
+                        }                          
+                    });
+
+                    this.getOwnerComponent().getPltModel().getMaterialClassification(oOrderData.Matnr).then(oResult => {
+                        this._oPopover.getModel("popover").setProperty("/materialClassification", oResult.results);
+                    }).always(()=> {
+                        this._oPopover.setModal(false);
+                        this._oPopover.setOffsetX(this.iPopoverOffsetX).openBy(oItem);
+                    });                 
+
+                    //this._oPopover.setOffsetX(this.iPopoverOffsetX).openBy(oItem);
+                }
+            },  
+
+            onPopoverOrderChangePress: function(oEvent) {
+                this._oPopover.getModel("popover").setProperty("/editable", true);
+            },
+
+            onPopoverOrderConvertPlannedPress: function(oEvent) {
+                var oOrder = this._oPopover.getModel("popover").getProperty("/orderData");
+				let pltModel = this.getOwnerComponent().getPltModel();
+				
+				let oNewOrder = {
+					Plnum: oOrder.Plnum
+				};
+
+                this.getOwnerComponent().setBusy(true);                
+
+				pltModel.createPlanTableOrder({}, oNewOrder).done(result => {
+
+					sap.m.MessageBox.success(
+						"Výr.zák. "+result.Aufnr + " je založená", {
+							title: "Info",
+							actions: [sap.m.MessageBox.Action.OK],
+							onClose: function () {
+							}
+						});
+
+					this.getOwnerComponent().refreshOrders([{Aufnr: oOrder.Aufnr, Plnum: oOrder.Plnum, PltObjectType: "2"}, {Aufnr: result.Aufnr, PltObjectType: "1"}]);
+
+                    this._oPopover.close();
+
+				}).fail(err => {
+
+					sap.m.MessageBox.error(
+						pltModel.getError(err), {
+							title: "Chyba",
+							actions: [sap.m.MessageBox.Action.OK],
+							onClose: function () {
+							}
+						});
+
+				}).always(() => {
+                    this.getOwnerComponent().setBusy(false);
+                });         
+
+                
+            },
+
+            onPopoverOrderClosePress: function(oEvent) {
+                this._oPopover.close();
+            },          
+
+            onPopoverOrderSavePress: function() {
+                var oOriginalOrder = this._oPopover.getModel("popover").getProperty("/originalOrderData");
+                var oOrder = this._oPopover.getModel("popover").getProperty("/orderData");
+
+                var oWorkcenterOriginal = this.getModel("Data").getProperty("/WorkCenters").find(w => w.Arbpl === oOriginalOrder.Arbpl);   
+                var oWorkcenter = this.getModel("Data").getProperty("/WorkCenters").find(w => w.Arbpl === oOrder.Arbpl);           
+                
+                var nIndexToRemove =  oWorkcenterOriginal.Orders.findIndex((item) => item === oOriginalOrder);	
+                if (nIndexToRemove >= 0) {
+                    oWorkcenterOriginal.Orders.splice(nIndexToRemove, 1);
+                }  
+                oWorkcenter.Orders.push(oOrder);	
+
+
+                var duration = oOriginalOrder.GltrsTs.getTime() - oOriginalOrder.GstrsTs.getTime();
+                oOrder.GltrsTs = new Date(oOrder.GstrsTs.getTime() + duration);
+
+                this.getOwnerComponent().addPendingChange("1", 
+                    oOriginalOrder, 
+                    oOrder);                
+
+                this.getOwnerComponent().alignWorkCenterOrders(oWorkcenter, this.getModel("component").getProperty("/alignMode"), oOrder);
+                this.getModel("Data").refresh(true);
+                this.getOwnerComponent().assignOrdersToTimeTable();
+            },
+
+            onPopoverOrderDispatchPress: function(oEvent) {
+                
+                this._oPopover.getModel("popover").setProperty("/orderData/Kapfx", true);
+
+                var oOriginalOrder = this._oPopover.getModel("popover").getProperty("/originalOrderData");
+                var oOrder = this._oPopover.getModel("popover").getProperty("/orderData");
+                var aOrderPool = this.getModel("Data").getProperty("/Orders/NotDispatched");
+                var nIndexToRemove =  aOrderPool.findIndex((item) => item === oOriginalOrder);	
+                if (nIndexToRemove >= 0) {
+                    aOrderPool.splice(nIndexToRemove, 1);
+                }  	                
+
+                var oWorkcenter = this.getModel("Data").getProperty("/WorkCenters").find(w => w.Arbpl === oOrder.Arbpl);                
+                oWorkcenter.Orders.push(oOrder);	
+
+                this.getOwnerComponent().addPendingChange("1", 
+                    oOriginalOrder, 
+                    oOrder);                
+
+                this.getOwnerComponent().alignWorkCenterOrders(oWorkcenter, this.getModel("component").getProperty("/alignMode"), oOrder);
+                this.getModel("Data").refresh(true);
+                this.getOwnerComponent().assignOrdersToTimeTable();
+
+            },
+
+            onPopoverOrderDeallocatePress: function(oEvent) {
+
+                this._oPopover.getModel("popover").setProperty("/orderData/Kapfx", false);
+
+                var oOriginalOrder = this._oPopover.getModel("popover").getProperty("/originalOrderData");
+                var oOrder = this._oPopover.getModel("popover").getProperty("/orderData");
+                var aOrderPool = this.getModel("Data").getProperty("/Orders/NotDispatched");
+                var oWorkcenter = this.getModel("Data").getProperty("/WorkCenters").find(w => w.Arbpl === oOrder.Arbpl);   
+
+                var nIndexToRemove =  oWorkcenter.Orders.findIndex((item) => item === oOriginalOrder);	
+                if (nIndexToRemove >= 0) {
+                    oWorkcenter.Orders.splice(nIndexToRemove, 1);
+                }  	                
+                                        
+                aOrderPool.push(oOrder);	
+
+                this.getOwnerComponent().addPendingChange("1", 
+                    oOriginalOrder, 
+                    oOrder);                
+
+                this.getOwnerComponent().alignWorkCenterOrders(oWorkcenter, this.getModel("component").getProperty("/alignMode"), oOrder);
+                this.getModel("Data").refresh(true);
+                this.getOwnerComponent().assignOrdersToTimeTable();                
+      
+            },
+
+            onMessagesPress: function() {
+                if (!this._messageDialog) {
+                    this._messageDialog = new MessageDialog(this.getView());
+                };
+                this._messageDialog.show(this.getModel("component").getProperty("/messages"));
+            },
+
+            onPressSelectStrategy: function() {
+                if (!this._strategyDialog) {
+                    this._strategyDialog = new StrategyDialog(this.getView());
+                };
+                this._strategyDialog.show();
+            },
+            
+            onChangesPress: function() {
+                if (!this._changesDialog) {
+                    this._changesDialog = new ChangesDialog(this.getView());
+                };
+                this._changesDialog.show();
+            },            
+            
+            onPopoverOrderChanged: function(oEvent) {
+                this._oPopover.getModel("popover").setProperty("/changed", true);
+
+                let sPath = oEvent.getSource().getBindingInfo("value").binding.getPath();
+                if (sPath.indexOf("GstrsTs") !== -1) {
+                    this._oPopover.getModel("popover").setProperty("/fields/GltrsTs/editable", false);
+                    this._oPopover.getModel("popover").setProperty("/fields/GstrpTs/editable", false);
+                    this._oPopover.getModel("popover").setProperty("/fields/GltrpTs/editable", false);
+                }
+                if (sPath.indexOf("GltrsTs") !== -1) {
+                    this._oPopover.getModel("popover").setProperty("/fields/GstrsTs/editable", false);
+                    this._oPopover.getModel("popover").setProperty("/fields/GstrpTs/editable", false);
+                    this._oPopover.getModel("popover").setProperty("/fields/GltrpTs/editable", false);                    
+                }
+                if (sPath.indexOf("GstrpTs") !== -1) {
+                    this._oPopover.getModel("popover").setProperty("/fields/GltrsTs/editable", false);
+                    this._oPopover.getModel("popover").setProperty("/fields/GstrsTs/editable", false);
+                    this._oPopover.getModel("popover").setProperty("/fields/GltrpTs/editable", false);                    
+                }
+                if (sPath.indexOf("GltrpTs") !== -1) {
+                    this._oPopover.getModel("popover").setProperty("/fields/GltrsTs/editable", false);
+                    this._oPopover.getModel("popover").setProperty("/fields/GstrpTs/editable", false);
+                    this._oPopover.getModel("popover").setProperty("/fields/GstrsTs/editable", false);                    
+                }
+
+            },
+
+            onPopoverWorkCenterChange: function() {
+                this._oPopover.getModel("popover").setProperty("/changed", true);
+            },
+
+            onPopoverOrderTagsEditPress: function() {
+
+                var _openDialog = () => {
+                    let oPopModel = this._oPopover.getModel("popover");
+                    this._oTagsInputDialog.open();
+                    this.getView().byId("idInputSampleNumber").setValue(oPopModel.getProperty("/orderData/SampleNumber")); 
+                    this.getView().byId("idCheckIsSample").setSelected(oPopModel.getProperty("/orderData/IsSample")); 
+                    this.getView().byId("idCheckIsImportant").setSelected(oPopModel.getProperty("/orderData/IsImportant"));                             
+                }
+
+                this._oPopover.setModal(true);
+                setTimeout(()=>{
+                    if (!this._oTagsInputDialog) {
+                        sap.ui.core.Fragment.load({
+                            id: this.getView().getId(),
+                            name: "zpp.zppplnt.view.OrderTagsInputDialog",
+                            type: "XML",
+                            controller: this
+                        }).then((oDialog) => {
+                            this._oTagsInputDialog = oDialog;
+                            this.getView().addDependent(this._oTagsInputDialog);
+                            _openDialog();
+                        });    
+                    } else {
+                        _openDialog();
+                    }                    
+                },100);
+            },
+
+            onOrderTagsConfirm: function() {
+                let oPopModel = this._oPopover.getModel("popover");
+                //send to SAP
+                let nSample = this.getView().byId("idInputSampleNumber").getValue(); 
+                let bSample = this.getView().byId("idCheckIsSample").getSelected(); 
+                let bImportant = this.getView().byId("idCheckIsImportant").getSelected(); 
+                let oOrder = oPopModel.getProperty("/orderData");
+
+                this.getOwnerComponent().getPltModel().callFunction("SetUserOrderFlags", {
+                    method: "POST",
+                    urlParameters: {
+                        Aufnr: oOrder.Typkz === '1' ? oOrder.Aufnr : '',
+                        Plnum: oOrder.Typkz === '2' ? oOrder.Plnum : '',
+                        IsImportant: bImportant,
+                        IsSample: bSample,
+                        SampleNumber: nSample
+                    }
+                }).done((oResult) => {
+
+                }).fail((oError) => {
+                    MessageBox.error("Chyba pri zápise!", {details: oError});
+                });
+
+                oPopModel.setProperty("/orderData/IsSample", bSample);
+                oPopModel.setProperty("/orderData/IsImportant", bImportant);
+                oPopModel.setProperty("/orderData/SampleNumber", nSample);
+
+                oPopModel.setProperty("/originalOrderData/IsSample", bSample);
+                oPopModel.setProperty("/originalOrderData/IsImportant", bImportant);
+                oPopModel.setProperty("/originalOrderData/SampleNumber", nSample);
+
+                this.getView().getModel("Data").refresh(true);                
+                if (this.getView().getModel("view")) {
+                    this.getView().getModel("view").refresh(true);         
+                }
+
+                this._oTagsInputDialog.close();
+                setTimeout(()=>{this._oPopover.setModal(false)},100);
+            },
+
+            onOrderTagsClose: function() {
+                this._oTagsInputDialog.close();
+                setTimeout(()=>{this._oPopover.setModal(false)},100);
+            },
+
+            onChangesCheck: async function() {
+                this.getOwnerComponent().setBusy(true);
+                try {                    
+                    let result = await this.getOwnerComponent().getPltModel().savePendingChanges(this.getModel("Data").getProperty("/PendingChanges"), false);
+                    this.getOwnerComponent().setActionResultMessages(result);
+                    MessageToast.show("Simulácia bola vykonaná. Skontrolujte hlásenia.");
+                } catch (err) {
+                    this.getOwnerComponent().showErrorResponse(err);
+                }
+                this.getOwnerComponent().setBusy(false);
+            },
+
+            onChangesSave: async function() {
+                this.getOwnerComponent().setBusy(true);
+                try {
+                    let result = await this.getOwnerComponent().getPltModel().savePendingChanges(this.getModel("Data").getProperty("/PendingChanges"), true);
+                    this.getOwnerComponent().refreshOrders(this.getModel("Data").getProperty("/PendingChanges/0/OriginalOrders"));
+                    this.getOwnerComponent().setActionResultMessages(result);
+                    MessageToast.show("Zmeny boli vykonané. Skontrolujte hlásenia.");
+                } catch (err) {
+                    this.getOwnerComponent().showErrorResponse(err);
+                }
+                this.getOwnerComponent().setBusy(false);
+            },
+
+            checkPlanningToPast: function(requestedDate) {
+                if (requestedDate < new Date()) {
+                    MessageBox.error("Plánovanie do minulosti nie je možné!"); 
+                    return false;               
+                }
+                return true;
+            },
+
+            isPlanningToPast: function(requestedDate) {
+                return (requestedDate < new Date());
+            },            
+
+			_getDragBindingModel: function(oComponent) {
+				if (oComponent.getBindingContext("Data")) {
+					return oComponent.getModel("Data");
+				} else if (oComponent.getBindingContext("view")) {
+					return oComponent.getModel("view");
+				}
+			},
+
+			_getDragBindingContext: function(oComponent) {
+				if (oComponent.getBindingContext("Data")) {
+					return oComponent.getBindingContext("Data");
+				} else if (oComponent.getBindingContext("view")) {
+					return oComponent.getBindingContext("view");
+				}
+			},            
+
+			onDropListItem: function(oEvent) {
+				var oDragged = oEvent.getParameter("draggedControl"),
+					oDropped = oEvent.getParameter("droppedControl"),	  	
+					bSame = oDragged.getParent() === oDropped.getParent(),
+					idDrag = oDragged.getParent().getId(),
+					idDropped = oDropped.getParent().getId(),
+					oModel = this.getModel("Data").getProperty("/"),
+					oModelDropped = this._getDragBindingModel(oDropped),
+					oModelDragged = this._getDragBindingModel(oDragged),
+					workcenters = this.getModel("Data").getProperty("/WorkCenters"),
+					sDragWorkCenter = oModelDragged.getProperty("/FilterBar/WorkCenter"),
+					oDragWorkCenter = workcenters.find((w) => w.Arbpl === sDragWorkCenter),
+					sDropWorkCenter = oModelDropped.getProperty("/FilterBar/WorkCenter"),
+					oDropWorkCenter = workcenters.find((w) => w.Arbpl === sDropWorkCenter),
+					oDroppedItem = oModelDropped.getProperty(this._getDragBindingContext(oDropped).getPath()),
+					oDraggedItem = oModelDragged.getProperty(this._getDragBindingContext(oDragged).getPath()),
+                    sAlignMode = this.getModel("component").getProperty("/alignMode");
+
+                if (idDrag.includes("idTimeTable")) {
+                    if (!oDraggedItem.Order) return;
+                    if (oDraggedItem.Order.isFixed) return;
+                }
+
+				// Doplnenie kontroly o aky view ide... Medzi dvoma identickymi tabulkami s inymi view vojde do podmienky(Nefukncnost)
+				if (!bSame && (idDrag.includes("idListOrders") || idDropped.includes("idListOrders"))) {	
+					//zaradenie / vyradenie zakazky z planu
+					var aOrderPool = oModel.Orders.NotDispatched;
+
+					if (idDrag.includes("idListOrders")) {	
+						//zaradenie
+						if (!oDraggedItem) return;
+
+                        //if (this.checkPlanningToPast(oDroppedItem.DateFrom)) {
+                        var nIndexToRemove = aOrderPool.findIndex((item) => item === oDraggedItem);
+                        if (nIndexToRemove >= 0) {
+                            aOrderPool.splice(nIndexToRemove, 1);
+                        }
+
+                        var oOrderOrig = this.getPltModel().copyPlanTableOrderObject(oDraggedItem);
+                        var iOrderDurationMs = oOrderOrig.GltrsTs.getTime() - oOrderOrig.GstrsTs.getTime();
+
+                        if (this.isPlanningToPast(oDroppedItem.DateFrom)) {
+                            oDraggedItem.GstrsTs = new Date();
+                        } else {
+                            oDraggedItem.GstrsTs = oDroppedItem.DateFrom;
+                        }
+                        oDraggedItem.GltrsTs = new Date(oDraggedItem.GstrsTs.getTime() + iOrderDurationMs);
+                        oDraggedItem.Arbpl = sDropWorkCenter;
+                        oDraggedItem.Kapfx = true;
+
+                        oDropWorkCenter.Orders.push(oDraggedItem);
+
+                        this.getOwnerComponent().addPendingChange("1", oOrderOrig, oDraggedItem);
+                        this.getOwnerComponent().alignWorkCenterOrders(oDropWorkCenter, sAlignMode, oOrderOrig);
+                        this.getModel("Data").refresh(true);	   
+                        //}     
+
+					} else {
+						//vyradenie
+						if (!oDraggedItem.Order) return;
+
+                        var oOrderOrig = this.getPltModel().copyPlanTableOrderObject(oDraggedItem.Order);
+
+						oDraggedItem.Order.Kapfx = false;
+
+                        this.getOwnerComponent().addPendingChange("1", oOrderOrig, oDraggedItem.Order);
+
+						var nIndexToInsert = aOrderPool.findIndex((item) => item.GstrsTs > oDraggedItem.Order.GstrsTs);						
+                        aOrderPool.splice(nIndexToInsert, 0, oDraggedItem.Order);                        
+						var nIndexToRemove = oDragWorkCenter.Orders.findIndex((item) => item === oDraggedItem.Order); 
+                        oDragWorkCenter.Orders.splice(nIndexToRemove, 1); // najde zakazku na stroji a vymaze ju 
+
+                        this.getOwnerComponent().alignWorkCenterOrders(oDragWorkCenter, sAlignMode, oOrderOrig);
+
+						this.getModel("Data").refresh(true);					
+					}
+
+				} else {
+					//Kontrola ci obidva view obsahuju idTameTable
+					if (idDrag.includes("idTimeTable") === idDropped.includes("idTimeTable") && idDropped !== idDrag) {
+						//presun medzi 2 tabulkami
+						if (!oDraggedItem.Order) return;
+
+                        //if (this.checkPlanningToPast(oDroppedItem.DateFrom)) {
+                        var oOrderOrig = this.getPltModel().copyPlanTableOrderObject(oDraggedItem.Order);
+                        var iOrderDurationMs = oOrderOrig.GltrsTs.getTime() - oOrderOrig.GstrsTs.getTime();
+                        var indexRemove = oDragWorkCenter.Orders.findIndex((item) => item === oDraggedItem.Order);
+                        oDragWorkCenter.Orders.splice(indexRemove, 1);
+
+                        if (this.isPlanningToPast(oDroppedItem.DateFrom)) {
+                            oDraggedItem.Order.GstrsTs = new Date();
+                        } else {
+                            oDraggedItem.Order.GstrsTs = oDroppedItem.DateFrom;
+                        }
+                        oDraggedItem.Order.GltrsTs = new Date(oDraggedItem.Order.GstrsTs.getTime() + iOrderDurationMs);
+                        oDraggedItem.Order.Arbpl = sDropWorkCenter;
+
+                        oDropWorkCenter.Orders.push(oDraggedItem.Order);
+
+                        this.getOwnerComponent().addPendingChange("1", oOrderOrig, oDraggedItem.Order);
+                        this.getOwnerComponent().alignWorkCenterOrders(oDropWorkCenter, sAlignMode, oDraggedItem);
+                        this.getOwnerComponent().alignWorkCenterOrders(oDragWorkCenter, sAlignMode, oDraggedItem);
+                        this.getModel("Data").refresh(true);		
+                        //}					
+
+					} else {
+						//presun v jednej tabulke
+						if (!oDraggedItem.Order) return;
+
+                        //if (this.checkPlanningToPast(oDroppedItem.DateFrom)) {
+                        var oOrderOrig = this.getPltModel().copyPlanTableOrderObject(oDraggedItem.Order);
+                        var iOrderDurationMs = oOrderOrig.GltrsTs.getTime() - oOrderOrig.GstrsTs.getTime();
+
+                        if (this.isPlanningToPast(oDroppedItem.DateFrom)) {
+                            oDraggedItem.Order.GstrsTs = new Date();
+                        } else {
+                            oDraggedItem.Order.GstrsTs = oDroppedItem.DateFrom;
+                        }
+                        oDraggedItem.Order.GltrsTs = new Date(oDraggedItem.Order.GstrsTs.getTime() + iOrderDurationMs);
+
+                        this.getOwnerComponent().addPendingChange("1", oOrderOrig, oDraggedItem.Order);
+                        this.getOwnerComponent().alignWorkCenterOrders(oDropWorkCenter, sAlignMode, oDraggedItem);
+                        this.getModel("Data").refresh(true);		
+                        //}				
+					}	
+				}
+
+				this.getOwnerComponent().assignOrdersToTimeTable();
+			},  
+            
+            onCreateVirtualBlock: function(oEvent) {
+                const sFragmentName = "zpp.zppplnt.view.VirtualBlockDetailDialog1";
+                if (!this._oDialogVirtualBlockDetail) {
+                    this._oDialogVirtualBlockDetail = new VirtualBlockDetailPopover(this, sFragmentName);                                                
+                }
+                this._oDialogVirtualBlockDetail.openDialog();                     
+            },
+
+            onCreateVirtualBlock1: function(oEvent) {
+                var dateTimeTo = new Date();
+                dateTimeTo.setHours(dateTimeTo.getHours()+8);
+                var oOrderData = {
+                    //Aufnr: "%"+new Date().getTime(),
+                    PltObjectType: "4",
+                    Arbpl: null,
+                    Edatu: new Date(),     
+                    EdatuTs: new Date(),             
+                    GstrsTs: new Date(),
+                    GltrsTs: dateTimeTo,
+                    Kapfx: true,
+                    isFixed: false,
+                    isFixedOnAlign: false
+                };
+                var sFragmentName = "zpp.zppplnt.view.VirtualBlockDetailDialog";
+
+                var _open = ()=> {
+                    this._oVirtualBlockDialog.getModel("popover").setData( {
+                        editable: true,
+                        orderData: oOrderData                                       
+                    });
+                    this._oVirtualBlockDialog.open();  
+                };
+
+                if (!this._oVirtualBlockDialog) {
+                    sap.ui.core.Fragment.load({
+                        id: this.getView().getId(),
+                        name: sFragmentName,
+                        type: "XML",
+                        controller: this
+                    }).then(function(oDialog){
+                        this._oVirtualBlockDialog = oDialog;
+                        this._oVirtualBlockDialog.setModel(new JSONModel(), "popover");
+                        this.getView().addDependent(this._oVirtualBlockDialog);
+                        _open();                    
+                    }.bind(this));
+    
+                } else {
+                    _open();   
+                }                
+            },
+
+            onVirtualBlockDialogSavePress: function() {
+                let oNewOrder = this._oVirtualBlockDialog.getModel("popover").getProperty("/orderData");                
+                let oOrder4Id = { 
+                    PltObjectType: "4" 
+                };
+
+                if (!oNewOrder.Arbpl) {
+                    MessageBox.error("Zadajte pracovisko!");
+                    return;
+                }
+                if (oNewOrder.GltrsTs <= oNewOrder.GstrsTs) {
+                    MessageBox.error("Dátum DO musí byť neskôr ako dátum OD!");
+                    return;
+                }            
+
+                oNewOrder.EdatuTs = oNewOrder.Edatu;
+
+                this.getOwnerComponent().setBusy(true);      
+                
+                this.getOwnerComponent().getPltModel().createPlanTableOrder({}, oOrder4Id).done(result => {
+                    oNewOrder.Aufnr = result.Aufnr;
+
+                    let oOrderOrig = this.getPltModel().copyPlanTableOrderObject(oNewOrder);
+
+                    var oWorkcenter = this.getModel("Data").getProperty("/WorkCenters").find(w => w.Arbpl === oNewOrder.Arbpl);                           
+                    oWorkcenter.Orders.push(oNewOrder);	
+    
+                    this.getOwnerComponent().addPendingChange("1", 
+                        oOrderOrig, 
+                        oNewOrder);                
+    
+                    this.getOwnerComponent().alignWorkCenterOrders(oWorkcenter, this.getModel("component").getProperty("/alignMode"), oNewOrder);
+                    this.getModel("Data").refresh(true);
+                    this.getOwnerComponent().assignOrdersToTimeTable();                
+    
+
+                    this._oVirtualBlockDialog.close();                    
+
+                }).fail((err) => {
+					sap.m.MessageBox.error( "Chyba", { details: err });
+                }).always(() => {
+                    this.getOwnerComponent().setBusy(false);
+                });                     
+            },
+
+            onVirtualBlockDialogClosePress: function() {
+                this._oVirtualBlockDialog.close();
+            },
+            
+            onVirtualBlockPopoverSavePress: function() {
+                var oOriginalOrder = this._oPopover.getModel("popover").getProperty("/originalOrderData");
+                var oOrder = this._oPopover.getModel("popover").getProperty("/orderData");                
+
+                if (!oOrder.Arbpl) {
+                    this._oPopover.setModal(true);
+                    MessageBox.error("Zadajte pracovisko!");
+                    return;
+                }
+                if (oOrder.GltrsTs <= oOrder.GstrsTs) {
+                    this._oPopover.setModal(true);
+                    MessageBox.error("Dátum DO musí byť neskôr ako dátum OD!");
+                    return;
+                } 
+                oOrder.EdatuTs = oOrder.Edatu;
+                oOrder.Kapfx = true;
+
+                var oWorkcenterOriginal = this.getModel("Data").getProperty("/WorkCenters").find(w => w.Arbpl === oOriginalOrder.Arbpl);   
+                var oWorkcenter = this.getModel("Data").getProperty("/WorkCenters").find(w => w.Arbpl === oOrder.Arbpl);           
+                
+                var nIndexToRemove =  oWorkcenterOriginal.Orders.findIndex((item) => item.Aufnr === oOriginalOrder.Aufnr);	
+                if (nIndexToRemove >= 0) {
+                    oWorkcenterOriginal.Orders.splice(nIndexToRemove, 1);
+                }  
+                oWorkcenter.Orders.push(oOrder);	
+
+                var aOrderPool = this.getModel("Data").getProperty("/Orders/NotDispatched");
+                
+                nIndexToRemove =  aOrderPool.findIndex((item) => item === oOriginalOrder);	
+                if (nIndexToRemove >= 0) {
+                    aOrderPool.splice(nIndexToRemove, 1);
+                }                 
+
+                this.getOwnerComponent().addPendingChange("1", 
+                    oOriginalOrder, 
+                    oOrder);                
+
+                this.getOwnerComponent().alignWorkCenterOrders(oWorkcenter, this.getModel("component").getProperty("/alignMode"), oOrder);
+                this.getModel("Data").refresh(true);
+                this.getOwnerComponent().assignOrdersToTimeTable();
+                this._oPopover.close();
+
+            },     
+            
+            onVirtualBlockPopoverDeletePress: function() {
+                var oOriginalOrder = this._oPopover.getModel("popover").getProperty("/originalOrderData");
+                var oOrder = this._oPopover.getModel("popover").getProperty("/orderData");
+
+                var oWorkcenterOriginal = this.getModel("Data").getProperty("/WorkCenters").find(w => w.Arbpl === oOriginalOrder.Arbpl);   
+                var oWorkcenter = this.getModel("Data").getProperty("/WorkCenters").find(w => w.Arbpl === oOrder.Arbpl);           
+                
+                var nIndexToRemove =  oWorkcenterOriginal.Orders.findIndex((item) => item === oOriginalOrder);	
+                if (nIndexToRemove >= 0) {
+                    oWorkcenterOriginal.Orders.splice(nIndexToRemove, 1);
+                }  
+                oWorkcenter.Orders.push(oOrder);	
+
+                this.getOwnerComponent().addPendingChange("1", 
+                    oOriginalOrder, 
+                    oOrder);                
+
+                this.getOwnerComponent().alignWorkCenterOrders(oWorkcenter, this.getModel("component").getProperty("/alignMode"), oOrder);
+                this.getModel("Data").refresh(true);
+                this.getOwnerComponent().assignOrdersToTimeTable();     
+                this._oPopover.close();
+                           
+            }
+
+		});
+
+	}
+);

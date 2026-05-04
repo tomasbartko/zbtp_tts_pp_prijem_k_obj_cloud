@@ -1,0 +1,52 @@
+<core:FragmentDefinition xmlns="sap.ui.table" xmlns:m="sap.m" xmlns:core="sap.ui.core" xmlns:axistime="sap.gantt.axistime" xmlns:config="sap.gantt.config" xmlns:gnt2="sap.gantt.simple" xmlns:zppcontrol="zpp.zppplnt.control">
+<!--
+    <gnt2:BaseRectangle
+        title="! {Data>Aufnr}"
+        showTitle="true"
+        shapeId="{Data>Aufnr}"
+        time="{Data>GstrsTs}"
+        endTime="{Data>GltrsTs}"
+        tooltip="{ path: 'Data>', formatter: '.formatter.formatOrderShapeTooltip'}"
+        fill="{ path: 'Data>', formatter: '.formatter.formatOrderShapeColor'}"        
+        rx="4"
+        ry="4"
+        stroke="black"
+        strokeWidth="0.5"
+        resizable="false"
+        draggable="true"
+        selectable="true"
+        hoverable="true"
+        countInBirdEye="true"
+        
+        
+        horizontalTextAlignment="Start"
+        verticalTextAlignment="Center"
+    >
+    </gnt2:BaseRectangle>
+-->
+   <zppcontrol:OrderRectangle
+        title="{Data>Aufnr}"
+        showTitle="true"
+        shapeId="{Data>Aufnr}"
+        time="{Data>GstrsTs}"
+        endTime="{Data>GltrsTs}"
+        tooltip="{ path: 'Data>', formatter: '.formatter.formatOrderShapeTooltip'}"
+        fill="{ path: 'Data>', formatter: '.formatter.formatOrderShapeColor'}"        
+        rx="4"
+        ry="4"
+        stroke="black"
+        strokeWidth="0.5"
+        resizable="false"
+        draggable="{= !${Data>isFixed}}"
+        selectable="true"
+        hoverable="true"
+        countInBirdEye="true"
+        important="{Data>IsImportant}"
+        sample="{Data>IsSample}"
+        
+        horizontalTextAlignment="Start"
+        verticalTextAlignment="Center"
+    />
+
+
+</core:FragmentDefinition>

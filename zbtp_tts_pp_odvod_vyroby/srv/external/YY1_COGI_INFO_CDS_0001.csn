@@ -1,0 +1,640 @@
+{
+ "meta": {
+  "creator": "cds-dk 9.4.3"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "YY1_COGI_INFO_CDS_0001": {
+   "kind": "service",
+   "@cds.external": true,
+   "@m.IsDefaultEntityContainer": "true",
+   "@sap.message.scope.supported": "true",
+   "@sap.supported.formats": "atom json xlsx"
+  },
+  "YY1_COGI_INFO_CDS_0001.YY1_COGI_INFO": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.content.version": "1",
+   "@sap.semantics": "aggregate",
+   "@sap.label": "cogi info",
+   "elements": {
+    "ID": {
+     "key": true,
+     "type": "cds.String",
+     "@sap.sortable": "false",
+     "@sap.filterable": "false",
+     "notNull": true
+    },
+    "FailedGoodsMovement": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Failed Goods Movement",
+     "@sap.quickinfo": "Goods Movement With Error Document ID"
+    },
+    "FailedGoodsMovementItem": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Failed Goods Movements Item",
+     "@sap.quickinfo": "Goods Movements With Errors Item ID"
+    },
+    "CreationDate": {
+     "type": "cds.Date",
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "Date",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Created On"
+    },
+    "CreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Created By",
+     "@sap.quickinfo": "Name of Person Responsible for Creating the Object"
+    },
+    "CreationTime": {
+     "type": "cds.Time",
+     "@sap.aggregation.role": "dimension",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Time",
+     "@sap.quickinfo": "Entry time"
+    },
+    "LastChangeDate": {
+     "type": "cds.Date",
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "Date",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Last Change",
+     "@sap.quickinfo": "Date of Last Change"
+    },
+    "LastChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Changed By",
+     "@sap.quickinfo": "Name of Person Who Changed Object"
+    },
+    "ErrorOccurrenceDate": {
+     "type": "cds.Date",
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "Date",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Error Date",
+     "@sap.quickinfo": "Date when the Error first arose"
+    },
+    "ErrorOccurrenceTime": {
+     "type": "cds.Time",
+     "@sap.aggregation.role": "dimension",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Error Time",
+     "@sap.quickinfo": "Time when the Error first arose"
+    },
+    "SystemMessageIdentification": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Application Area"
+    },
+    "SystemMessageNumber": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Message Number",
+     "@sap.quickinfo": "System Message Number"
+    },
+    "SystemMessageType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Message Type"
+    },
+    "SystemMessageVariable1": {
+     "type": "cds.String",
+     "length": 50,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Message Variable 1"
+    },
+    "SystemMessageVariable2": {
+     "type": "cds.String",
+     "length": 50,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Message Variable 2"
+    },
+    "SystemMessageVariable3": {
+     "type": "cds.String",
+     "length": 50,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Message Variable 3"
+    },
+    "SystemMessageVariable4": {
+     "type": "cds.String",
+     "length": 50,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Message Variable 4"
+    },
+    "Material": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Material",
+     "@sap.quickinfo": "Material Number for Order"
+    },
+    "Product": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Product"
+    },
+    "Plant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Plant"
+    },
+    "StorageLocation": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Storage Location"
+    },
+    "Batch": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Batch",
+     "@sap.quickinfo": "Batch Number"
+    },
+    "GoodsMovementType": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Goods Movement Type"
+    },
+    "GoodsMovementReasonCode": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Reason for Movement"
+    },
+    "InventorySpecialStockType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Special Stock Type",
+     "@sap.quickinfo": "Inventory Special Stock Type"
+    },
+    "InventoryUsabilityCode": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Inventory Usability",
+     "@sap.quickinfo": "Inventory Usability Code"
+    },
+    "GoodsMovementRefDocType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Reference Doc. Type",
+     "@sap.quickinfo": "Goods Movement Reference Document Type"
+    },
+    "DebitCreditCode": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Debit Credit Code",
+     "@sap.quickinfo": "Debit/Credit Code"
+    },
+    "ConsumptionPosting": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Consumption Posting"
+    },
+    "InventoryValuationType": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Valuation Type",
+     "@sap.quickinfo": "Inventory Valuation Type"
+    },
+    "SalesOrder": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Sales Order"
+    },
+    "SalesOrderItem": {
+     "type": "cds.String",
+     "length": 6,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Sales Order Item"
+    },
+    "WBSElementInternalID": {
+     "type": "cds.String",
+     "length": 24,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "WBS Element Internal",
+     "@sap.quickinfo": "Work Breakdown Structure Element Internal ID"
+    },
+    "WBSElementInternalID_2": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "WBS Internal ID",
+     "@sap.quickinfo": "WBS Element"
+    },
+    "Supplier": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Supplier",
+     "@sap.quickinfo": "Account Number of Supplier"
+    },
+    "Customer": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Customer",
+     "@sap.quickinfo": "Account number of customer"
+    },
+    "GoodsRecipientName": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Goods Recipient"
+    },
+    "UnloadingPointName": {
+     "type": "cds.String",
+     "length": 25,
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Unloading Point"
+    },
+    "IsCompletelyDelivered": {
+     "type": "cds.Boolean",
+     "@sap.aggregation.role": "dimension",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Delivery Completed",
+     "@sap.quickinfo": "&quot;Delivery Completed&quot; Indicator"
+    },
+    "ReservationIsFinallyIssued": {
+     "type": "cds.Boolean",
+     "@sap.aggregation.role": "dimension",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Final Issue",
+     "@sap.quickinfo": "Final Issue for Reservation"
+    },
+    "ProductionSupplyArea": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Production Supply Area"
+    },
+    "MaterialStaging": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Material Staging",
+     "@sap.quickinfo": "Material Staging Code"
+    },
+    "Warehouse": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Warehouse Number",
+     "@sap.quickinfo": "Warehouse Number / Warehouse Complex"
+    },
+    "StorageType": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Storage Type"
+    },
+    "StorageBin": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Storage Bin"
+    },
+    "EWMWarehouse": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Warehouse Number",
+     "@sap.quickinfo": "Warehouse Number/Warehouse Complex"
+    },
+    "EWMStorageBin": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Storage Bin"
+    },
+    "DestinationStorageBin": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Destination Bin",
+     "@sap.quickinfo": "Destination Storage Bin"
+    },
+    "ReversalMaterialDocument": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Material Document",
+     "@sap.quickinfo": "Number of Material Document"
+    },
+    "ReversalMaterialDocumentYear": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Material Document Year"
+    },
+    "ReversalMaterialDocumentItem": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Material Document Item"
+    },
+    "OrderID": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Order",
+     "@sap.quickinfo": "Order Number"
+    },
+    "Reservation": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Reservation",
+     "@sap.quickinfo": "Number of reservation/dependent requirements"
+    },
+    "OrderCategory": {
+     "type": "cds.String",
+     "length": 2,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Order Category"
+    },
+    "ReservationItem": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Reservation Item"
+    },
+    "ConfirmationGroup": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Confirmation",
+     "@sap.quickinfo": "Completion confirmation number for the operation"
+    },
+    "RecordType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Reservation Record Type"
+    },
+    "ConfirmationCount": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Counter",
+     "@sap.quickinfo": "Internal counter"
+    },
+    "OrderInternalID": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Order Internal ID"
+    },
+    "OrderOperationInternalID": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Operation Internal ID",
+     "@sap.quickinfo": "Internal Identifier of an Operation or Activity"
+    },
+    "RepetitiveMfgConfirmation": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Repetitive Manufacturing Confirmation",
+     "@sap.quickinfo": "Repetitive Manufacturing Confirmation ID"
+    },
+    "ProductionSupervisor": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Production Supervisor"
+    },
+    "MRPController": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "MRP Controller"
+    },
+    "RecordIsFromMfgProcgExec": {
+     "type": "cds.Boolean",
+     "@sap.aggregation.role": "dimension",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "GM for Comp.Assembly",
+     "@sap.quickinfo": "Goods Movement Triggered by Component Assembly (PEO)"
+    },
+    "NumberOfSerialNumbers": {
+     "type": "cds.Integer",
+     "@sap.aggregation.role": "dimension",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "No.serial numbers",
+     "@sap.quickinfo": "Number of serial numbers"
+    },
+    "SerialNumberAssgmtProfile": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Serial No. Profile",
+     "@sap.quickinfo": "Serial Number Profile"
+    },
+    "SerialNumber": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Serial Number"
+    },
+    "ShopFloorItem": {
+     "type": "cds.Integer64",
+     "@sap.aggregation.role": "dimension",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Serial.Mat. ID",
+     "@sap.quickinfo": "ID of Serialized Material"
+    },
+    "GdsMvtExcptnDepdntItemGroup": {
+     "type": "cds.String",
+     "length": 8,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "NonNegative",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Dependent Item Group",
+     "@sap.quickinfo": "Group of dependent items of the same WEBLNR"
+    },
+    "PostingDate": {
+     "type": "cds.Date",
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "Date",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Posting Date"
+    },
+    "DocumentDate": {
+     "type": "cds.Date",
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "Date",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Document Date",
+     "@sap.quickinfo": "Document Date in Document"
+    },
+    "GoodsMovementEntryUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.aggregation.role": "dimension",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Unit of Entry",
+     "@sap.quickinfo": "Unit of entry",
+     "@sap.semantics": "unit-of-measure"
+    },
+    "GoodsMovementEntryQty": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.aggregation.role": "measure",
+     "@sap.required.in.filter": "false",
+     "@sap.unit": "GoodsMovementEntryUnit",
+     "@sap.label": "Quantity in Unit of Entry",
+     "@sap.filterable": "false"
+    },
+    "Currency": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.aggregation.role": "dimension",
+     "@sap.display.format": "UpperCase",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Currency",
+     "@sap.quickinfo": "Currency Key",
+     "@sap.semantics": "currency-code"
+    }
+   }
+  }
+ }
+}

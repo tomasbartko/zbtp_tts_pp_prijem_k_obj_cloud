@@ -1,0 +1,21 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+			<OverflowToolbar>
+                <Button icon="{path: 'component>/messages', formatter: '.formatter.getLeadMessageIcon'}" type="{path: 'component>/messages', formatter: '.formatter.getLeadMessageButtonType'}" press="onMessagesPress" />      
+                <Text text="{path: 'component>/messages', formatter: '.formatter.getLeadMessageText'}"  />
+				<ToolbarSpacer/>
+                <Button icon = "sap-icon://high-priority" text="{path: 'Data>/MissingOrders/length', formatter: '.formatter.getMissingOrdersText'}" press="onMissingOrdersPress" visible="{=!!${Data>/MissingOrders/length}}" />
+                <Button text="{path: 'Data>/PendingChanges/0', formatter: '.formatter.getPendingChangesText'}" press="onChangesPress" visible="{=!!${Data>/PendingChanges/0/OriginalOrders/length}}" />
+				<MenuButton icon="sap-icon://menu2" text="Akcia">
+					<menu>
+						<Menu >
+							<MenuItem icon="sap-icon://create" text="Vytvoriť rezervu" press="onCreateVirtualBlock" enabled="{=${component>/ZPPFParameters/IS_PLANNER}==='X'}"></MenuItem>
+							<MenuItem icon="sap-icon://pending" text="Posunúť pl./nezačaté zák. z minulosti" press="onShiftPlannedPast" enabled="{=${component>/ZPPFParameters/IS_PLANNER}==='X'}"></MenuItem>
+						</Menu>
+					</menu>
+				</MenuButton>
+				<Button icon="sap-icon://validate" text="Simulácia" press="onChangesCheck"/>
+				<Button icon="sap-icon://save" text="Potvrdiť zmeny" type="Accept" enabled="{=${component>/ZPPFParameters/IS_PLANNER}==='X'}" press="onChangesSave"/>
+			</OverflowToolbar>
+</core:FragmentDefinition>            

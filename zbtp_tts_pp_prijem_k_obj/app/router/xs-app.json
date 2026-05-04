@@ -1,0 +1,12 @@
+{
+  "welcomeFile": "zbtpttsppprijemkobjapp/index.html",
+  "authenticationMethod": "none",
+  "routes": [
+    {
+      "source": "^/odata/(.*)$",
+      "target": "/odata/$1",
+      "destination": "prijem_k_obj-srv",
+      "csrfProtection": true
+    }
+  ]
+}

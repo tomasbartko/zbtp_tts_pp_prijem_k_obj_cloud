@@ -3,9 +3,16 @@
   "authenticationMethod": "route",
   "routes": [
     {
-      "source": "^/odata/(.*)$",
-      "target": "/odata/$1",
-      "destination": "SWZ_ContentRepo",
+      "source": "^/odata/v4/function/(.*)$",
+      "target": "/odata/v4/function/$1",
+      "destination": "odvod_vyroby-srv",
+      "authenticationType": "xsuaa",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/odata/v4/action/(.*)$",
+      "target": "/odata/v4/action/$1",
+      "destination": "odvod_vyroby-srv",
       "authenticationType": "xsuaa",
       "csrfProtection": false
     },

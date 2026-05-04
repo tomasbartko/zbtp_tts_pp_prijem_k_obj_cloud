@@ -1,0 +1,296 @@
+{
+ "meta": {
+  "creator": "cds-dk 8.9.3"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "YY1_REZ_PACK_CDS_0001": {
+   "kind": "service",
+   "@cds.external": true,
+   "@m.IsDefaultEntityContainer": "true",
+   "@sap.message.scope.supported": "true",
+   "@sap.supported.formats": "atom json xlsx"
+  },
+  "YY1_REZ_PACK_CDS_0001.P_Scbo_User": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.addressable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "User",
+   "elements": {
+    "name": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "UÅ¾Ã­vateÄ¾",
+     "@sap.quickinfo": "Meno uÅ¾Ã­vateÄ¾a v kmeÅovom sÃºbore uÅ¾Ã­vateÄ¾ov",
+     "notNull": true
+    },
+    "description": {
+     "type": "cds.String",
+     "length": 80,
+     "@sap.label": "Popis",
+     "@sap.quickinfo": "Popis technickÃ©ho konta uÅ¾Ã­vateÄ¾a"
+    }
+   }
+  },
+  "YY1_REZ_PACK_CDS_0001.YY1_REZ_PACK": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.searchable": "true",
+   "@sap.content.version": "1",
+   "@sap.label": "Evidencia PACKov",
+   "elements": {
+    "SAP_UUID": {
+     "key": true,
+     "type": "cds.UUID",
+     "@sap.label": "UUID",
+     "@sap.quickinfo": "16 Byte UUID in 16 Bytes (Raw Format)",
+     "notNull": true
+    },
+    "SAP_CreatedDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@odata.Precision": 7,
+     "@sap.label": "Created On",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_CreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "SAP_CreatedByUser_Text",
+     "@sap.label": "Created By",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_CreatedByUser_Text": {
+     "type": "cds.String",
+     "length": 80,
+     "@sap.label": "Popis",
+     "@sap.quickinfo": "Popis technickÃ©ho konta uÅ¾Ã­vateÄ¾a",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_LastChangedDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@odata.Precision": 7,
+     "@sap.label": "Last Changed On",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_LastChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "SAP_LastChangedByUser_Text",
+     "@sap.label": "Last Changed By",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_LastChangedByUser_Text": {
+     "type": "cds.String",
+     "length": 80,
+     "@sap.label": "Popis",
+     "@sap.quickinfo": "Popis technickÃ©ho konta uÅ¾Ã­vateÄ¾a",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "ManufacturingOrder": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.label": "ÄÃ­slo VZ, ktorej patrÃ­ PACK"
+    },
+    "PackID": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "PoradovÃ© ÄÃ­slo PACKu v rÃ¡mci danej vÃ½robnej zÃ¡kazky (ID)"
+    },
+    "PackFinalPO": {
+     "type": "cds.Boolean",
+     "@sap.label": "PACK FinÃ¡lnej VZ"
+    },
+    "RollSIde": {
+     "type": "cds.Boolean",
+     "@sap.label": "Ä½avÃ½ / PravÃ½"
+    },
+    "CuttingStation": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "PC rezacieho pracoviska"
+    },
+    "HandlingUnit": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "ÄÃ­slo palety"
+    },
+    "PackWeight": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "HmotnosÅ¥ PACKu"
+    },
+    "PackMeins": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "MernÃ¡ jednotka PACKu"
+    },
+    "RoolWidth": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "Å Ã­rka kotÃºÄika"
+    },
+    "RoolWidthUnit": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Jednotka Å¡Ã­rky kotÃºÄika"
+    },
+    "PackCapacity": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 0,
+     "@sap.label": "Kapacita PACKu"
+    },
+    "RoolCount": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 0,
+     "@sap.label": "PoÄet kotÃºÄov"
+    },
+    "ReqRoolWidth": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "PoÅ¾adovanÃ¡ DÄºÅ¾ka nÃ¡vinu"
+    },
+    "ReqRoolWidthUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Jedn. dÄºÅ¾ka nÃ¡vinu"
+    },
+    "Machine": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Vytvorilo Rezacie Pracovisko"
+    },
+    "FirstReelPackDate": {
+     "type": "cds.Date",
+     "@sap.display.format": "Date",
+     "@sap.label": "PrvÃ½ KotÃºÄ DÃ¡tum"
+    },
+    "to_SAPSysAdminDataChangeUser": {
+     "type": "cds.Association",
+     "target": "YY1_REZ_PACK_CDS_0001.P_Scbo_User",
+     "keys": []
+    },
+    "to_SAPSysAdminDataCreateUser": {
+     "type": "cds.Association",
+     "target": "YY1_REZ_PACK_CDS_0001.P_Scbo_User",
+     "keys": []
+    }
+   }
+  },
+  "YY1_REZ_PACK_CDS_0001.YY1_REZ_PACKSap_upsert": {
+   "kind": "action",
+   "@cds.external": true,
+   "params": {
+    "ManufacturingOrder": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.label": "Text s dÄºÅ¾kou 12"
+    },
+    "PackID": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "NumerickÃ¡ dÄºÅ¾ka 10"
+    },
+    "PackFinalPO": {
+     "type": "cds.Boolean",
+     "@sap.label": "PRAVDA"
+    },
+    "RollSIde": {
+     "type": "cds.Boolean",
+     "@sap.label": "PRAVDA"
+    },
+    "CuttingStation": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Text s dÄºÅ¾kou 20"
+    },
+    "HandlingUnit": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Text s dÄºÅ¾kou 10"
+    },
+    "PackWeight": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "HmotnosÅ¥ PACKu"
+    },
+    "PackMeins": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Text s dÄºÅ¾kou 3"
+    },
+    "RoolWidth": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "Å Ã­rka kotÃºÄika"
+    },
+    "RoolWidthUnit": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Text s dÄºÅ¾kou 20"
+    },
+    "PackCapacity": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 0,
+     "@sap.label": "Kapacita PACKu"
+    },
+    "RoolCount": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 0,
+     "@sap.label": "PoÄet kotÃºÄov"
+    },
+    "ReqRoolWidth": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "PoÅ¾adovanÃ¡ DÄºÅ¾ka nÃ¡vinu"
+    },
+    "ReqRoolWidthUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Text s dÄºÅ¾kou 3"
+    },
+    "Machine": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Text s dÄºÅ¾kou 20"
+    },
+    "FirstReelPackDate": {
+     "type": "cds.Date",
+     "@sap.label": "PrvÃ½ KotÃºÄ DÃ¡tum",
+     "@sap.display.format": "Date"
+    }
+   },
+   "returns": {
+    "type": "YY1_REZ_PACK_CDS_0001.YY1_REZ_PACK"
+   }
+  }
+ }
+}

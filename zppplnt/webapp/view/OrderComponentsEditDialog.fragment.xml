@@ -1,0 +1,52 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<Dialog resizable="true" contentWidth="60%" showHeader="true" title="Úprava množstva komponentu">
+		<Table items="{orderComponents>/components}">
+			<items>
+				<ColumnListItem type="Active">
+					<cells>
+						<ObjectIdentifier title="{orderComponents>Matnr}" />
+						<Text text="{orderComponents>Matxt}" />
+						<Text text="{= ${orderComponents>Shkzg} === 'H' ? '+' : '-' }" />
+						<Input value="{orderComponents>Bdmng}" type="Number" textAlign="End" />
+						<Text text="{orderComponents>Meins}" />
+					</cells>
+				</ColumnListItem>
+			</items>
+			<columns>
+				<Column>
+					<header>
+						<Label text="Materiál" /> 
+					</header>
+				</Column>
+				<Column width="30em">
+					<header>
+						<Label text="Označenie"/> 
+					</header>
+				</Column>
+				<Column width="2em" >
+					<header>
+						<Label text="" /> 
+					</header>
+				</Column>								
+				<Column >
+					<header>
+						<Label text="Potreb.množstvo" /> 
+					</header>
+				</Column>		
+				<Column width="3em" >
+					<header>
+						<Label text="" /> 
+					</header>
+				</Column>																		
+			</columns>
+		</Table>
+	
+		<buttons>
+			<Button text="Pokračovať" type="Accept" icon="sap-icon://accept" press=".onConfirm" />
+			<Button text="Zrušiť" type="Reject" icon="sap-icon://decline"  press=".onClose" />
+		</buttons>
+	</Dialog>
+
+</core:FragmentDefinition>

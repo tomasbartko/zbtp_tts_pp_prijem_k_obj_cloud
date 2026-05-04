@@ -1,0 +1,56 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<Dialog resizable="true" showHeader="true" title="Založenie výrobnej zákazky (materiál {popover>/conversion/Matnr})">	
+
+			<MessageStrip type="Warning" text="{popover>/conversion/MessageStrip2Text}" visible="{=!!${popover>/conversion/MessageStrip2Text}}"></MessageStrip>
+			<MessageStrip type="Information" text="{popover>/conversion/MessageStripText}" visible="{=!!${popover>/conversion/MessageStripText}}"></MessageStrip>
+					
+
+			<VBox class="sapUiSmallMargin">		
+				<Label text="Celkové množstvo"></Label>		
+				<Input  
+					value="{popover>/conversion/TotalQuantity}"	
+					textAlign="Right"
+					editable="false"
+					description="{popover>/conversion/Amein}"					
+				/>	
+				<Label text="Cieľové množstvo"></Label>		
+				<Input  
+					value="{popover>/conversion/TargetQuantity}"	
+					textAlign="Right"
+					editable="true"
+					description="{popover>/conversion/Amein}"
+					valueState="{=Number(${popover>/conversion/TargetQuantity}) &lt;= 0 ? 'Error':'None'}"
+				/>	
+				<Label text="Otvorené množstvo"></Label>		
+				<Input  
+					value="{= (Number(${popover>/conversion/TotalQuantity}) - Number(${popover>/conversion/TargetQuantity})).toFixed(3) }"	
+					textAlign="Right"
+					editable="false"
+					description="{popover>/conversion/Amein}"					
+				/>	
+
+
+				<Label text="Termín ukončenia" />					
+				<DatePicker value="{path: 'popover>/conversion/GltrsTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }"  />
+				
+				<Label text="Pracovný postup"></Label>		
+				<Select items="{popover>/conversion/TaskList}" selectedKey="{popover>/conversion/SelectedTaskKey}" forceSelection="false">
+					<items>
+						<core:Item key="{popover>Key}" text="{popover>Plnty} / {popover>Plnnr} / {popover>Plnal} - {popover>Ktext}"></core:Item>
+					</items>
+				</Select>
+
+			</VBox>
+		<buttons>
+		<!--	<Button					
+					text="Komponenty ATP"
+					icon="sap-icon://compare-2"					
+					press=".onProdordCreateDisponibilityCheck" />		-->	
+			<Button text="OK" type="Accept" icon="sap-icon://accept" press=".onProdordCreateConfirm" />
+			<Button text="Zrušiť" type="Reject" icon="sap-icon://decline" press=".onProdordCreateClose" />
+		</buttons>
+	</Dialog>
+
+</core:FragmentDefinition>

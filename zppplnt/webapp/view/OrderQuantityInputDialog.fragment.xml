@@ -1,0 +1,21 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<Dialog resizable="true" showHeader="true" title="Množstvo zákazky">			
+			<VBox class="sapUiSmallMargin">
+				<Input id="idInputOrderQuantity" width="100%" editable="true"
+					placeholder="Množstvo zákazky"
+					textAlign="End"
+					value="{ 
+						path: 'popover>/orderData/Psmng', 																							
+						mode: 'OneWay' 
+						}"
+				/>	
+			</VBox>
+		<buttons>
+			<Button text="OK" type="Accept" press=".onOrderQuantityConfirm" />
+			<Button text="Zrušiť" type="Reject" press=".onOrderQuantityClose" />
+		</buttons>
+	</Dialog>
+
+</core:FragmentDefinition>

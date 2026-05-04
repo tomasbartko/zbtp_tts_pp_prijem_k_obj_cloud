@@ -1,0 +1,61 @@
+const cds = require("@sap/cds");
+
+const SERVICE_NAMES = [
+  "API_PRODUCT_SRV_0001",
+  "WAREHOUSEORDER_0001",
+  "YY1_REZ_REZANIE_CDS_0001",
+  "YY1_REZ_KOTUCE_REZANIA_CDS_0001",
+  "YY1_REZ_ZAKAZKY_CDS_0001",
+  "WAREHOUSEOUTBDELIVERYORDER_0001",
+  "API_MATERIAL_STOCK_SRV",
+  "API_CLFN_PRODUCT_SRV_0001",
+  "HANDLINGUNIT_0001",
+  "YY1_REZ_PALETY_CDS_0001",
+  "API_PRODUCTION_ORDER_2_SRV",
+  "WAREHOUSESTORAGEBIN_0001",
+  "API_BATCH_SRV",
+  "API_INBOUND_DELIVERY_SRV_0002",
+  "WAREHOUSEINBOUNDDELIVERY_0001",
+  "API_CLFN_CLASS_SRV_0001",
+  "CE_WHSEPHYSICALSTOCKPRODUCTS_0001",
+  "WAREHOUSERESOURCE_0001",
+  "WAREHOUSEAVAILABLESTOCK_0001",
+  "YY1_REZ_OPERATOR_CDS_0001",
+  "API_PROD_ORDER_CONFIRMATION_2_SRV",
+  "YY1_REZ_STROJ_CDS_0001",
+  "YY1_SKLADYMAPOVANIEAPI_CDS_0001",
+  "WHSEPHYSICALINVENTORYDOC_0001",
+  "API_INSPECTIONLOT_SRV_0001",
+  "YY1_REZ_KOD_CHYBY_CDS_0001",
+  "API_CUSTOMER_RETURNS_DELIVERY_SRV_0002",
+  "API_MATERIAL_DOCUMENT_SRV",
+  "API_OUTBOUND_DELIVERY_SRV_0002",
+  "API_OUTBOUND_DELIVERY_SRV",
+  "YY1_REZ_REZANIE_KOTUCE_CDS_0001",
+  "YY1_COGI_INFO_CDS_0001",
+  "YY1_MIGRACIA_ZASOB_CDS_0001",
+  "YY1_REZ_LOCK_ODVOD_CDS_0001",
+];
+
+const cache = {};
+const pending = {};
+
+const getService = async (name) => {
+  if (!SERVICE_NAMES.includes(name)) {
+    throw new Error(`Unknown service: ${name}`);
+  }
+
+  if (cache[name]) return cache[name];
+
+  if (pending[name]) return pending[name];
+
+  pending[name] = cds.connect.to(name).then((svc) => {
+    cache[name] = svc;
+    delete pending[name];
+    return svc;
+  });
+
+  return pending[name];
+};
+
+module.exports = { getService };

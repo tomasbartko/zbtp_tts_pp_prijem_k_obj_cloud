@@ -1,0 +1,33 @@
+specVersion: "3.1"
+metadata:
+  name: zpp.zppplnt
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertError: false
+        backend:
+          - path: /sap
+            url: http://sapapp.chemosvit.sk:8000
+            destination: TEP_CC
+          - path: sap/opu/odata/sap/ZPP_F_PLAN_SRV/?sap-language=SK
+            url: http://sapapp.chemosvit.sk:8000
+            destination: TEP_CC
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        component: zpp.zppplnt
+        ui5Theme: sap_horizon

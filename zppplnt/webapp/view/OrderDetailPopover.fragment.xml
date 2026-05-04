@@ -1,0 +1,190 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core">
+	<Popover		
+		showHeader="false"
+		class="sapUiContentPadding sapUiSizeCompact"			
+		placement="Auto">
+		
+			<f:SimpleForm
+				id="simpleForm"
+				editable="{popover>/editable}"
+				layout="ResponsiveGridLayout"
+				title="{=${popover>/orderData/IsImportant}? '!':''} {=${popover>/orderData/PltObjectType}==='1' ? 'Výrobná zákazka' : 'Plánovaná zákazka'} {popover>/orderData/Aufnr}"				
+				labelSpanXL="3"
+				labelSpanL="3"
+				labelSpanM="3"
+				labelSpanS="12"
+				adjustLabelSpan="false"
+				emptySpanXL="0"
+				emptySpanL="0"
+				emptySpanM="0"
+				emptySpanS="0"
+				columnsXL="1"
+				columnsL="1"
+				columnsM="1"				
+				singleContainerFullSize="false"				
+				 >
+				<f:content>
+					<core:Title text="Základné údaje"/>							
+					<Label text="Materiál" />
+					<Text text="{popover>/orderData/Matnr} - {popover>/orderData/Maktx} - {popover>/orderData/Psmng} {popover>/orderData/Amein}" />
+				<!--	<Label text="Množstvo" />
+					<Text text="{popover>/orderData/Psmng} {popover>/orderData/Amein}" />-->
+					<Label text="Zákazka odberateľa" />
+					<Text text="{popover>/orderData/Kdauf} / {popover>/orderData/Kdpos}" /> 
+					<Label text="Objednávka" />
+					<Text text="{popover>/orderData/Bstnk}" /> 
+					<Label text="Odberateľ" />
+					<Text text="{popover>/orderData/Kunnr} / {popover>/orderData/Name1}" />
+					<Label text="Dátum dodania" />					
+					<Text text="{path: 'popover>/orderData/EdatuTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" />					
+					<Label text="Odvedené" class="sapUiSmallMarginTop"/>					
+					<ProgressIndicator	
+						width="50%"
+						displayValue="{popover>/orderData/Wemng} / {popover>/orderData/Psmng} {popover>/orderData/Amein} ({path: 'popover>/orderData', formatter: '.formatter.formatOrderProgressPercentage'} %)"
+						showValue="true"
+						displayAnimation="false"
+						percentValue= "{path: 'popover>/orderData', formatter: '.formatter.formatOrderProgressPercentage'}"
+					/>	
+					<Label text="Pracovisko"/>		
+					<VBox>			
+						<Text text="{popover>/orderData/Arbpl}" visible="{= !${popover>/editable}}"/>					
+						<Select
+							visible="{popover>/editable}"
+							forceSelection="true"
+							change="onPopoverWorkCenterChange"
+                            selectedKey="{popover>/orderData/Arbpl}"                                        
+							items="{path: 'Data>/WorkCenters'}">
+								<core:Item key="{Data>Arbpl}" text="{Data>Arbpl}"/>
+						</Select>				
+					</VBox>
+				<!--	<Label text="Kontrola disponibility" visible="{=${popover>/orderData/PltObjectType} === '1'}" />
+					<core:Icon src="{= ${popover>/orderData/MatAvailNok} ? 'sap-icon://alert' : ''}" color="Critical" visible="{=${popover>/orderData/PltObjectType} === '1'}"/>
+				-->				
+
+					<Label text="Tagy používateľa"/>
+					<HBox>
+						<core:Icon src="sap-icon://alert" color="red" tooltip="Dôležitá" visible="{= !!${popover>/orderData/IsImportant}}" class="sapUiSmallMarginEnd"/>
+						<Text text="SAMPLE {popover>/orderData/SampleNumber}" visible="{= !!${popover>/orderData/IsSample}}" class="sapUiSmallMarginEnd"/> 
+						<core:Icon src="sap-icon://edit" color="gray" hoverColor="blue" press="onPopoverOrderTagsEditPress" class="sapUiSmallMarginEnd"/>						
+						<!--
+						<HBox visible="{= ${popover>/tagsEditable}}">
+							<CheckBox selected="{path: 'popover>/orderData/IsImportant', mode: 'sap.ui.model.BindingMode.OneWay' }" text="Dôležitá" class="sapUiSmallMarginEnd"/>
+							<CheckBox selected="{path: 'popover>/orderData/IsSample', mode: 'sap.ui.model.BindingMode.OneWay' }" text="Vzorka" class="sapUiSmallMarginEnd" /> 
+							<Input value="{path: 'popover>/orderData/SampleNumber', mode: 'sap.ui.model.BindingMode.OneWay' }" placeholder="Číslo vzorky" width="10rem" class="sapUiSmallMarginEnd" />
+							<core:Icon src="sap-icon://save" press="onPopoverOrderTagsSavePress" class="sapUiSmallMargin"/>
+							<core:Icon src="sap-icon://decline" press="onPopoverOrderTagsCancelPress" class="sapUiSmallMargin" />
+						</HBox>						
+						-->
+						<!--
+						<HBox visible="{= !!${popover>/tagsEditable}}">
+							<core:Icon src="sap-icon://alert" color="Critical" tooltip="Dôležitá" visible="{= !!${popover>/orderData/IsImportant}}" class="sapUiSmallMargin"/>
+							<Text text="SAMPLE {popover>/orderData/SampleNumber}" visible="{= !!${popover>/orderData/IsSample}}" /> 
+							<core:Icon src="sap-icon://save" press="onPopoverOrderImportantPress" class="sapUiSmallMargin"/>						
+							<core:Icon src="sap-icon://cancel" press="onPopoverOrderImportantPress" class="sapUiSmallMargin"/>						
+						</HBox>						
+						-->
+					</HBox>	
+
+
+					<core:Title text="Termíny" />					
+					<Label text="Rozvrhnuté začatie / ukončenie" />
+					
+					<VBox>
+						<Text text="{path: 'popover>/orderData/GstrsTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' } } / {path: 'popover>/orderData/GltrsTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' }}" visible="{= !${popover>/editable}}" />
+						<DateTimePicker value="{path: 'popover>/orderData/GstrsTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' } }" visible="{popover>/editable}" change="onPopoverOrderChanged" editable="{popover>/fields/GstrsTs/editable}"/>
+					</VBox>
+				<!--	<Label text="Rozvrhnuté ukončenie" />
+					<VBox>
+						<Text text="{path: 'popover>/orderData/GltrsTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' } }" visible="{= !${popover>/editable}}"/>
+						<DateTimePicker value="{path: 'popover>/orderData/GltrsTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' } }" visible="{popover>/editable}" change="onPopoverOrderChanged" editable="{popover>/fields/GltrsTs/editable}"/>
+					</VBox>-->
+					<Label text="Základný termín začatia / ukončenia" />
+					<VBox>
+						<Text text="{path: 'popover>/orderData/GstrpTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' } } / {path: 'popover>/orderData/GstrpTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' }}" visible="true"/>
+					<!--	<DateTimePicker value="{path: 'popover>/orderData/GstrpTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' } }" visible="{popover>/editable}" change="onPopoverOrderChanged" editable="{popover>/fields/GstrpTs/editable}"/>		-->			
+					</VBox>
+				<!--	<Label text="Základný termín ukončenia" />
+					<VBox>
+						<Text text="{path: 'popover>/orderData/GltrpTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' } }" visible="{= !${popover>/editable}}"/>
+						<DateTimePicker value="{path: 'popover>/orderData/GltrpTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' } }" visible="{popover>/editable}" change="onPopoverOrderChanged" editable="{popover>/fields/GltrpTs/editable}"/>
+					</VBox> -->
+
+				</f:content>
+			</f:SimpleForm>
+			<Panel expandable="true" expanded="false" headerText="Klasifikácia">
+			<Table items="{popover>/materialClassification}" width="50em" showSeparators="Inner">
+				<items>
+					<ColumnListItem>			
+						<cells>
+							<Text text="{popover>CharactDescr}" class="zzSmallerFont"/>
+							<Text text="{popover>ValueChar}" class="zzSmallerFont" />						
+						</cells>
+					</ColumnListItem>				
+				</items>
+				<columns>
+					<Column>		
+					</Column>	
+					<Column>		
+					</Column>						
+				</columns>			
+			</Table>
+			</Panel>
+			<Panel expandable="true" expanded="true" headerText="Kontrola disponibility" visible="{popover>/orderData/MatAvailNok}">
+			<Table items="{popover>/orderData/MatAvailReturnSet/results}" width="50em" showSeparators="Inner">
+				<items>
+					<ColumnListItem>			
+						<cells>
+							<core:Icon src="{= ${popover>/orderData/MatAvailNok} ? 'sap-icon://alert' : ''}" color="Critical"/>
+							<Text text="{popover>Message}" class="zzSmallerFont"/>					
+						</cells>
+					</ColumnListItem>				
+				</items>
+				<columns>
+					<Column width="2em">		
+					</Column>	
+					<Column>		
+					</Column>											
+				</columns>			
+			</Table>
+			</Panel>			
+
+		<footer>
+			<OverflowToolbar>
+				<ToolbarSpacer/>												
+				<Button					
+					text="PlZak->VýrZak"
+					icon="sap-icon://begin"
+					visible="{=${popover>/orderData/PltObjectType}==='2'}"
+					press="onPopoverOrderConvertPlannedPress" />				
+				<Button					
+					text="Zaradiť do plánu"
+					icon="sap-icon://slim-arrow-up"
+					visible="{=!${popover>/orderData/Kapfx}}"
+					press="onPopoverOrderDispatchPress" />
+				<Button					
+					text="Odstrániť z plánu"
+					icon="sap-icon://slim-arrow-down"
+					visible="{popover>/orderData/Kapfx}"
+					press="onPopoverOrderDeallocatePress" />				
+				<Button					
+					text="Zmena"
+					icon="sap-icon://edit"
+					visible="{=!${popover>/editable} &amp;&amp; ${popover>/orderData/Kapfx}}"
+					press="onPopoverOrderChangePress" />
+				<Button					
+					text="Uložiť"
+					icon="sap-icon://save"
+					visible="{popover>/editable}"
+					enabled="{popover>/changed}"
+					press="onPopoverOrderSavePress" />				
+				<Button					
+					text="Zavrieť"
+					icon="sap-icon://decline"
+					press="onPopoverOrderClosePress" />						
+			</OverflowToolbar>
+		</footer>
+	</Popover>
+</core:FragmentDefinition>

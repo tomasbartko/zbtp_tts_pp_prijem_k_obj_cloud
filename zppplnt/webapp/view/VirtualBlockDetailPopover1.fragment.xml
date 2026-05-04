@@ -1,0 +1,72 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core">
+	<Popover		
+		showHeader="false"
+		class="sapUiContentPadding sapUiSizeCompact"			
+		placement="Auto">
+		
+			<f:SimpleForm				
+				editable="true"
+				layout="ResponsiveGridLayout"
+				title="Rezerva {popover>/orderData/Aufnr}"				
+				labelSpanXL="3"
+				labelSpanL="3"
+				labelSpanM="3"
+				labelSpanS="12"
+				adjustLabelSpan="false"
+				emptySpanXL="0"
+				emptySpanL="0"
+				emptySpanM="0"
+				emptySpanS="0"
+				columnsXL="1"
+				columnsL="1"
+				columnsM="1"				
+				singleContainerFullSize="false"				
+				 >
+				<f:content>
+					<core:Title text="Základné údaje"/>							
+					<Label text="Expedičný dátum" />
+					<DateTimePicker value="{path: 'popover>/orderData/Edatu', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" />
+					<Label text="Popis" />
+					<TextArea value="{popover>/orderData/Ltxa1}" rows="3" editable="true"/> 					
+					<Label text="Pracovisko"/>		
+					<Select
+						forceSelection="true"					
+                        selectedKey="{popover>/orderData/Arbpl}"                                        
+						items="{path: 'Data>/WorkCenters'}">
+							<core:Item key="{Data>Arbpl}" text="{Data>Arbpl}"/>
+					</Select>				
+
+					<core:Title text="Termíny" />	
+					<Label text="Rozvrhnuté začatie" />					
+					<DateTimePicker value="{path: 'popover>/orderData/GstrsTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' } }" />
+					<Label text="Rozvrhnuté ukončenie" />					
+					<DateTimePicker value="{path: 'popover>/orderData/GltrsTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' } }"  />
+
+				</f:content>
+			</f:SimpleForm>
+
+
+
+		<footer>
+			<OverflowToolbar>
+				<ToolbarSpacer/>												
+				<Button					
+					text="Vymazať"
+					visible="{popover>/orderData/Kapfx}"
+					icon="sap-icon://delete"
+					press="onOrderDeallocatePress" />					
+				<Button					
+					text="Uložiť"
+					icon="sap-icon://save"
+					press="onPopoverSavePress" />				
+				<Button					
+					text="Zavrieť"
+					icon="sap-icon://decline"
+					press="onOrderClosePress" />						
+			</OverflowToolbar>
+		</footer>
+	</Popover>
+</core:FragmentDefinition>

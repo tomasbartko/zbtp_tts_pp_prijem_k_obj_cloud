@@ -1,0 +1,1097 @@
+{
+ "meta": {
+  "creator": "cds-dk 8.9.3"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "WAREHOUSEOUTBDELIVERYORDER_0001.SAP__Message": {
+   "kind": "type",
+   "@cds.external": true,
+   "elements": {
+    "code": {
+     "type": "cds.LargeString",
+     "notNull": true
+    },
+    "message": {
+     "type": "cds.LargeString",
+     "notNull": true
+    },
+    "target": {
+     "type": "cds.LargeString"
+    },
+    "additionalTargets": {
+     "items": {
+      "type": "cds.LargeString",
+      "notNull": true
+     }
+    },
+    "transition": {
+     "type": "cds.Boolean",
+     "notNull": true
+    },
+    "numericSeverity": {
+     "type": "cds.Integer",
+     "@odata.Type": "Edm.Byte",
+     "notNull": true
+    },
+    "longtextUrl": {
+     "type": "cds.LargeString"
+    }
+   }
+  },
+  "WAREHOUSEOUTBDELIVERYORDER_0001": {
+   "kind": "service",
+   "@cds.external": true,
+   "@CodeList.UnitsOfMeasure": {
+    "Url": "../../../../default/iwbep/common/0001/$metadata",
+    "CollectionPath": "UnitsOfMeasure"
+   },
+   "@Common.ApplyMultiUnitBehaviorForSortingAndFiltering": true,
+   "@Capabilities.FilterFunctions": [
+    "eq",
+    "ne",
+    "gt",
+    "ge",
+    "lt",
+    "le",
+    "and",
+    "or",
+    "contains",
+    "startswith",
+    "endswith",
+    "any",
+    "all"
+   ],
+   "@Capabilities.SupportedFormats": [
+    "application/json",
+    "application/pdf"
+   ],
+   "@PDF.Features": {
+    "DocumentDescriptionReference": "../../../../default/iwbep/common/0001/$metadata",
+    "DocumentDescriptionCollection": "MyDocumentDescriptions",
+    "ArchiveFormat": true,
+    "Border": true,
+    "CoverPage": true,
+    "FitToPage": true,
+    "FontName": true,
+    "FontSize": true,
+    "HeaderFooter": true,
+    "IANATimezoneFormat": true,
+    "Margin": true,
+    "Padding": true,
+    "ResultSizeDefault": 20000,
+    "ResultSizeMaximum": 20000,
+    "Signature": true,
+    "TextDirectionLayout": true,
+    "Treeview": true,
+    "UploadToFileShare": true
+   },
+   "@Capabilities.KeyAsSegmentSupported": true,
+   "@Capabilities.AsynchronousRequestsSupported": true
+  },
+  "WAREHOUSEOUTBDELIVERYORDER_0001.WhseDeliveryDocumentAddress": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "EWMOutboundDeliveryOrder": {
+     "key": true,
+     "type": "cds.String",
+     "length": 35,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Number"
+    },
+    "EWMOutboundDeliveryOrderItem": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Item Number"
+    },
+    "BusinessPartnerRole": {
+     "key": true,
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Partner Role",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCDL%2FDL_PARTY_ROLE"
+    },
+    "BusinessPartnerName1": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Common.Label": "Name",
+     "@Common.QuickInfo": "Name 1",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AD_NAME1"
+    },
+    "BusinessPartnerName2": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Common.Label": "Name 2"
+    },
+    "StreetPrefixName": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Common.Label": "Street 2",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AD_STRSPP1"
+    },
+    "AdditionalStreetPrefixName": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Common.Label": "Street 3",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AD_STRSPP2"
+    },
+    "StreetName": {
+     "type": "cds.String",
+     "length": 60,
+     "notNull": true,
+     "@Common.Label": "Street",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AD_STREET"
+    },
+    "StreetSuffixName": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Common.Label": "Street 4",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AD_STRSPP3"
+    },
+    "AdditionalStreetSuffixName": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Common.Label": "Street 5",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AD_LCTN"
+    },
+    "HouseNumber": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.Label": "House Number",
+     "@Common.Heading": "House No.",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AD_HSNM1"
+    },
+    "PostalCode": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Postal Code",
+     "@Common.Heading": "Post. Code",
+     "@Common.QuickInfo": "City Postal Code",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AD_PSTCD1"
+    },
+    "CityName": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Common.Label": "City",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AD_CITY1"
+    },
+    "Region": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Region",
+     "@Common.Heading": "Rg",
+     "@Common.QuickInfo": "Region (State, Province, County)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=REGIO"
+    },
+    "Country": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Country/Region Key",
+     "@Common.Heading": "C/R",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=LAND1"
+    },
+    "PhoneNumber": {
+     "type": "cds.String",
+     "length": 30,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Telephone Number",
+     "@Common.QuickInfo": "Complete Number: Dialing Code+Number+Extension",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AD_TELNRLG"
+    },
+    "EmailAddress": {
+     "type": "cds.String",
+     "length": 241,
+     "notNull": true,
+     "@Common.Label": "Email Address",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AD_SMTPADR"
+    },
+    "IsBusinessPurposeCompleted": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Purpose Completed",
+     "@Common.Heading": "Business Purpose Completed Flag",
+     "@Common.QuickInfo": "Business Purpose Completed Flag"
+    },
+    "_WhseOutbDeliveryOrderHead": {
+     "type": "cds.Association",
+     "target": "WAREHOUSEOUTBDELIVERYORDER_0001.WhseOutboundDeliveryOrderHead",
+     "cardinality": {
+      "max": 1
+     },
+     "keys": []
+    },
+    "_WhseOutbDeliveryOrderItem": {
+     "type": "cds.Association",
+     "target": "WAREHOUSEOUTBDELIVERYORDER_0001.WhseOutboundDeliveryOrderItem",
+     "cardinality": {
+      "max": 1
+     },
+     "keys": []
+    }
+   },
+   "@Common.Label": "Warehouse Delivery Document Address",
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_WhseOutbDeliveryOrderHead",
+    "_WhseOutbDeliveryOrderItem"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true,
+   "@Capabilities.FilterRestrictions.FilterExpressionRestrictions": [
+    {
+     "Property": {
+      "=": "EmailAddress"
+     },
+     "AllowedExpressions": "MultiValue"
+    }
+   ]
+  },
+  "WAREHOUSEOUTBDELIVERYORDER_0001.WhseOutbDelivOrderItemSerialNo": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "EWMOutboundDeliveryOrder": {
+     "key": true,
+     "type": "cds.String",
+     "length": 35,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Number"
+    },
+    "EWMOutboundDeliveryOrderItem": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Item Number"
+    },
+    "EWMSerialNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 30,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Serial Number",
+     "@Common.Heading": "Serial No."
+    },
+    "_WhseOutbDeliveryOrderItem": {
+     "type": "cds.Association",
+     "target": "WAREHOUSEOUTBDELIVERYORDER_0001.WhseOutboundDeliveryOrderItem",
+     "cardinality": {
+      "max": 1
+     },
+     "keys": []
+    }
+   },
+   "@Common.Label": "Whse OutbDeliv Order Item Serial Number",
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_WhseOutbDeliveryOrderItem"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true
+  },
+  "WAREHOUSEOUTBDELIVERYORDER_0001.WhseOutboundDeliveryOrderHead": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "EWMOutboundDeliveryOrder": {
+     "key": true,
+     "type": "cds.String",
+     "length": 35,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Number"
+    },
+    "EWMWarehouse": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Warehouse",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Warehouse Number",
+     "@Common.Heading": "WhN",
+     "@Common.QuickInfo": "Warehouse Number/Warehouse Complex",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGNUM"
+    },
+    "EWMDeliveryDocumentCategory": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Category"
+    },
+    "EWMDeliveryDocumentType": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Type",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCDL%2FDL_DOCTYPE"
+    },
+    "ShipToParty": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "BusinessPartner",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Business Partner",
+     "@Common.QuickInfo": "Business Partner Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BU_PARTNER"
+    },
+    "ShipToPartyName": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Ship-To Party Name"
+    },
+    "Carrier": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Business Partner",
+     "@Common.QuickInfo": "Business Partner Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BU_PARTNER"
+    },
+    "CarrierName": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Carrier Name"
+    },
+    "PlannedDeliveryUTCDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Planned Delivery Date",
+     "@Common.QuickInfo": "Planned Delivery Date/Time"
+    },
+    "PlannedOutOfYardUTCDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Departure Date for Route",
+     "@Common.QuickInfo": "Departure Date/Time for Route"
+    },
+    "IncotermsPart1": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Incoterms",
+     "@Common.Heading": "Incoterms (Part 1)",
+     "@Common.QuickInfo": "Incoterms (Part 1)"
+    },
+    "IncotermsPart2": {
+     "type": "cds.String",
+     "length": 28,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Incoterms (Part 2)"
+    },
+    "EWMRoute": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Route",
+     "@Common.QuickInfo": "Route in the Warehouse Complex"
+    },
+    "SalesOrganization": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Sales Organization",
+     "@Common.Heading": "SOrg.",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VKORG"
+    },
+    "ShippingOffice": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Location Number"
+    },
+    "EWMMeansOfTransport": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Means of Trans. ID",
+     "@Common.Heading": "Means-of-Transport ID",
+     "@Common.QuickInfo": "Means-of-Transport ID"
+    },
+    "EWMMeansOfTransportType": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Means of Transport"
+    },
+    "EWMDelivLastChangeUTCDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Short Time Stamp",
+     "@Common.Heading": "Short Form of Time Stamp",
+     "@Common.QuickInfo": "UTC Time Stamp in Short Form (YYYYMMDDhhmmss)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TZNTSTMPS"
+    },
+    "EWMShippingReadinessStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Shipping Readiness Status",
+     "@Common.QuickInfo": "Shipping Readiness Status for Delivery"
+    },
+    "FreightOrder": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Freight Order",
+     "@Common.QuickInfo": "Freight Order Number"
+    },
+    "SAP__Messages": {
+     "items": {
+      "type": "WAREHOUSEOUTBDELIVERYORDER_0001.SAP__Message",
+      "notNull": true
+     }
+    },
+    "_ShipToPartyDocumentAddress": {
+     "type": "cds.Association",
+     "target": "WAREHOUSEOUTBDELIVERYORDER_0001.WhseDeliveryDocumentAddress",
+     "cardinality": {
+      "max": 1
+     },
+     "keys": []
+    },
+    "_WhseOutbDeliveryOrderItem": {
+     "type": "cds.Composition",
+     "target": "WAREHOUSEOUTBDELIVERYORDER_0001.WhseOutboundDeliveryOrderItem",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": [],
+     "@Common.Composition": true
+    }
+   },
+   "actions": {
+    "PrintLoadingList": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      }
+     }
+    },
+    "ReverseShippingReadiness": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      }
+     }
+    },
+    "ReverseGoodsIssue": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      }
+     }
+    },
+    "SetShippingReadiness": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      }
+     }
+    },
+    "PostGoodsIssue": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      }
+     }
+    }
+   },
+   "@Common.Label": "Warehouse Outbound Delivery Order Head",
+   "@Common.Messages": {
+    "=": "SAP__Messages"
+   },
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_ShipToPartyDocumentAddress",
+    "_WhseOutbDeliveryOrderItem"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true,
+   "@Core.OptimisticConcurrency": [
+    "EWMDelivLastChangeUTCDateTime"
+   ]
+  },
+  "WAREHOUSEOUTBDELIVERYORDER_0001.WhseOutboundDeliveryOrderItem": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "EWMOutboundDeliveryOrder": {
+     "key": true,
+     "type": "cds.String",
+     "length": 35,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Number"
+    },
+    "EWMOutboundDeliveryOrderItem": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Item Number"
+    },
+    "EWMWarehouse": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Warehouse",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Warehouse Number",
+     "@Common.Heading": "WhN",
+     "@Common.QuickInfo": "Warehouse Number/Warehouse Complex",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGNUM"
+    },
+    "EWMDeliveryDocumentCategory": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Category"
+    },
+    "EWMOutbDelivOrderItemCategory": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item Category",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCDL%2FDL_ITEMCAT"
+    },
+    "EWMOutbDeliveryOrderItemType": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item Type",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCDL%2FDL_ITEMTYPE"
+    },
+    "Product": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Char",
+     "@Common.QuickInfo": "Character field of length 40"
+    },
+    "ProductExternalID": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Char",
+     "@Common.QuickInfo": "Character field of length 40"
+    },
+    "Batch": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Batch",
+     "@Common.QuickInfo": "Batch Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=CHARG_D"
+    },
+    "ProductQuantity": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "QuantityUnit"
+     },
+     "@Common.Label": "Quantity"
+    },
+    "QuantityUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUnit": true,
+     "@Common.Label": "Base Unit of Measure",
+     "@Common.Heading": "BUn"
+    },
+    "EWMODOItemQuantityUnitSAPCode": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Internal SAP Code",
+     "@Common.QuickInfo": "Unit of Measurement, Internal SAP Code (No Conversion)"
+    },
+    "EWMODOItemQuantityUnitISOCode": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "ISO Code",
+     "@Common.Heading": "ISO",
+     "@Common.QuickInfo": "ISO Code for Unit of Measurement",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ISOCD_UNIT"
+    },
+    "StagingArea": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Staging Area",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDE_STAREA"
+    },
+    "StagingAreaGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Staging Area Group",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDE_STAREA_GR"
+    },
+    "StagingBay": {
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "WarehouseStorageBin",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Staging Bay",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDE_STABAY"
+    },
+    "GoodsIssueStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Status Value",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCDL%2FDL_STATUS_VALUE"
+    },
+    "PlannedPickingStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Status Value",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCDL%2FDL_STATUS_VALUE"
+    },
+    "PickingStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Status Value",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCDL%2FDL_STATUS_VALUE"
+    },
+    "CompletionStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Status Value",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCDL%2FDL_STATUS_VALUE"
+    },
+    "WarehouseProcessType": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Whse Process Type",
+     "@Common.Heading": "Proc. Type",
+     "@Common.QuickInfo": "Warehouse Process Type",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDE_PROCTY"
+    },
+    "ShippingCondition": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Shipping Condition",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCDL%2FDL_SERVICE_LEVEL_CODE"
+    },
+    "GoodsMovementBin": {
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "WarehouseStorageBin",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stor. Bin GM Posting",
+     "@Common.Heading": "Stor. Bin of Goods Mvt Posting",
+     "@Common.QuickInfo": "Storage Bin of Goods Movement Posting",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDL_GMBIN"
+    },
+    "EWMProductionSupplyArea": {
+     "type": "cds.String",
+     "length": 15,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "PSA",
+     "@Common.Heading": "Production Supply Area",
+     "@Common.QuickInfo": "Production Supply Area (PSA)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDL_PSA"
+    },
+    "EWMDelivLastChangeUTCDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Short Time Stamp",
+     "@Common.Heading": "Short Form of Time Stamp",
+     "@Common.QuickInfo": "UTC Time Stamp in Short Form (YYYYMMDDhhmmss)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TZNTSTMPS"
+    },
+    "EWMStorageType": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Type",
+     "@Common.Heading": "Ty.",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGTYP"
+    },
+    "EWMStorageSection": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Section",
+     "@Common.Heading": "Sec.",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGBER"
+    },
+    "PlndGoodsIssueStartUTCDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Short Time Stamp",
+     "@Common.Heading": "Short Form of Time Stamp",
+     "@Common.QuickInfo": "UTC Time Stamp in Short Form (YYYYMMDDhhmmss)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TZNTSTMPS"
+    },
+    "ActlGoodsIssueStartUTCDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Short Time Stamp",
+     "@Common.Heading": "Short Form of Time Stamp",
+     "@Common.QuickInfo": "UTC Time Stamp in Short Form (YYYYMMDDhhmmss)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TZNTSTMPS"
+    },
+    "RouteSchedule": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Dep. Cal. / Schedule",
+     "@Common.Heading": "Departure Calendar / Schedule",
+     "@Common.QuickInfo": "Departure Calendar/Route Schedule"
+    },
+    "EntitledToDisposeParty": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Disposal Party",
+     "@Common.Heading": "Disposal",
+     "@Common.QuickInfo": "Party Entitled to Dispose",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDE_ENTITLED"
+    },
+    "EWMStockUsage": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stock Usage"
+    },
+    "EWMStockType": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stock Type"
+    },
+    "EWMStockOwner": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Character Field with Length 10"
+    },
+    "DeliveryItemStockTypeDetnCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Determin. Ind.",
+     "@Common.Heading": "In.",
+     "@Common.QuickInfo": "Value Determination Indicator",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCDL%2FDL_INDICATOR"
+    },
+    "CountryOfOrigin": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Ctry/Reg. of Origin",
+     "@Common.Heading": "Origin",
+     "@Common.QuickInfo": "Country/Region of Origin"
+    },
+    "WBSElementInternalID": {
+     "type": "cds.String",
+     "length": 8,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "WBS Internal ID",
+     "@Common.QuickInfo": "WBS Element"
+    },
+    "WBSElementExternalID": {
+     "type": "cds.String",
+     "length": 24,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "WBS Element",
+     "@Common.QuickInfo": "Work Breakdown Structure Element (WBS Element) Edited"
+    },
+    "SpecialStockIdfgSalesOrder": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stock Ident Header",
+     "@Common.Heading": "Special Stock Identification Header",
+     "@Common.QuickInfo": "Special Stock Identification Header"
+    },
+    "SpecialStockIdfgSalesOrderItem": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Stock Ident Item",
+     "@Common.Heading": "Special Stock Identification Item",
+     "@Common.QuickInfo": "Special Stock Identification Item"
+    },
+    "SalesOrder": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "SalesOrder",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Sales Order"
+    },
+    "SalesOrderItem": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Sales Order Item"
+    },
+    "ManufacturingOrder": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Manufacturing Order"
+    },
+    "ServiceOrder": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Service Order"
+    },
+    "ServiceOrderItem": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Service Order Item"
+    },
+    "SAP__Messages": {
+     "items": {
+      "type": "WAREHOUSEOUTBDELIVERYORDER_0001.SAP__Message",
+      "notNull": true
+     }
+    },
+    "_SoldToPartyDocumentAddress": {
+     "type": "cds.Association",
+     "target": "WAREHOUSEOUTBDELIVERYORDER_0001.WhseDeliveryDocumentAddress",
+     "cardinality": {
+      "max": 1
+     },
+     "keys": []
+    },
+    "_WhseOutbDeliveryOrderHead": {
+     "type": "cds.Association",
+     "target": "WAREHOUSEOUTBDELIVERYORDER_0001.WhseOutboundDeliveryOrderHead",
+     "cardinality": {
+      "max": 1
+     },
+     "keys": []
+    },
+    "_WhseOutbDelivOrdItemSerialNo": {
+     "type": "cds.Composition",
+     "target": "WAREHOUSEOUTBDELIVERYORDER_0001.WhseOutbDelivOrderItemSerialNo",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": [],
+     "@Common.Composition": true
+    }
+   },
+   "actions": {
+    "AdjustDeliveryItemQuantity": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      }
+     }
+    }
+   },
+   "@Common.Label": "Warehouse Outbound Delivery Order Item",
+   "@Common.Messages": {
+    "=": "SAP__Messages"
+   },
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_SoldToPartyDocumentAddress",
+    "_WhseOutbDeliveryOrderHead",
+    "_WhseOutbDelivOrdItemSerialNo"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true,
+   "@Core.OptimisticConcurrency": [
+    "EWMDelivLastChangeUTCDateTime"
+   ],
+   "@Capabilities.FilterRestrictions.FilterExpressionRestrictions": [
+    {
+     "Property": {
+      "=": "ProductQuantity"
+     },
+     "AllowedExpressions": "MultiValue"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,69 @@
+/* Enter your custom styles here */
+@keyframes blinkRed {
+  0% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: red;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.messageButtonWarning {
+  animation: blinkRed 1s infinite;
+}
+
+.myRedInput[data-nodecolor="err"] .sapMInputBaseInner {
+  background-color: #ffcccc !important;
+}
+
+.myEmptyInput[data-nodecolor="success"] .sapMInputBaseInner {
+  background-color: #ffffff00 !important;
+}
+/* Error (červené pozadie) */
+[data-nodecolor="err"] .sapMInputBaseInner,
+[data-nodecolor="err"] .sapMLabel,
+[data-nodecolor="err"] .sapMSlt,
+[data-nodecolor="err"] .sapMSltArrow,
+[data-nodecolor="err"] .sapMCbBg {
+  background-color: #ffcccc !important;
+  border: 1px solid red !important;
+}
+
+/* Success (transparentné / biele pozadie) */
+[data-nodecolor="success"] .sapMInputBaseInner,
+[data-nodecolor="success"] .sapMLabel,
+[data-nodecolor="success"] .sapMSlt,
+[data-nodecolor="success"] .sapMSltArrow,
+[data-nodecolor="success"] .sapMCbBg {
+  background-color: #ffffff00 !important;
+  border: none !important;
+}
+
+.myRedSelect[data-color="err"] {
+  background-color: #ffcccc !important;
+  border: 1px solid red !important;
+}
+
+.myRedSelect[data-color="success"] {
+  background-color: #ffffff00 !important;
+}
+
+.centeredButtonText .sapMBtnContent {
+  display: flex !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important; /
+}
+
+
+[data-color="err"] {
+  background-color: #ffcccc !important;  /* červené pozadie */
+  border: 1px solid red !important;      /* červený border */
+  display: block !important;             /* aby zabralo celú šírku */
+  width: 100%;                           /* celá šírka rodiča */
+  box-sizing: border-box;                /* aby border nepretekal */
+  padding: 4px;                           /* vnútorné odsadenie */
+}

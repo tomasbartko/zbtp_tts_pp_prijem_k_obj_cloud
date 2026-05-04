@@ -1,0 +1,100 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core">
+  <Dialog id="batchDialog" title="{i18n>c_dialog_title} {masterModel>/ProductionOrder/0/ManufacturingOrder}" draggable="true" resizable="true" contentWidth="100%" contentHeight="60%" afterClose=".onCloseBatchDialog">
+
+    <ScrollContainer horizontal="true" vertical="true" height="100%" width="100%">
+
+      <Table id="batchesTable" items="{batchModel>/Batches}" mode="SingleSelectMaster" selectionChange=".onSelect" width="auto">
+
+        <columns>
+          <Column>
+            <Text text="{i18n>c_col_material_roller}"/>
+          </Column>
+          <!--      <Column><Text text="{i18n>c_col_order}"/></Column> -->
+          <Column>
+            <Text text="{i18n>c_col_customer_order}"/>
+          </Column>
+          <Column>
+            <Text text="{i18n>c_col_sales_doc_item}"/>
+          </Column>
+          <Column>
+            <Text text="{i18n>c_col_batch}"/>
+          </Column>
+          <Column>
+            <Text text="{i18n>c_col_storage_location}"/>
+          </Column>
+          <Column>
+            <Text text="{i18n>c_col_special_stock}"/>
+          </Column>
+          <Column>
+            <Text text="{i18n>c_col_type}"/>
+          </Column>
+          <Column>
+            <Text text="{i18n>c_col_plant_storage}"/>
+          </Column>
+          <Column>
+            <Text text="{i18n>c_col_material_short_text}"/>
+          </Column>
+          <Column>
+            <Text text="{i18n>c_col_weight}"/>
+          </Column>
+          <Column>
+            <Text text="{i18n>c_col_unit}"/>
+          </Column>
+          <Column>
+            <Text text="{i18n>c_col_pzho}"/>
+          </Column>
+          <Column>
+            <Text text="{i18n>c_col_days_wind}"/>
+          </Column>
+          <Column>
+            <Text text="{i18n>c_col_roll_number}"/>
+          </Column>          <!-- doplniť zostatok -->
+          <Column>
+            <Text text="{i18n>c_col_valve_pos}"/>
+          </Column>
+          <Column>
+            <Text text="{i18n>c_col_feedback_text}"/>
+          </Column>
+
+          <Column>
+            <Text text = "V kontrolnej dávke"/>
+          </Column>
+        </columns>
+
+        <items>
+          <ColumnListItem type="Active" highlight="{batchModel>Highlight}">
+            <cells>
+              <Text text="{batchModel>Material}"/>
+              <!--   <Text text="DOPLNIT"/> -->
+              <Text text="{batchModel>SDDocument}"/>
+              <Text text="{batchModel>SDDocumentItem}"/>
+              <Text text="{batchModel>Batch}"/>
+              <Text text="{batchModel>StorageLocation}"/>
+              <Text text="{batchModel>InventorySpecialStockType}"/>
+              <Text text="{batchModel>EWMStorageType}"/>
+              <Text text="{batchModel>EWMStorageBin}"/>
+              <Text text="{batchModel>ProductDescription}"/>
+              <Text text="{batchModel>MatlWrhsStkQtyInMatlBaseUnit}"/>
+              <Text text="{batchModel>MaterialBaseUnit}"/>
+              <Text text="{batchModel>CISLO_ZHODU}"/>
+              <Text text="{batchModel>DLZKA_NAVINU}" />
+              <Text text="{ 
+                path: 'batchModel>SIRKA_S',
+                formatter: '.formatter.formatFloatThreeDecimals'
+                }"/>
+              <Text text="{batchModel>POZICIA_VALEC}"/>
+              <Text text=""/>
+              <CheckBox selected="{= !${batchModel>IsControllBatchCompl}}" editable="false"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </ScrollContainer>
+
+    <endButton>
+      <Button text="{i18n>c_btn_close}" press=".onClose"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

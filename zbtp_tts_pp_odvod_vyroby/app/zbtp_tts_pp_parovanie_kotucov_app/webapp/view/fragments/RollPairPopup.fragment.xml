@@ -1,0 +1,387 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:l="sap.ui.layout"
+  xmlns:dragDrop="sap.ui.core.dnd"
+  xmlns:table="sap.ui.table"
+  xmlns:mvc="sap.ui.core.mvc">
+  <!-- 
+    <Dialog id="rollPairDialog" title="Párovacia aplikácia" draggable="true" resizable="true" contentWidth="90%" contentHeight="80%" class="sapUiContentPadding" afterClose=".onClose"> -->
+
+  <!--     <VBox fitContainer="true" width="100%" height="100%" renderType="Bare"> -->
+
+  <Panel headerText="Zoznam párovacích kotúčov" expandable="true" expanded="false" width="100%" id="RollPanel">
+    <ScrollContainer height="330px" vertical="true">
+      <Table id="RollPairTable" width="100%" growing="false" class="sapUiNoMargin" items="{rollPairModel>/KotuceRezania}" mode="SingleSelectMaster">
+
+        <dragDropConfig>
+          <dragDrop:DragInfo sourceAggregation="items" groupName="dragGroup"/>
+          <dragDrop:DropInfo targetAggregation="items" dropPosition="Between" dropLayout="Vertical" groupName="dragGroup" drop="onDropToA"/>
+        </dragDropConfig>
+
+        <columns >
+          <Column width="75px">
+            <Text text="Číslo zakázky" />
+          </Column>          <!-- ManufacturingOrder -->
+          <Column width="25px">
+            <Text text="Ľ/P" />
+          </Column>          <!-- ArmNumber -->
+          <Column width="75px">
+            <Text text="Materiál" />
+          </Column>          <!-- FinalMaterial -->
+          <Column width="75px">
+            <Text text="Šarža" />
+          </Column>          <!-- FinalMaterial -->
+          <Column width="50px">
+            <Text text="Závod" />
+          </Column>
+
+          <Column width="100px">
+            <Text text="Skladové miesto" />
+          </Column>
+
+          <Column width="75px">
+            <Text text="Množstvo" />
+          </Column>
+
+          <Column width="75px">
+            <Text text="Dĺžka Kotúča" />
+          </Column>          <!-- RollLength -->
+          <Column width="75px">
+            <Text text="Šírka Kotúča" />
+          </Column>          <!-- RollWidth -->
+
+          <!--         <Column width="75px">
+          <Text text="Delta Thickness" />
+        </Column>      -->
+
+          <Column width="75px">
+            <Text text="Hmotnostná hrúbka" />
+          </Column>          <!-- MassThicknessUnit -->          <!-- MaterialDocumentYear -->
+
+          <Column width="75px">
+            <Text text="Mikrometrická hrúbka" />
+          </Column>          <!-- MicrometricThickness -->          <!-- MoveID -->          <!-- Note -->
+          <!-- PackID -->          <!-- QuantityUnit -->
+          <!--        <Column width="100px">
+          <Text text="Maximálna Tvrdosť Kotúča" />
+        </Column>   
+        <Column width="100px">
+          <Text text="Minimálna Tvrdosť Kotúča" />
+        </Column>
+        <Column width="100px">
+          <Text text="Jednotka Tvrdosti" />
+        </Column> -->
+          <!--      <Column width="100px">
+          <Text text="Miesto prietrhu 1" />
+        </Column>      
+        <Column width="100px">
+          <Text text="Miesto prietrhu 2" />
+        </Column>    -->
+        </columns>
+
+        <items>
+          <ColumnListItem>
+            <cells>
+              <Text text="{rollPairModel>ManufacturingOrder}" />
+              <Text text="{rollPairModel>RollSide}" />
+              <Text text="{rollPairModel>EntryMaterial}" />
+              <Text text="{rollPairModel>EntryBatch}" />
+              <Text text="{rollPairModel>Plant}" />
+              <Text text="{rollPairModel>EWMStorageBinIN}" />
+              <Text text="{rollPairModel>Quantity}" />
+              <Text text="{rollPairModel>RollLength}" />
+              <Text text="{rollPairModel>RollWidth}" />
+              <!--             <Text text="{rollPairModel>DeltaThickness}" /> -->
+              <Text text="{rollPairModel>MassThickness}" />
+              <Text text="{rollPairModel>MicrometricThickness}" />
+              <!--             <Text text="{rollPairModel>RollHardnessMax}" />
+            <Text text="{rollPairModel>RollHardnessMin}" />
+            <Text text="{rollPairModel>RollHardnessMaxUnit}" /> -->
+              <!--             <Text text="{rollPairModel>Rupture1}" />
+            <Text text="{rollPairModel>Rupture2}" /> -->
+              <!--  <Text text="{rollPairModel>RuptureUnit}" /> -->
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </ScrollContainer >
+  </Panel>
+
+  <Panel headerText="Zoznam packov" expandable="true" expanded="false" width="100%" id="PackPanel">
+    <FlexBox direction="Row" justifyContent="Start" alignItems="Center" width="100%" class="sapUiSmallMarginBottom">
+      <Button text="Presunúť označené kotúče do PACK-u" icon="sap-icon://move" type="Emphasized" press=".onMoveSelectedRolls" tooltip="Presunie označené riadky do zoznamu packov" />
+      <Button text="Kotúč etikety" icon="sap-icon://print" type="Emphasized" press=".onPrintBatchLabel" tooltip="Tlač kotúč. etikiet" />
+    </FlexBox>
+
+    <table:TreeTable id="PackRollTreeTable" rows="{path: 'rollPairModel>/Packs', parameters: { arrayNames: ['Items'] }}" enableColumnReordering="true" width="100%" selectionMode="Single" selectionBehavior="Row">
+      <table:dragDropConfig>
+        <dragDrop:DragInfo sourceAggregation="rows" groupName="dragGroup"/>
+        <dragDrop:DropInfo targetAggregation="rows" dropPosition="Between" dropLayout="Vertical" groupName="dragGroup" drop="onDropToA"/>
+      </table:dragDropConfig>
+
+      <table:rowMode>
+        <rowmodes:Fixed xmlns:rowmodes="sap.ui.table.rowmodes" rowCount="10" />
+      </table:rowMode>
+
+      <table:columns>
+        <table:Column width="100px">
+          <Label text="Poradie Packu" />
+          <table:template>
+            <Text text="{= ${rollPairModel>HeadPackID} === '' ? '3' : ${rollPairModel>HeadPackID}}" />
+          </table:template>
+        </table:Column>
+
+        <!--     <table:Column width="100px">
+    <Label text="ID Rezania" />
+    <table:template>
+      <Text text="{rollPairModel>CutID}" />
+    </table:template>
+  </table:Column> -->
+
+        <table:Column width="100px">
+          <Label text="Číslo zakázky" />
+          <table:template>
+            <Text text="{rollPairModel>ManufacturingOrder}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="100px">
+          <Label text="Skladové miesto" />
+          <table:template>
+            <Text text="{rollPairModel>EWMStorageBinIN}" />
+          </table:template>
+        </table:Column>
+
+
+        <!--   <table:Column width="100px">
+    <Label text="Závod" />
+    <table:template>
+      <Text text="{rollPairModel>Plant}" />
+    </table:template>
+  </table:Column> -->
+
+
+        <table:Column width="50px">
+          <Label text="Ľ/P/S" />
+          <table:template>
+            <Text text="{rollPairModel>RollSide}" />
+          </table:template>
+        </table:Column>
+
+
+        <!--   <table:Column width="100px">
+    <Label text="Číslo Ramena" />
+    <table:template>
+      <Text text="{rollPairModel>ArmNumber}" />
+    </table:template>
+  </table:Column> -->
+        <table:Column width="100px">
+          <Label text="Vstupný material" />
+          <table:template>
+            <Text text="{rollPairModel>EntryMaterial}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="100px">
+          <Label text="Vstupná šarža" />
+          <table:template>
+            <Text text="{rollPairModel>EntryBatch}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="100px">
+          <Label text="Materiál finálu" />
+          <table:template>
+            <Text text="{rollPairModel>FinalMaterial}" />
+          </table:template>
+        </table:Column>
+
+
+        <table:Column width="100px">
+          <Label text="Šarža finálu" />
+          <table:template>
+            <Text text="{rollPairModel>FinalBatch}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="100px">
+          <Label text="Množstvo" />
+          <table:template>
+            <Text text="{rollPairModel>Quantity}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="100px">
+          <Label text="Zmeniť množstvo" />
+          <table:template>
+            <Button icon="sap-icon://measure" press=".onChangeItemWeight" visible="{= ${rollPairModel>Quantity} > 0 }" />
+          </table:template>
+        </table:Column>
+
+        <!--         <table:Column width="100px">
+          <Label text="Jednotka Množstva" />
+          <table:template>
+            <Text text="{rollPairModel>QuantityUnit}" />
+          </table:template>
+        </table:Column> -->
+
+        <table:Column width="100px">
+          <Label text="Odpad" />
+          <table:template>
+            <Text text="{rollPairModel>Waste}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="100px">
+          <Label text="Zmeniť dĺžku kotúča" />
+          <table:template>
+            <Button icon="sap-icon://measure" press=".onChangeItemRollLength" visible="{= ${rollPairModel>RollLength} > 0 }" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="100px">
+          <Label text="Dĺžka Kotúča" />
+          <table:template>
+            <Text text="{rollPairModel>RollLength}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="100px">
+          <Label text="Šírka Kotúča" />
+          <table:template>
+            <Text text="{rollPairModel>RollWidth}" />
+          </table:template>
+        </table:Column>
+        <!-- 
+        <table:Column width="100px">
+          <Label text="Jednotka Dĺžky" />
+          <table:template>
+            <Text text="{rollPairModel>RollLengthUnit}" />
+          </table:template>
+        </table:Column> -->
+
+        <table:Column width="150px">
+          <Label text="Paleta" />
+          <table:template>
+            <Select id="haUnSelect" class="myRedSelect" visible="{= ${rollPairModel>ManufacturingOrder} ? false :  true}" selectedKey="{rollPairModel>HandlingUnit}" forceSelection="false" items="{
+                      path: 'handlingUnitModel>/HUWithCapacity',
+                      templateShareable: false
+                    }" change="onChangeHU">
+              <customData>
+                <core:CustomData key="color" value="{= ${masterModel>itemStyle/HandlingUnit} || 'success' }" writeToDom="true" />
+              </customData>
+              <core:Item key="{handlingUnitModel>HandlingUnitExternalID}" text="{handlingUnitModel>HandlingUnitExternalID}" />
+            </Select>
+            <!--    <Text text="{rollPairModel>HandlingUnit}" /> -->
+          </table:template>
+        </table:Column>
+
+
+        <table:Column width="150px">
+          <Label text="PackID" />
+          <table:template>
+            <Select id="packUnSelect" visible="{= ${rollPairModel>ManufacturingOrder} ? false :  true }" class="myRedSelect" selectedKey="{rollPairModel>PackID}" forceSelection="false" items="{
+                      path: 'handlingUnitModel>/HUPacks',
+                      templateShareable: false
+                    }" change="onChangePACK">
+              <customData>
+                <core:CustomData key="color" value="{= ${masterModel>itemStyle/PackID} || 'success' }" writeToDom="true" />
+              </customData>
+              <core:Item key="{handlingUnitModel>PackID}" text="{handlingUnitModel>PackID}" />
+            </Select>
+            <!--    <Text text="{rollPairModel>HandlingUnit}" /> -->
+          </table:template>
+        </table:Column>
+
+
+        <!--       <table:Column width="100px">
+          <Label text="PACK ID" />
+          <table:template>
+            <Text text="{rollPairModel>PackID}" />
+          </table:template>
+        </table:Column> -->
+
+        <!--         <table:Column width="100px">
+          <Label text="Delta Thickness" />
+          <table:template>
+            <Text text="{rollPairModel>DeltaThickness}" />
+          </table:template>
+        </table:Column> -->
+
+        <!--      <table:Column width="100px">
+          <Label text="Balanc" />
+          <table:template>
+            <Text text="{rollPairModel>Balanc}" />
+          </table:template>
+        </table:Column> -->
+
+        <table:Column width="100px">
+          <Label text="Hmotnostná Hrúbka" />
+          <table:template>
+            <Text text="{rollPairModel>MassThickness}" />
+          </table:template>
+        </table:Column>
+
+        <!--         <table:Column width="100px">
+          <Label text="Jednotka Hrúbky" />
+          <table:template>
+            <Text text="{rollPairModel>MassThicknessUnit}" />
+          </table:template>
+        </table:Column> -->
+
+
+        <table:Column width="100px">
+          <Label text="Mikrometrická hrúbka" />
+          <table:template>
+            <Text text="{rollPairModel>MicrometricThickness}" />
+          </table:template>
+        </table:Column>
+
+
+        <!--         <table:Column width="100px">
+          <Label text="Jednotka Šírky" />
+          <table:template>
+            <Text text="{rollPairModel>RollWidthUnit}" />
+          </table:template>
+        </table:Column> -->
+        <!-- 
+        <table:Column width="100px">
+          <Label text="Miesto prietrhu 1" />
+          <table:template>
+            <Text text="{rollPairModel>Rupture1}" />
+          </table:template>
+        </table:Column>
+
+        <table:Column width="100px">
+          <Label text="Miesto prietrhu 2" />
+          <table:template>
+            <Text text="{rollPairModel>Rupture2}" />
+          </table:template>
+        </table:Column> -->
+
+        <!--         <table:Column width="100px">
+          <Label text="Jednotka miesta prietrhu" />
+          <table:template>
+            <Text text="{rollPairModel>RuptureUnit}" />
+          </table:template>
+        </table:Column> -->
+
+
+        <table:Column width="100px">
+          <Label text="Poznámka" />
+          <table:template>
+            <Text text="{rollPairModel>Note}" />
+          </table:template>
+        </table:Column>
+
+        <!-- Ďalšie stĺpce podľa potreby -->
+      </table:columns>
+
+      <!-- rows je prázdny element - TreeTable vie z dát vytvoriť riadky -->
+      <table:rows />
+    </table:TreeTable>
+
+  </Panel>
+
+
+</core:FragmentDefinition>

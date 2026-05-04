@@ -1,0 +1,89 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core">
+	<Dialog		
+		showHeader="false"
+		class="sapUiContentPadding sapUiSizeCompact"
+		>
+		
+			<f:SimpleForm
+				id="simpleFormSOrd"
+				editable="{popover>/editable}"
+				layout="ResponsiveGridLayout"
+				title="Zákazka odberateľa {popover>/orderData/Vbeln}-{popover>/orderData/Posnr}"				
+				labelSpanXL="3"
+				labelSpanL="3"
+				labelSpanM="3"
+				labelSpanS="12"
+				adjustLabelSpan="false"
+				emptySpanXL="0"
+				emptySpanL="0"
+				emptySpanM="0"
+				emptySpanS="0"
+				columnsXL="1"
+				columnsL="1"
+				columnsM="1"
+				singleContainerFullSize="false" >
+				<f:content>
+					<core:Title text="Základné údaje" />
+					<Label text="Materiál" />
+					<Text text="{popover>/orderData/Matnr} - {popover>/orderData/Maktx} - {popover>/orderData/Psmng} {popover>/orderData/Amein}" />
+					<Label text="Množstvo" />
+					<Text text="{popover>/orderData/Kwmeng} {popover>/orderData/Vrkme}" />
+					<Label text="Objednávka" />
+					<Text text="{popover>/orderData/Bstnk}" /> 
+					<Label text="Odberateľ" />
+					<Text text="{popover>/orderData/Kunnr} / {popover>/orderData/Kna1Name1}" />
+					<Label text="Dátum dodania" />					
+					<Text text="{path: 'popover>/orderData/EdatuTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" />					
+					<Label text="Odvedené" class="sapUiSmallMarginTop"/>					
+				</f:content>
+			</f:SimpleForm>
+
+			<Panel expandable="false" expanded="true" headerText="Zoznam potrieb">
+				<IconTabBar
+					expanded="true"
+					headerMode="Inline"
+					class="sapUiResponsiveContentPadding">
+					<items>
+						<IconTabFilter
+							objectBindings="{popover>/MRPDocuments/final}"
+							text="{popover>/MRPDocuments/final/items/0/IMatnr} (FIN)"
+							key="final"
+							count="{popover>items/length}">
+							<core:Fragment fragmentName="zpp.zppplnt.view.MRPDocumentsTable" type="XML"/>   
+						</IconTabFilter>
+						<IconTabFilter
+							objectBindings="{popover>/MRPDocuments/secondary}"
+							text="{popover>/MRPDocuments/secondary/items/0/IMatnr} (MET)"
+							key="secondary"
+							count="{popover>items/length}">
+							<core:Fragment fragmentName="zpp.zppplnt.view.MRPDocumentsTable" type="XML"/>   
+						</IconTabFilter>
+					</items>
+				</IconTabBar>				
+			</Panel>
+
+		<footer>
+			<OverflowToolbar>
+				<ToolbarSpacer/>						
+				<!--
+				<Button					
+					text="Založiť fin.zák."
+					icon="sap-icon://begin"
+					press="onStartFinalPress" />	
+				<Button					
+					text="Založiť MET zák."
+					icon="sap-icon://begin"
+					press="onStartSecondaryPress" />	
+					-->											
+				<Button	
+					type="Emphasized"				
+					text="Zavrieť"
+					icon="sap-icon://decline"
+					press="onClosePress" />						
+			</OverflowToolbar>
+		</footer>
+	</Dialog>
+</core:FragmentDefinition>

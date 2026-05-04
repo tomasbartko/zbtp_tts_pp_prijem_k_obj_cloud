@@ -1,0 +1,20 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core">
+  <Toolbar width="100%" class="sapUiNoMargin sapUiNoContentPadding">
+    <Button icon="sap-icon://value-help" text="{i18n>t_select_cylinder}" press="onClickBatchSelect" class="sapUiNoMargin" visible="{= ${batchModel>/BatchInfo/MatlWrhsStkQtyInMatlBaseUnit} ? ${batchModel>/BatchInfo/Qty} > 0 : true }" />
+    <!--    <Button icon="sap-icon://value-help" text="{i18n>t_select_dut}" press="onClickTubeShellSelect" class="sapUiNoMargin" /> -->
+    <Button icon="sap-icon://shipping-status" text="{i18n>t_base_cylinder_storage}" press="onClickBatchSelect" class="sapUiNoMargin" tooltip="{i18n>t_time_profile_select}" id ="storageView" />
+    <!--    <Button icon="sap-icon://inventory" text="{i18n>t_reserved_pallets}" press="onMOClick" class="sapUiNoMargin" />  -->
+    <Button icon="sap-icon://inspection" text="{i18n>t_check}" press="onClickCreateProdOrdConf" class="sapUiNoMargin" />
+    <Button icon="sap-icon://refresh" text="{i18n>t_new_cut}" press="onClickRefreshApp" class="sapUiNoMargin" />
+    <Button icon="sap-icon://employee" text="{i18n>t_change_shift}" press="onClickChangeShiftLog" class="sapUiNoMargin" />
+    <ToolbarSpacer />
+
+    <Button icon="sap-icon://line-chart" text="Zobraz rezania" press="onClickShowCuts" class="sapUiNoMargin" />
+    <!--  <Button icon="sap-icon://chain-link" text="Párovacia aplikácia" press="onClickRollPairApp" class="sapUiNoMargin" /> -->
+
+
+
+  </Toolbar>
+</core:FragmentDefinition>

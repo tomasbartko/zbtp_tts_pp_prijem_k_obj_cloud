@@ -1,0 +1,12 @@
+{
+  "welcomeFile": "zbtpttsppodvodvyrobyapp/index.html",
+  "authenticationMethod": "none",
+  "routes": [
+    {
+      "source": "^/odata/(.*)$",
+      "target": "/odata/$1",
+      "destination": "odvod_vyroby-srv",
+      "csrfProtection": true
+    }
+  ]
+}

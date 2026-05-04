@@ -1,0 +1,425 @@
+<core:FragmentDefinition
+	xmlns:table="sap.ui.table"
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:dnd="sap.ui.core.dnd"
+	xmlns:core="sap.ui.core"
+
+>
+
+<!--
+					growing="true"	
+				growingThreshold="{view>/TimeTableGrowingThreshold}"
+				sticky="ColumnHeaders"	
+-->
+
+    <Table
+                id="idTimeTable"
+				items="{view>/TimeTableRows}"
+				growing="true"	
+				growingThreshold="{view>/TimeTableGrowingThreshold}"	
+				
+				visible="{= !${view>/FilterBar/GlobalFiltering}}"
+				alternateRowColors="false"		
+				itemPress="onRowPressed" 	
+				class="sapUiSizeCompact zzNoPadding"
+			>
+
+
+		<items>
+			<ColumnListItem type="Active" highlight="{ path: 'view>Order', formatter: '.formatter.formatTimeTableRowStatus'}" >			
+				<cells>
+					<Text text="{view>Month}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+					<Text text="{view>Day}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+					<Text text="{view>Shift}"  class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+					<Text visible="{= !${view>Supress}}" text="{view>Order/Kunnr}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+					<Text visible="{= !${view>Supress}}" text="{view>Order/Name1}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+					<Text visible="{= !${view>Supress}}" text="{view>Order/Bstnk}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+					<Text visible="{= !${view>Supress}}" text="{view>Order/Matnr}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"  />
+					<Text visible="{= !${view>Supress}}" text="{view>Order/Maktx}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"  />
+					<Text visible="{= !${view>Supress}}" text="{view>Order/Kdauf}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"  />					
+					<Text visible="{= !${view>Supress}}" text="{view>Order/FinalMatnr}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"  />
+					<VBox class="sapUiNoContentPadding sapUiNoMargin">
+						<Text visible="{= !${view>Supress} &amp;&amp; (${view>Order/PltObjectType} === '1' || ${view>Order/PltObjectType} === '2')}" text="{view>Order/FinalMaktx}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"  />
+						<Text visible="{= !${view>Supress} &amp;&amp; (${view>Order/PltObjectType} === '3')}" text="{view>Order/Auarttext}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"  />
+					</VBox>
+					<Text visible="{= !${view>Supress}}" text="{path: 'view>Order/EdatuTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+					<HBox visible="{= !${view>Supress}}">
+						<core:Icon visible="{view>Order/IsImportant}" src="sap-icon://alert" color="red" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"  />					
+						<Text text="{view>Order/Aufnr}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"  />
+					</HBox>
+					<ObjectNumber 
+							visible="{= !${view>Supress} &amp;&amp; (${view>Order/PltObjectType} === '1' || ${view>Order/PltObjectType} === '2')}"
+							class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"
+							number="{view>Order/Psmng}"
+							unit="{view>Order/Amein}" />	
+					<ProgressIndicator	
+						visible="{= !${view>Supress} &amp;&amp; (${view>Order/PltObjectType} === '1' || ${view>Order/PltObjectType} === '2') }"					
+						class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"
+						percentValue= "{path: 'view>Order', formatter: '.formatter.formatOrderProgressPercentage'}"
+					/>				
+				</cells>
+			</ColumnListItem>
+		</items>
+		<columns>
+			<Column id="columnMonth" width="3em">
+				<header >
+					<Label text="Mesiac"/>
+				</header>			
+			</Column>
+			<Column id="columnDay" width="7em">
+				<header>
+					<Label text="Deň"/>
+				</header>			
+			</Column>			
+			<Column id="columnShift" width="2em">
+				<header>
+					<Label text="Z."/>
+				</header>			
+			</Column>		
+			<Column id="columnKunnr" width="5em">
+				<header>
+					<Label text="Odb."/>
+				</header>			
+			</Column>	
+			<Column id="columnName1" width="8em">
+				<header> 
+					<Label text="Meno odberateľa"/>
+				</header>
+			</Column>
+			<Column id="columnBstnk" width="8em">
+				<header>
+					<Label text="Obj."/>
+				</header>			
+			</Column>						
+			<Column id="columnMatnr" width="5em">
+				<header>
+					<Label text="Č.mat."/>
+				</header>			
+			</Column>	
+			<Column id="columnMaktx" width="10em">
+				<header>
+					<Label text="Materiál"/>
+				</header>			
+			</Column>	
+			<Column id="columnKdauf" width="5em">
+				<header>
+					<Label text="Zák.odb."/>
+				</header>			
+			</Column>				
+			<Column id="columnFinalMatnr" width="5em">
+				<header>
+					<Label text="Č.prod."/>
+				</header>			
+			</Column>	
+			<Column id="columnFinalMaktx" width="10em">
+				<header>
+					<Label text="Produkt"/>
+				</header>			
+			</Column>				
+			<Column id="columnEdatuTs" width="7em">
+				<header>
+					<Label text="Dt.dod."/>
+				</header>			
+			</Column>						
+			<Column id="columnAufnr" width="5em">
+				<header>
+					<Label text="Zákazka"/>
+				</header>			
+			</Column>								
+			<Column id="columnQuantity" hAlign="End"  width="5em">
+				<header>
+					<Label text="Množstvo"/>
+				</header>			
+			</Column>
+
+			<Column id="columnProgress" hAlign="End"  width="6em">
+				<header>
+					<Label text="Progress"/>
+				</header>			
+			</Column>		
+
+		</columns>
+
+				<dragDropConfig>
+					<dnd:DragInfo
+						groupName="moveToList"
+						sourceAggregation="items"
+						dragStart="onDragStart"
+					/>
+
+					<dnd:DropInfo
+						groupName="moveToList"
+						targetAggregation="items"
+						dropPosition="Between"
+						drop=".onDropFromTable"	
+					/>
+					<dnd:DragDropInfo
+						sourceAggregation="items"
+						targetAggregation="items"
+						dropPosition="Between"
+					/>
+				</dragDropConfig>
+   
+    </Table>
+
+	<Table
+                id="idTimeTableGlobal"
+				items="{view>/TimeTableRowsGlobal}"
+				growing="true"	
+				growingThreshold="{view>/TimeTableGrowingThreshold}"	
+				
+				visible="{= ${view>/FilterBar/GlobalFiltering}}"
+				alternateRowColors="false"		
+				itemPress="onRowPressed" 	
+				class="sapUiSizeCompact zzNoPadding"
+			>
+
+
+		<items>
+			<ColumnListItem type="Active" highlight="{ path: 'view>Order', formatter: '.formatter.formatTimeTableRowStatus'}" >			
+				<cells>
+					<Text text="{view>Month}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+					<Text text="{view>Day}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+					<Text text="{view>Shift}"  class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+					<Text visible="{= !${view>Supress}}" text="{view>Order/Kunnr}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+					<Text visible="{= !${view>Supress}}" text="{view>Order/Name1}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+					<Text visible="{= !${view>Supress}}" text="{view>Order/Bstnk}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+					<Text visible="{= !${view>Supress}}" text="{view>Order/Matnr}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"  />
+					<Text visible="{= !${view>Supress}}" text="{view>Order/Maktx}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"  />
+					<Text visible="{= !${view>Supress}}" text="{view>Order/Kdauf}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"  />					
+					<Text visible="{= !${view>Supress}}" text="{view>Order/FinalMatnr}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"  />
+					<VBox class="sapUiNoContentPadding sapUiNoMargin">
+						<Text visible="{= !${view>Supress} &amp;&amp; (${view>Order/PltObjectType} === '1' || ${view>Order/PltObjectType} === '2')}" text="{view>Order/FinalMaktx}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"  />
+						<Text visible="{= !${view>Supress} &amp;&amp; (${view>Order/PltObjectType} === '3')}" text="{view>Order/Auarttext}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"  />
+					</VBox>
+					<Text visible="{= !${view>Supress}}" text="{path: 'view>Order/EdatuTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+					<Text visible="{= !${view>Supress}}" text="{view>Order/Arbpl}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+					<HBox visible="{= !${view>Supress}}">
+						<core:Icon visible="{view>Order/IsImportant}" src="sap-icon://alert" color="red" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"  />					
+						<Text text="{view>Order/Aufnr}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"  />
+					</HBox>
+					<ObjectNumber 
+							visible="{= !${view>Supress} &amp;&amp; (${view>Order/PltObjectType} === '1' || ${view>Order/PltObjectType} === '2')}"
+							class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"
+							number="{view>Order/Psmng}"
+							unit="{view>Order/Amein}" />	
+					<ProgressIndicator	
+						visible="{= !${view>Supress} &amp;&amp; (${view>Order/PltObjectType} === '1' || ${view>Order/PltObjectType} === '2') }"					
+						class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"
+						percentValue= "{path: 'view>Order', formatter: '.formatter.formatOrderProgressPercentage'}"
+					/>				
+				</cells>
+			</ColumnListItem>
+		</items>
+		<columns>
+			<Column id="columnMonthGlobal" width="3em">
+				<header >
+					<Label text="Mesiac"/>
+				</header>			
+			</Column>
+			<Column id="columnDayGlobal" width="7em">
+				<header>
+					<Label text="Deň"/>
+				</header>			
+			</Column>			
+			<Column id="columnShiftGlobal" width="2em">
+				<header>
+					<Label text="Z."/>
+				</header>			
+			</Column>		
+			<Column id="columnKunnrGlobal" width="5em">
+				<header>
+					<Label text="Odb."/>
+				</header>			
+			</Column>	
+			<Column id="columnName1Global" width="8em">
+				<header> 
+					<Label text="Meno odberateľa"/>
+				</header>
+			</Column>
+			<Column id="columnBstnkGlobal" width="8em">
+				<header>
+					<Label text="Obj."/>
+				</header>			
+			</Column>						
+			<Column id="columnMatnrGlobal" width="5em">
+				<header>
+					<Label text="Č.mat."/>
+				</header>			
+			</Column>	
+			<Column id="columnMaktxGlobal" width="10em">
+				<header>
+					<Label text="Materiál"/>
+				</header>			
+			</Column>	
+			<Column id="columnKdaufGlobal" width="5em">
+				<header>
+					<Label text="Zák.odb."/>
+				</header>			
+			</Column>				
+			<Column id="columnFinalMatnrGlobal" width="5em">
+				<header>
+					<Label text="Č.prod."/>
+				</header>			
+			</Column>	
+			<Column id="columnFinalMaktxGlobal" width="10em">
+				<header>
+					<Label text="Produkt"/>
+				</header>			
+			</Column>				
+			<Column id="columnEdatuTsGlobal" width="6em">
+				<header>
+					<Label text="Dt.dod."/>
+				</header>			
+			</Column>	
+			<Column id="columnArbplGlobal" width="5em">
+				<header>
+					<Label text="Stroj"/>
+				</header>			
+			</Column>					
+			<Column id="columnAufnrGlobal" width="4em">
+				<header>
+					<Label text="Zákazka"/>
+				</header>			
+			</Column>								
+			<Column id="columnQuantityGlobal" hAlign="End"  width="5em">
+				<header>
+					<Label text="Množstvo"/>
+				</header>			
+			</Column>
+
+			<Column id="columnProgressGlobal" hAlign="End"  width="6em">
+				<header>
+					<Label text="Progress"/>
+				</header>			
+			</Column>		
+
+		</columns>
+
+				<dragDropConfig>
+					<dnd:DragInfo
+						groupName="moveToList"
+						sourceAggregation="items"
+						dragStart="onDragStart"
+					/>
+
+					<dnd:DragDropInfo
+						sourceAggregation="items"
+						targetAggregation="items"
+						dropPosition="Between"
+					/>
+				</dragDropConfig>
+   
+    </Table>
+
+<!--
+    <table:Table
+                id="idTimeTable1"
+				rows="{view>/TimeTableRows}"
+				selectionMode="Single"			
+				paste="onPaste"
+                visibleRowCountMode="Fixed"
+				visibleRowCount="{view>/TimeTableRows/length}"                								
+				ariaLabelledBy="title"
+				class="sapUiSizeCompact zzNoPadding">
+
+				<table:rowSettingsTemplate>
+					<table:RowSettings highlight="{ path: 'view>Order', formatter: '.formatter.formatTimeTableRowStatus'}" />
+				</table:rowSettingsTemplate>
+				<table:columns>
+					<table:Column width="3em" >
+						<Label text="Mesiac" />
+						<table:template>
+							<Text text="{view>Month}" wrapping="false" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="7em">
+						<Label text="Deň" />
+						<table:template>
+							<Text text="{view>Day}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="2em">
+						<Label text="Z." />
+						<table:template>
+							<Label text="{view>Shift}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="5em">
+						<Label text="Odb." />
+						<table:template>
+							<Text visible="{= !${view>Supress}}" text="{view>Order/Kunnr}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+						</table:template>
+					</table:Column>
+					<table:Column width="8em">
+						<Label text="Meno odberateľa" />
+						<table:template>
+							<Text visible="{= !${view>Supress}}" text="{view>Order/Name1}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+						</table:template>
+					</table:Column>		
+					<table:Column width="8em">
+						<Label text="Obj." />
+						<table:template>
+							<Text visible="{= !${view>Supress}}" text="{view>Order/Bstnk}" class="zzSmallerFont sapUiNoContentPadding sapUiNoMargin" />
+						</table:template>
+					</table:Column>					
+
+					<table:Column >
+						<Label text="Id produktu" />
+						<table:template>
+							<Text text="{view>Order/Plnbez}" />
+						</table:template>
+					</table:Column>
+					
+					<table:Column >
+						<Label text="Materiál" />
+						<table:template>
+							<Text text="{Data>Order/Matxt}" />
+						</table:template>
+					</table:Column>
+					<table:Column width="7rem">
+						<Label text="Datum dod." />
+						<table:template>
+							<Text text="{Data>Order/Edatu}"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="9rem">
+						<Label text="číslo zákazky" />
+						<table:template>
+							<Text text="{Data>Order/Aufnr}"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="9rem">
+						<Label text="Množstvo"/>
+						<table:template>
+							<Text text="{Data>Order/Gamng} {Data>Order/Gmein}"/>
+						</table:template>
+					</table:Column>
+ 
+				</table:columns>
+ 
+
+				<table:dragDropConfig>
+					<dnd:DragInfo
+						groupName="moveToList"
+						sourceAggregation="rows"
+						dragStart="onDragStart"
+					/>
+
+					<dnd:DropInfo
+						groupName="moveToList"
+						targetAggregation="rows"
+						dropPosition="Between"
+						drop=".onDropFromTable"	
+					/>
+					<dnd:DragDropInfo
+						sourceAggregation="rows"
+						targetAggregation="rows"
+						dropPosition="Between"
+					/>
+				</table:dragDropConfig>
+    </table:Table>
+-->
+
+</core:FragmentDefinition>

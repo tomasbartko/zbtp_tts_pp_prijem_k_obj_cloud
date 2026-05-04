@@ -1,0 +1,83 @@
+<mvc:View controllerName="zpp.zppplnt.controller.GraphicView"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+	xmlns:gnt="sap.gantt"
+	xmlns:gnt-def="sap.gantt.def"
+	xmlns:gnt-pattern="sap.gantt.def.pattern"
+	xmlns:gnt-cal="sap.gantt.def.cal"
+	xmlns:axistime="sap.gantt.axistime"
+	xmlns:config="sap.gantt.config"
+	xmlns:gnt2="sap.gantt.simple"    
+	xmlns:table="sap.ui.table"
+	xmlns:core="sap.ui.core"    
+    xmlns:l="sap.ui.layout"
+    >
+    <Page id="pageGraphic" title="{i18n>title}" busy="{component>/busy}" busyIndicatorDelay="0">
+		<headerContent>
+            <Button icon="sap-icon://along-stacked-chart" tooltip="Voľba stratégie plánovania" text="Stratégia" press="onPressSelectStrategy"/>
+			<Button icon="sap-icon://table-view" text="Tabuľka" tooltip="Tabuľkové zobrazenie" press="onPressTableView" />
+		</headerContent>      
+        <content>
+        <!--
+            <gnt2:GanttChartContainer id="idGanttContainer"  >
+                <gnt2:toolbar>
+                    <gnt2:ContainerToolbar design="Auto" showBirdEyeButton="true" >
+                    </gnt2:ContainerToolbar>
+                </gnt2:toolbar>            
+                <gnt2:ganttCharts>
+                    <core:Fragment fragmentName="zpp.zppplnt.view.graph.GraphWorkCenters" type="XML"/>                     
+                    <core:Fragment fragmentName="zpp.zppplnt.view.graph.GraphOrderPool" type="XML"/>          
+                </gnt2:ganttCharts>
+            </gnt2:GanttChartContainer>  
+        -->
+    
+        <l:ResponsiveSplitter> 
+                <l:PaneContainer orientation="Vertical" id="idGanttSplitContainer2">
+                    <l:SplitPane>      
+                        <gnt2:GanttChartContainer id="idGanttContainer1" 
+                            enableTimeScrollSync="{component>/gantt1Settings/enableTimeScrollSync}"
+                            enableAdhocLine="{component>/gantt1Settings/enableAdhocLine}"
+                            enableCursorLine="{component>/gantt1Settings/enableCursorLine}"
+                            enableDeltaLine="{component>/gantt1Settings/enableDeltaLine}"
+                            enableNonWorkingTime="{component>/gantt1Settings/enableNonWorkingTime}"
+                            enableNowLine="{component>/gantt1Settings/enableNowLine}"
+                            enableStatusBar="{component>/gantt1Settings/enableStatusBar}"                         
+                        >
+                            <gnt2:toolbar>
+                                <gnt2:ContainerToolbar design="Auto" showBirdEyeButton="true" >
+                                </gnt2:ContainerToolbar>
+                            </gnt2:toolbar>            
+                            <gnt2:ganttCharts>
+                                <core:Fragment fragmentName="zpp.zppplnt.view.graph.GraphWorkCenters" type="XML"/>                     
+                            </gnt2:ganttCharts>
+                        </gnt2:GanttChartContainer>
+                    </l:SplitPane >    
+                    <l:SplitPane>      
+                        <gnt2:GanttChartContainer id="idGanttContainer2" 
+                            enableTimeScrollSync="{component>/gantt2Settings/enableTimeScrollSync}"
+                            enableAdhocLine="{component>/gantt2Settings/enableAdhocLine}"
+                            enableCursorLine="{component>/gantt2Settings/enableCursorLine}"
+                            enableDeltaLine="{component>/gantt2Settings/enableDeltaLine}"
+                            enableNonWorkingTime="{component>/gantt2Settings/enableNonWorkingTime}"
+                            enableNowLine="{component>/gantt2Settings/enableNowLine}"
+                            enableStatusBar="{component>/gantt2Settings/enableStatusBar}"                             
+                        >
+                            <gnt2:toolbar>
+                                <gnt2:ContainerToolbar design="Auto" showBirdEyeButton="true" >
+                                </gnt2:ContainerToolbar>
+                            </gnt2:toolbar>            
+                            <gnt2:ganttCharts>
+                                <core:Fragment fragmentName="zpp.zppplnt.view.graph.GraphOrderPool" type="XML"/>          
+                            </gnt2:ganttCharts>
+                        </gnt2:GanttChartContainer>  
+                    </l:SplitPane >                         
+                </l:PaneContainer >                 
+            </l:ResponsiveSplitter>  
+        
+                      
+        </content>
+        <footer>
+            <core:Fragment fragmentName="zpp.zppplnt.view.DetailPageFooter" type="XML"/> 
+        </footer>
+    </Page>
+</mvc:View>

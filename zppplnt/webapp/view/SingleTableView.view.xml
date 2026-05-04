@@ -1,0 +1,15 @@
+<mvc:View controllerName="zpp.zppplnt.controller.MainView"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="false"
+    xmlns:l="sap.ui.layout"
+    xmlns="sap.m">
+
+    <Page id="page" title="{i18n>title}">
+		<headerContent>
+			<Button icon="sap-icon://table-view" tooltip="Tabuľkové zobrazenie" press="onPressTableView"/>
+		</headerContent>      
+        <content>        
+            <mvc:XMLView viewName="zpp.zppplnt.view.TableView" />
+        </content>
+    </Page>
+    
+</mvc:View>

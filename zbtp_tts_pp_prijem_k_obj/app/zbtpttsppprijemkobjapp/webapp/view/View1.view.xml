@@ -1,0 +1,159 @@
+<mvc:View
+    controllerName="zbtpttsppprijemkobjapp.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns:ndc="sap.ndc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+>
+    <Shell id="shell">
+        <App id="app">
+            <pages>
+                <Page
+                    id="page"
+                    title="{i18n>title}"
+                >
+                    <content>
+                        <l:VerticalLayout
+                            class="sapUiContentPadding"
+                            width="100%"
+                            id="Vl0001"
+                        >
+                            <l:content>
+                                <Toolbar id="tb45">
+                                    <Label
+                                        width="32%"
+                                        text="{i18n>ebeln}"
+                                        class="inputLabel"
+                                        labelFor="ebelnLbl"
+                                        id="lvl475"
+                                    />
+                                    <Input
+                                        required="true"
+                                        editable="true"
+                                        class="inputFont"
+                                        width="58%"
+                                        value="{entity1>/ebeln}"
+                                        liveChange="qrEdtchange"
+                                        valueLiveUpdate="true"
+                                        id="ebelnEdt"
+                                    />
+                                    <ndc:BarcodeScannerButton
+                                        scanSuccess=".onScanSuccess"
+                                        scanFail=".onScanFail"
+                                        id="a1"
+                                    />
+                                </Toolbar>
+
+                                <Toolbar id="tb46">
+                                    <Label
+                                        width="32%"
+                                        text="{i18n>ebelp}"
+                                        class="inputLabel"
+                                        labelFor="ebelpLbl"
+                                        id="lvl458"
+                                    />
+                                    <Input
+                                        required="true"
+                                        class="inputFont"
+                                        width="58%"
+                                        id="ebelpCmb"
+                                        change="onEbelpChange"
+                                    />
+                                </Toolbar>
+
+                                <Toolbar id="_IDGenToolbar1131">
+                                    <Toolbar
+                                        id="_IDGenToolbar32"
+                                        width="50%"
+                                    >
+                                        <!-- <Label width="50%" text="{i18n>matnr}" class="inputLabel" labelFor="matnrEdt" id="lvl9"/> -->
+                                        <Input
+                                            editable="false"
+                                            class="inputFont"
+                                            id="matnrEdt"
+                                            liveChange="qrEdtchange1"
+                                            value="{entity1>/matnr}"
+                                        />
+                                    </Toolbar>
+                                    <Toolbar
+                                        id="_IDGenToolbar43"
+                                        width="50%"
+                                    >
+                                        <!-- <Label width="50%" text="{i18n>maktx}" class="inputLabel" labelFor="matnrtxtEdt" id="lvl491"/> -->
+                                        <Input
+                                            editable="false"
+                                            class="inputFont"
+                                            id="matnrtxtEdt"
+                                            value="{entity1>/maktx}"
+                                        />
+                                    </Toolbar>
+                                </Toolbar>
+
+                                <Toolbar id="tb36">
+                                    <Label
+                                        width="32%"
+                                        text="{i18n>vbeln}"
+                                        class="inputLabel"
+                                        labelFor="vbelnLbl"
+                                        id="lvl38"
+                                    />
+                                    <Input
+                                        required="true"
+                                        editable="true"
+                                        class="inputFont"
+                                        width="58%"
+                                        value="{entity1>/vbeln}"
+                                        valueLiveUpdate="true"
+                                        id="vbelnEdt"
+                                    />
+                                </Toolbar>
+
+                                <Toolbar id="tb3">
+                                    <Label
+                                        width="32%"
+                                        text="{i18n>charg}"
+                                        class="inputLabel"
+                                        labelFor="chargLbl"
+                                        id="lvl3"
+                                    />
+                                    <Input
+                                        required="true"
+                                        editable="true"
+                                        class="inputFont"
+                                        value="{entity1>/charg}"
+                                        width="58%"
+                                        valueLiveUpdate="true"
+                                        id="chargEdt"
+                                    />
+                                </Toolbar>
+                            </l:content>
+                        </l:VerticalLayout>
+                    </content>
+                    <footer>
+                        <OverflowToolbar id="tb6">
+                            <!-- <Label text="{i18n>menge}" class="inputLabel" labelFor="mengeLbl" id="lvl05"/> -->
+                            <!-- <Input required="true" editable="true" class="inputFont" width="35%" value="{entity1>/menge}" type="Number" valueLiveUpdate="true" id="mengeEdt"  /> -->
+                            <Button
+                                id="v114"
+                                type="Negative"
+                                text="{i18n>vymaz}"
+                                press="onPressVymaz"
+                            />
+                            <ToolbarSpacer id="idToolbarSpacer1" />
+                            <!-- <Button text="{i18n>add}" press="onPressAdd" type="Accept" id="addBtn"  /> -->
+                            <ToolbarSpacer id="idToolbarSpacer2" />
+                            <Button
+                                id="v111"
+                                type="Success"
+                                text="{i18n>potvrd}"
+                                press="onPressPotvrd"
+                            />
+                        </OverflowToolbar>
+                    </footer>
+                </Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>

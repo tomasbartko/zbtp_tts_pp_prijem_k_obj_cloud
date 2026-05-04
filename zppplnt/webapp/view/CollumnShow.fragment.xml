@@ -1,0 +1,45 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core">
+	<Dialog
+		showHeader="true"
+		title="Výber stĺpcov"
+		class="sapUiContentPadding">
+       <VBox>
+			<CheckBox selected="{visibility>/Month}" text="Mesiac"/>
+
+			<CheckBox selected="{visibility>/Day}" text="Deň"/>
+
+			<CheckBox selected="{visibility>/Shift}" text="Zmena"/>
+
+			<CheckBox selected="{visibility>/Kunnr}" text="Odberateľ" />
+
+			<CheckBox selected="{visibility>/Name}" text="Meno odberateľa" />
+
+			<CheckBox selected="{visibility>/Bstnk}" text="Objednávka" />
+
+			<CheckBox selected="{visibility>/Matnr}" text="Číslo materiálu" />
+
+			<CheckBox selected="{visibility>/Maktx}" text="Materiál"/>
+
+			<CheckBox selected="{visibility>/Kdauf}" text="Zákazka odberateľa" />
+
+			<CheckBox selected="{visibility>/FinalMatnr}" text="Číslo produktu" />
+
+			<CheckBox selected="{visibility>/FinalMaktx}" text="Produkt"/>
+
+			<CheckBox selected="{visibility>/EdatuTs}" text="Dátum dodania" />
+
+			<CheckBox selected="{visibility>/Aufnr}" text="Zakázka" />
+
+			<CheckBox selected="{visibility>/Quantity}" text="Množstvo" />
+
+			<CheckBox selected="{visibility>/Progress}" text="Progres"/>
+		</VBox>
+		<buttons>
+			<Button text="Zavrieť" icon="sap-icon://decline" press="onButtonSettingsReject"></Button>
+		</buttons>
+		
+	</Dialog>
+</core:FragmentDefinition>

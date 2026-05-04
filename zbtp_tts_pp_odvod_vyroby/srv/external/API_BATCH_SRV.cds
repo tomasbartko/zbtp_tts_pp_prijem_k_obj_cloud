@@ -94,10 +94,10 @@ entity API_BATCH_SRV.Batch {
   @sap.creatable : 'false'
   @sap.updatable : 'false'
   BatchExtWhseMgmtInternalId : UUID;
-  to_BatchCharc : Composition of many API_BATCH_SRV.BatchCharc {  };
-  to_BatchClass : Composition of API_BATCH_SRV.BatchClass {  };
-  to_BatchPlant : Composition of many API_BATCH_SRV.BatchPlant {  };
-  to_BatchText : Composition of many API_BATCH_SRV.BatchText {  };
+  to_BatchCharc : Association to many API_BATCH_SRV.BatchCharc {  };
+  to_BatchClass : Association to API_BATCH_SRV.BatchClass {  };
+  to_BatchPlant : Association to many API_BATCH_SRV.BatchPlant {  };
+  to_BatchText : Association to many API_BATCH_SRV.BatchText {  };
 };
 
 @cds.external : true
@@ -132,7 +132,7 @@ entity API_BATCH_SRV.BatchCharc {
   @sap.quickinfo : 'Last Change Timestamp'
   LastChangeDateTime : Timestamp;
   to_Batch : Association to API_BATCH_SRV.Batch {  };
-  to_BatchCharcValue : Composition of many API_BATCH_SRV.BatchCharcValue {  };
+  to_BatchCharcValue : Association to many API_BATCH_SRV.BatchCharcValue {  };
 };
 
 @cds.external : true

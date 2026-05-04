@@ -1,0 +1,30 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<Dialog resizable="true" contentWidth="50%" 
+			contentHeight="70%" showHeader="true" 
+			verticalScrolling="false" 
+			horizontalScrolling="false" 
+			title="{dialogModel>/title}">
+		<content>
+			<VBox id='idSelectTableODataSel'>
+				<SearchField search=".onSearch"/>
+			</VBox>
+			<ScrollContainer vertical="true" horizontal="false" width="100%" height="95%" id="idSelectTableODataScroll">
+				<Table growing="true" 
+						growingScrollToLoad="true" id="idSelectTableODataTable" 
+						growingThreshold="99"						
+						sticky="HeaderToolbar,ColumnHeaders" 
+						itemPress=".onItemPress" 
+						mode="{= !!${dialogModel>/multiselect} ? 'MultiSelect' : 'None' }">
+
+				</Table>
+			</ScrollContainer>
+			<Label/>
+		</content>
+		<buttons>
+			<Button text="Vybrať" press=".onConfirm" type="Emphasized" visible="{dialogModel>/multiselect}"/>
+			<Button text="Zavrieť" press=".onClose" />
+		</buttons>
+	</Dialog>
+
+</core:FragmentDefinition>

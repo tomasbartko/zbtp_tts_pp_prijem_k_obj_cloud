@@ -1,0 +1,85 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core">
+	<Dialog
+		id="idTimeProfileDialog"
+		showHeader="true"
+		title="Výber obdobia"
+		class="sapUiContentPadding">
+		
+			<f:SimpleForm
+				editable="true"
+				layout="ResponsiveGridLayout"			
+				labelSpanXL="3"
+				labelSpanL="3"
+				labelSpanM="3"
+				labelSpanS="12"
+				adjustLabelSpan="false"
+				emptySpanXL="0"
+				emptySpanL="0"
+				emptySpanM="0"
+				emptySpanS="0"
+				columnsXL="1"
+				columnsL="1"
+				columnsM="1"
+				singleContainerFullSize="false" >
+				<f:content>					
+					<Label text="Profil" />
+            		<Select forceSelection="true" change="onTimeProfileChange" selectedKey="{timeProfileDlgModel>/TiproId}" items="{
+							path: 'Data>/TimeProfiles'
+							}">
+						<core:Item key="{Data>TiproId}" text="{Data>Tiprotxt}" />
+					</Select>					
+
+					<core:Title text="Obdobie vyhodnotenia" />
+					<Label text="Druh zadania" />
+            		<Select forceSelection="true" selectedKey="{timeProfileDlgModel>/Anatimt}" change="onTimeProfileDlgValueChange" items="{
+							path: 'Data>/TimePeriods'
+							}">
+						<core:Item key="{Data>Value}" text="{Data>Description}" />
+					</Select>					
+					
+					<Label text="Dátum začiatku" />
+					<HBox>
+						<Input value= "{timeProfileDlgModel>/Anadatf}" change="onTimeProfileDlgValueChange" />
+						<Text text="{path: 'timeProfileDlgModel>/Lidav', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" />
+					</HBox>
+
+					<Label text="Dátum ukončenia" />
+					<HBox>
+						<Input value= "{timeProfileDlgModel>/Anadatt}" change="onTimeProfileDlgValueChange" />
+						<Text text="{path: 'timeProfileDlgModel>/Lidab', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" />
+					</HBox>					
+				<!--
+					<core:Title text="Obdobie plánovania" />
+					<Label text="Druh zadania" />
+            		<Select forceSelection="true" selectedKey="{timeProfileDlgModel>/Platimt}" items="{
+							path: 'Data>/TimePeriods'
+							}">
+						<core:Item key="{Data>Value}" text="{Data>Description}" />
+					</Select>					
+					
+					<Label text="Dátum začiatku" />
+					<HBox>
+						<Input value= "{timeProfileDlgModel>/Pladatf}" />
+						<Text text="{path: 'timeProfileDlgModel>/Pladatv', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" />
+					</HBox>
+
+					<Label text="Dátum ukončenia" />
+					<HBox>
+						<Input value= "{timeProfileDlgModel>/Pladatt}" />
+						<Text text="{path: 'timeProfileDlgModel>/Pladatb', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" />
+					</HBox>						
+				-->
+				</f:content>
+			</f:SimpleForm>
+	
+		<buttons>
+			<Button type="Accept" text="Potvrdiť" icon="sap-icon://accept" press="onTimeProfileDialogAccept"></Button>
+			<Button type="Reject" text="Zrušiť" icon="sap-icon://decline" press="onTimeProfileDialogReject"></Button>
+		</buttons>
+
+
+	</Dialog>
+</core:FragmentDefinition>

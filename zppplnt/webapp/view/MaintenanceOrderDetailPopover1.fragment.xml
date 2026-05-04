@@ -1,0 +1,70 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core">
+	<Popover		
+		showHeader="false"
+		class="sapUiContentPadding sapUiSizeCompact"
+		placement="Auto">
+		
+			<f:SimpleForm
+				id="simpleFormMaintOrder"
+				editable="{popover>/editable}"
+				layout="ResponsiveGridLayout"
+				title="{popover>/orderData/Auarttext} {popover>/orderData/Aufnr}"				
+				labelSpanXL="3"
+				labelSpanL="3"
+				labelSpanM="3"
+				labelSpanS="12"
+				adjustLabelSpan="false"
+				emptySpanXL="0"
+				emptySpanL="0"
+				emptySpanM="0"
+				emptySpanS="0"
+				columnsXL="1"
+				columnsL="1"
+				columnsM="1"
+				singleContainerFullSize="false"
+				 >
+				<f:content>
+					<core:Title text="Základné údaje" />
+					<Label text="{/#PlanTableOrder/Ktext/@sap:label}" />
+					<Text text="{popover>/orderData/Ktext}" />
+					<Label text="{/#PlanTableOrder/Auart/@sap:label}" />
+					<Text text="{popover>/orderData/Auart}" />
+					<Label text="Pracovisko"/>		
+					<VBox>			
+						<Text text="{popover>/orderData/Arbpl}" visible="{= !${popover>/editable}}"/>					
+						<Select
+							visible="{popover>/editable}"
+							forceSelection="true"
+							change="onWorkCenterChange"
+                            selectedKey="{popover>/orderData/Arbpl}"                                        
+							items="{path: 'Data>/WorkCenters'}">
+								<core:Item key="{Data>Arbpl}" text="{Data>Arbpl}"/>
+						</Select>				
+					</VBox>
+					<core:Title text="Termíny" />					
+					<Label text="Rozvrhnuté začatie / ukončenie" />
+					
+					<VBox>
+						<Text text="{path: 'popover>/orderData/GstrsTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' } } / {path: 'popover>/orderData/GltrsTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' }}" visible="{= !${popover>/editable}}" />
+						<DateTimePicker value="{path: 'popover>/orderData/GstrsTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' } }" visible="{popover>/editable}" change="onOrderChanged" editable="{popover>/fields/GstrsTs/editable}"/>
+					</VBox>
+					<Label text="Základný termín začatia / ukončenia" />
+					<VBox>
+						<Text text="{path: 'popover>/orderData/GstrpTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' } } / {path: 'popover>/orderData/GstrpTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy HH:mm:ss' }}" visible="true"/>
+					</VBox>
+				</f:content>
+			</f:SimpleForm>
+		<footer>
+			<OverflowToolbar>
+				<ToolbarSpacer/>			
+				<Button					
+					text="Zavrieť"
+					icon="sap-icon://decline"
+					press="onOrderClosePress" />						
+			</OverflowToolbar>
+		</footer>
+	</Popover>
+</core:FragmentDefinition>

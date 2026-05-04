@@ -1,0 +1,119 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+  <Dialog id="palletDialog" title="{i18n>hu_dialog_title}" contentWidth="100%" contentHeight="60%" stretch="true" draggable="true" resizable="true" busy="{masterModel>/IsBusy}">
+
+    <VBox>
+      <Toolbar>
+        <!--    <Button text="{i18n>hu_btn_confirm}" icon="sap-icon://message-success" press=".onConfirmBack" /> -->
+        <Button text="{i18n>hu_btn_print_label}" icon="sap-icon://print" press=".onPrintLabel" />
+        <!--         <Button text="Vytvoriť palety" icon="sap-icon://add" press=".onAddPallets" />  -->
+        <Button text="{i18n>hu_btn_add_pallet}" icon="sap-icon://add" press=".onAddPallet" />
+        <Button text="{i18n>hu_btn_remove_pallet}" icon="sap-icon://delete" press=".onDeletePallet"/>
+        <!--         <Button id="btnReserve" text="Rezervovať paletu" icon="sap-icon://add-activity" press=".onReservePallet" />
+        <Button text="Odrezervovať paletu" icon="sap-icon://decline" press=".onReservePallet" />
+ -->
+        <!--     <Button text="{i18n>hu_btn_protocol}" icon="sap-icon://document" press=".onProtocol" /> -->
+        <Button text="Úprava dát" icon="sap-icon://split" press=".onHUEdit" />
+        <Button text="{= ${logModel>/SelectedCuts/0/CutType} === 'S' ? 'Kotúče HU' : 'PACKy HU'}" icon="sap-icon://shipping-status" press=".onPacksPO" />
+        <!-- visible="{masterModel>/IsMetalized}" -->
+        <Button text="{i18n>hu_btn_sep_hu}" icon="sap-icon://split" press=".onSepHU" visible="{= ${logModel>/SelectedCuts/0/CutType} === 'S' }" />
+      </Toolbar>
+
+      <Table id="palletTable" mode="SingleSelectLeft" items="{handlingUnitModel>/HandlingUnitOrder}" growing="true" growingThreshold="200" growingScrollToLoad="true">
+        <columns>
+          <Column>
+            <Text text="{i18n>hu_col_order}" />
+          </Column>
+          <Column>
+            <Text text="{i18n>hu_col_material}" />
+          </Column>
+          <Column>
+            <Text text="Poradie palety" />
+          </Column>
+          <Column>
+            <Text text="Manipulačná jednotka" />
+          </Column>
+          <Column>
+            <Text text="{i18n>hu_col_capacity}" />
+          </Column>
+          <Column>
+            <Text text="{i18n>hu_col_count}" />
+          </Column>
+          <Column>
+            <Text text="{i18n>hu_col_unit}" />
+          </Column>
+          <!--           <Column><Text text="{i18n>hu_col_sample}" /></Column> -->
+          <Column>
+            <Text text="Skladové miesto" />
+          </Column>
+          <Column>
+            <Text text="{i18n>hu_col_sales_order}" />
+          </Column>
+          <Column>
+            <Text text="{i18n>hu_col_sales_item}" />
+          </Column>
+          <Column>
+            <Text text="Netto" />
+          </Column>
+          <Column>
+            <Text text="{i18n>hu_col_brut_weight}" />
+          </Column>
+          <Column>
+            <Text text="{i18n>hu_col_brut_unit}" />
+          </Column>
+
+          <Column>
+            <Text text="Rezervovaná paleta" />
+          </Column>
+          <Column>
+            <Text text="Pracovisko" />
+          </Column>
+
+          <!--           <Column visible="{masterModel>/IsMetalized}">
+            <Text id="txtHUReport" text="{i18n>hu_col_hu_reported}" />
+          </Column> -->
+          <!--           <Column visible="{masterModel>/IsMetalized}">
+            <Text id="txtPACKBackReport" text="{i18n>hu_col_packs_back}" />
+          </Column> -->
+          <Column visible="{masterModel>/IsMetalized}">
+            <Text id="txtSepPalet" text="{i18n>hu_col_separate_pallet}" />
+          </Column>
+        </columns>
+
+        <items>
+          <ColumnListItem type="Active">
+            <cells>
+              <Text text="{handlingUnitModel>ManufacturingOrder}" />
+              <Text text="{handlingUnitModel>Material}" />
+              <Text text="{handlingUnitModel>PalletOrder}" />
+              <Text text="{handlingUnitModel>HandlingUnitExternalID}" />
+              <Text text="{handlingUnitModel>Capacity}" />
+              <Text text="{handlingUnitModel>RollCount}" />
+              <Text text="KS" />
+              <!--  {handlingUnitModel>Unit} -->
+              <!--             <Text text="{handlingUnitModel>Sample}" /> -->
+              <Text text="{handlingUnitModel>StorageBin}" />
+              <!-- {masterModel>/ProductionOrder/ManufacturingOrder} -->
+              <Text text="{handlingUnitModel>SalesOrder}" />
+              <Text text="{handlingUnitModel>SalesOrderItem}" />
+              <Text text="{handlingUnitModel>NettoWeight}" />
+              <Text text="{handlingUnitModel>BruttoWeight}" />
+              <Text text="{handlingUnitModel>WeightUnit}" />
+
+              <CheckBox selected="{handlingUnitModel>IsReserved}" editable="false" />
+              <Text text="{handlingUnitModel>CuttingWorkstation}" />
+
+              <!--   <CheckBox visible="{masterModel>/IsMetalized}" selected="{handlingUnitModel>IsPalletConfirmed}" editable="false"/> -->
+              <!--   <CheckBox visible="{masterModel>/IsMetalized}" selected="{handlingUnitModel>IsPACKsConfirmed}" editable="false" /> -->
+              <CheckBox visible="{masterModel>/IsMetalized}" selected="{handlingUnitModel>IsPalletPosted}" editable="false"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </VBox>
+
+    <endButton>
+      <Button text="{i18n>hu_btn_close}" press=".onCloseDialog" />
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

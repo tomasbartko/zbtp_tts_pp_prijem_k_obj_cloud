@@ -1,0 +1,27 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core">
+  <Dialog id="ShiftLogDialog" title="{i18n>sl_title_shift_log}" draggable="true" resizable="true" contentWidth="20%" contentHeight="35%" afterClose=".onCloseShiftLogDialog">
+
+    <VBox class="sapUiSmallMargin" renderType="Bare">
+      <Label id="lblMachine"  text="{i18n>sl_label_machine}" labelFor="inputMachine" />
+      <Input id="inputMachine" value="{masterModel>/ShiftLog/Machine/ENGID}" showValueHelp="true" valueHelpRequest=".onValueHelpMachine" required="true" />
+
+      <Label text="{i18n>sl_label_shift_change}" labelFor="inputShiftChange" />
+      <Input id="inputShiftChange" value="{masterModel>/ShiftLog/ShiftChange}" showValueHelp="true" valueHelpRequest=".onValueHelpShiftChange" required="true"/>
+
+      <Label text="{i18n>sl_label_range_workers}" labelFor="inputRangeWorkers" />
+      <Input id="inputRangeWorkers" value="{masterModel>/ShiftLog/RangeWorkers}" showValueHelp="true" valueHelpRequest=".onValueHelpRangeWorkers" required="true" />
+
+      <Label text="{i18n>sl_label_operator_id}" labelFor="inputOperator" />
+      <Input id="inputOperator" value="{masterModel>/ShiftLog/Operator}" showValueHelp="true" valueHelpRequest=".onValueHelpOperator" required="true" />
+    </VBox>
+
+    <beginButton>
+      <Button text="{i18n>sl_btn_confirm}" press=".onConfirm"/>
+    </beginButton>
+    <endButton>
+      <Button text="{i18n>sl_btn_close}" press=".onClose"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

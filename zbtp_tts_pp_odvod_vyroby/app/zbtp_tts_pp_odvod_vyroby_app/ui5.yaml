@@ -9,12 +9,22 @@ server:
     - name: fiori-tools-proxy
       afterMiddleware: compression
       configuration:
-        ignoreCertError: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
+        ignoreCertError: false
         ui5:
           path:
             - /resources
             - /test-resources
           url: https://sapui5.hana.ondemand.com
+
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        backend:
+          - path: /odata/v4/action
+            url: http://localhost:4004/
+          - path: /odata/v4/function
+            url: http://localhost:4004/
+
     - name: fiori-tools-appreload
       afterMiddleware: compression
       configuration:

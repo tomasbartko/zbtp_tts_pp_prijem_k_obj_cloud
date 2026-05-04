@@ -606,7 +606,7 @@ entity API_PROD_ORDER_CONFIRMATION_2_SRV.ProdnOrdConf2 {
   @sap.label : 'No Remaining Act.'
   @sap.quickinfo : 'No Remaining Quantity Expected for Business Process'
   NoFurtherBusinessProcQtyIsExpd : Boolean;
-  to_ProdnOrdConfMatlDocItm : Composition of many API_PROD_ORDER_CONFIRMATION_2_SRV.ProdnOrdConfMatlDocItm {  };
+  to_ProdnOrdConfMatlDocItm : Association to many API_PROD_ORDER_CONFIRMATION_2_SRV.ProdnOrdConfMatlDocItm {  };
 } actions {
   action CancelProdnOrdConf(
     @sap.label : 'Posting Date'

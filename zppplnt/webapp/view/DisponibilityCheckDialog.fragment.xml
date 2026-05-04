@@ -1,0 +1,58 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<Dialog resizable="true" contentWidth="60%" showHeader="true" title="Kontrola disponibility komponentov">
+		<Table items="{disponibility>/components}">
+			<items>
+				<ColumnListItem type="Active" highlight="{path: 'disponibility>Flag', formatter: '.formatter.formatDisponibilityHighlight'}">
+					<cells>
+						<ObjectIdentifier title="{disponibility>Material}" />
+						<Text text="{disponibility>MaterialText}" />
+						<Text text="{path: 'disponibility>ReqDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" />
+						<ObjectStatus text="{ path: 'disponibility>ReqQty', type: 'sap.ui.model.type.Float'} {disponibility>Unit}" state="{path: 'disponibility>Flag', formatter: '.formatter.formatDisponibilityHighlight'}" />
+						<Text text="{path: 'disponibility>ComDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" />
+						<ObjectStatus text="{ path: 'disponibility>ComQty', type: 'sap.ui.model.type.Float'} {disponibility>Unit}" state="{path: 'disponibility>Flag', formatter: '.formatter.formatDisponibilityHighlight'}" />
+					</cells>
+				</ColumnListItem>
+			</items>
+			<columns>
+				<Column>
+					<header>
+						<Label text="Materiál" /> 
+					</header>
+				</Column>
+				<Column width="30em">
+					<header>
+						<Label text="Označenie"/> 
+					</header>
+				</Column>
+				<Column >
+					<header>
+						<Label text="Termín potreby" /> 
+					</header>
+				</Column>								
+				<Column >
+					<header>
+						<Label text="Potreb.množstvo" /> 
+					</header>
+				</Column>								
+				<Column >
+					<header>
+						<Label text="Potvrd.termín" /> 
+					</header>
+				</Column>								
+				<Column >
+					<header>
+						<Label text="Potvrd.množstvo" /> 
+					</header>
+				</Column>								
+			</columns>
+		</Table>
+	
+		<buttons>
+			<Button text="Pokračovať" type="Accept" icon="sap-icon://accept" press=".onConfirm" />
+			<Button text="Zrušiť" type="Reject" icon="sap-icon://decline"  press=".onClose" />
+		</buttons>
+	</Dialog>
+
+</core:FragmentDefinition>

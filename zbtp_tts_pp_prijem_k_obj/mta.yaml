@@ -2,142 +2,162 @@ _schema-version: 3.3.0
 ID: zbtp_tts_pp_prijem_k_obj
 description: A simple CAP project.
 version: 1.0.0
+
 modules:
-- name: my-srv
-  type: nodejs
-  path: gen/srv
-  requires:
-  - name: my-auth
-  - name: my-destination-service
-  provides:
-  - name: srv-api
-    properties:
-      srv-url: ${routes/0/route}
-  parameters:
-    buildpack: nodejs_buildpack
-    readiness-health-check-http-endpoint: /health
-    readiness-health-check-type: http
-    routes:
-    - route: ${space}-my-srv.${default-domain}
-  build-parameters:
-    builder: npm
-- name: my-deployer
-  type: com.sap.application.content
-  path: .
-  requires:
-  - name: my-repo-host
-    parameters:
-      content-target: true
-  build-parameters:
-    build-result: resources
+# --- CAP backend ---
+  - name: zbtp_tts_pp_prijem_k_obj-srv
+    type: nodejs
+    path: gen/srv
     requires:
-    - artifacts:
-      - project1.zip
-      name: myapp
-      target-path: resources/
-    - artifacts:
-      - zbtpttsppprijemkobjapp.zip
-      name: zbtpttsppprijemkobjapp
-      target-path: resources/
-- name: myapp
-  type: html5
-  path: app/project1
-  build-parameters:
-    build-result: dist
-    builder: custom
-    commands:
-    - npm install
-    - npm run build:cf
-    supported-platforms: []
-- name: my-app-content
-  type: com.sap.application.content
-  requires:
-  - name: my-auth
+      - name: zbtp_tts_pp_prijem_k_obj-auth
+      - name: zbtp_tts_pp_prijem_k_obj-destination
+    provides:
+      - name: prijem_k_obj-srv
+        properties:
+          srv-url: ${default-url}
     parameters:
-      service-key:
-        name: my-auth-key
-  - name: my-repo-host
+      buildpack: nodejs_buildpack
+      instances: 1
+      disk-quota: 256M
+      memory: 256M
+    build-parameters:
+      builder: npm-ci
+
+# --- Frontend app ---
+  - name: zbtpttsppprijemkobjapp
+    type: html5
+    path: app/zbtpttsppprijemkobjapp
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - npm run build:cf
+      supported-platforms: []
+
+ # --- Content deployer ---
+  - name: zbtpttsppprijemkobjapp-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: zbtp_tts_pp_prijem_k_obj-repo-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - name: zbtpttsppprijemkobjapp
+          artifacts:
+            - zbtpttsppprijemkobjapp.zip
+          target-path: resources/
+
+    # --- destination deployer ---
+  - name: zbtp_tts_pp_prijem_k_obj-destination-content
+    type: com.sap.application.content
+    requires:
+      - name: zbtp_tts_pp_prijem_k_obj-destination
+        parameters:
+          content-target: true
+      - name: zbtp_tts_pp_prijem_k_obj-repo-host
+        parameters:
+          service-key:
+            name: zbtp_tts_pp_prijem_k_obj_html_repo_host-key
+      - name: zbtp_tts_pp_prijem_k_obj-auth
+        parameters:
+          service-key:
+            name: zbtp_tts_pp_prijem_k_obj-auth-key
     parameters:
-      service-key:
-        name: my-repo-host-key
-  - name: my-destination-service
-    parameters:
-      content-target: true
-  parameters:
-    content:
-      instance:
-        destinations:
-        - Name: my-repo-host
-          ServiceInstanceName: my-html5-srv
-          ServiceKeyName: my-repo-host-key
-          sap.cloud.service: my.app
-        - Authentication: OAuth2UserTokenExchange
-          Name: my-auth
-          ServiceInstanceName: my-auth
-          ServiceKeyName: my-auth-key
-          sap.cloud.service: my.app
-        existing_destinations_policy: update
-  build-parameters:
-    no-source: true
-- name: zbtpttsppprijemkobjapp
-  type: html5
-  path: app/zbtp_tts_pp_prijem_k_obj_app
-  build-parameters:
-    build-result: dist
-    builder: custom
-    commands:
-    - npm install
-    - npm run build:cf
-    supported-platforms: []
-resources:
-- name: my-repo-host
-  type: org.cloudfoundry.managed-service
-  parameters:
-    service: html5-apps-repo
-    service-name: my-html5-srv
-    service-plan: app-host
-- name: my-destination-service
-  type: org.cloudfoundry.managed-service
-  parameters:
-    config:
-      HTML5Runtime_enabled: true
-      init_data:
+      content:
         instance:
+          existing_destinations_policy: ignore 
           destinations:
-          - Authentication: NoAuthentication
-            Name: ui5
-            ProxyType: Internet
-            Type: HTTP
-            URL: https://ui5.sap.com
-          - Authentication: NoAuthentication
-            HTML5.DynamicDestination: true
-            HTML5.ForwardAuthToken: true
-            Name: app-dest
-            ProxyType: Internet
-            Type: HTTP
-            URL: https://~{srv-api/srv-url}
-          existing_destinations_policy: update
-      version: 1.0.0
-    service: destination
-    service-name: my-destination-service
-    service-plan: lite
-  requires:
-  - name: srv-api
-- name: my-auth
-  type: org.cloudfoundry.managed-service
-  parameters:
-    config:
-      tenant-mode: dedicated
-      xsappname: my-app
-    path: ./xs-security.json
-    service: xsuaa
-    service-plan: application
+          - Name: zbtp_zbtp_tts_pp_prijem_k_obj_app_repo_host
+            ServiceInstanceName: zbtp_tts_pp_prijem_k_obj-html5-service
+            ServiceKeyName: zbtp_tts_pp_prijem_k_obj_html_repo_host-key
+            sap.cloud.service: zbtp
+          - Authentication: OAuth2UserTokenExchange
+            Name: zbtp_auth
+            ServiceInstanceName: zbtp_tts_pp_prijem_k_obj-xsuaa
+            ServiceKeyName: zbtp_tts_pp_prijem_k_obj-auth-key
+            sap.cloud.service: zbtp
+    build-parameters:
+      no-source: true
+
+ # --- Approuter ---
+  - name: zbtp_tts_pp_prijem_k_obj
+    type: approuter.nodejs
+    path: app/router
+    requires:
+      - name: prijem_k_obj-srv
+        group: destinations
+        properties:
+          forwardAuthToken: true
+          name: prijem_k_obj-srv
+          url: ~{srv-url}
+          timeout: 12000
+      - name: zbtp_tts_pp_prijem_k_obj-destination
+      - name: zbtp_tts_pp_prijem_k_obj-html5-runtime
+      - name: zbtp_tts_pp_prijem_k_obj-auth
+    provides:
+      - name: app-api
+        properties:
+          app-protocol: ${protocol}
+          app-uri: ${default-uri}
+    parameters:
+      disk-quota: 256M
+      keep-existing-routes: true
+      memory: 256M
+
+resources:
+  - name: zbtp_tts_pp_prijem_k_obj-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-name: zbtp_tts_pp_prijem_k_obj-destination
+      service-plan: lite
+      config:
+        HTML5Runtime_enabled: true
+        init_data:
+          instance:
+            destinations:
+              - Name: ui5
+                URL: https://ui5.sap.com
+                ProxyType: Internet
+                Authentication: NoAuthentication
+            existing_destinations_policy: update
+        version: 1.0.0
+
+  - name: zbtp_tts_pp_prijem_k_obj-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-name: zbtp_tts_pp_prijem_k_obj-html5-service
+      service-plan: app-host
+
+  - name: zbtp_tts_pp_prijem_k_obj-html5-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime
+
+  - name: zbtp_tts_pp_prijem_k_obj-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-name: zbtp_tts_pp_prijem_k_obj-xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        tenant-mode: dedicated
+        xsappname: zbtpttsppprijemkobjapp
+
 parameters:
   deploy_mode: html5-repo
   enable-parallel-deployments: true
+
 build-parameters:
   before-all:
-  - builder: custom
-    commands:
-    - npm install
-    - npx cds build --production
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production

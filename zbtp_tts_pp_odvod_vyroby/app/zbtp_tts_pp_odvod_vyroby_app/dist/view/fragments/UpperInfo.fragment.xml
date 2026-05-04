@@ -1,0 +1,120 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core">
+  <layout:Splitter orientation="Horizontal" width="100%" height="100%">
+
+    <!-- Panel: Informácie o základnom valci -->
+    <VBox class="sapUiNoMargin sapUiNoContentPadding">
+      <layoutData>
+        <layout:SplitterLayoutData size="20%" />
+      </layoutData>
+      <Panel headerText="{i18n>bi_panel_base_roller_info}" expandable="true" expanded="true">
+        <VBox>
+          <HBox justifyContent="SpaceBetween">
+            <Label text="{i18n>bi_label_material_roller}"/>
+            <Input editable="false" value="{batchModel>/BatchInfo/Material}" id="inputEntryMaterial"/>
+          </HBox>
+          <HBox justifyContent="SpaceBetween">
+            <Label text="{i18n>bi_label_batch_roller}"/>
+            <Input editable="false" value="{batchModel>/BatchInfo/Batch}" id="inputEntryBatch"/>
+          </HBox>
+          <HBox justifyContent="SpaceBetween">
+            <Label text="{i18n>bi_label_drop_count}"/>
+            <Input editable="false" value="{batchModel>/BatchInfo/CISLO_ZHODU}" id="inputDropCount"/>
+          </HBox>
+          <HBox justifyContent="SpaceBetween">
+            <Label text="{i18n>bi_label_roll_length}"/>
+            <Input editable="false" id="inpRollLenght" value="{ 
+                  path: 'batchModel>/BatchInfo/DLZKA_NAVINU',
+                  formatter: '.formatter.formatFloatThreeDecimals'
+                }"/>
+          </HBox>
+          <HBox justifyContent="SpaceBetween">
+            <Label text="{i18n>bi_label_roll_width}"/>
+            <Input id="inpRollWidth" editable="false" type="Number" value="{ 
+                path: 'batchModel>/BatchInfo/SIRKA_S',
+                formatter: '.formatter.formatFloatThreeDecimals'
+              }" />
+          </HBox>
+          <HBox justifyContent="SpaceBetween">
+            <Label text="{i18n>bi_label_weight}"/>
+            <Input editable="false" value="{batchModel>/BatchInfo/QtyWithUnit}" id="inputWeight"/>
+          </HBox>
+          <HBox justifyContent="SpaceBetween">
+            <Label text="Šar. Dutinky"/>
+            <Input editable="false" value="{tubeShellModel>/TubeShellInfo/Batch}" id="inputTubeShell"/>
+          </HBox>
+        </VBox>
+      </Panel>
+    </VBox>
+
+    <!-- Tabuľka zákaziek -->
+    <VBox class="sapUiNoMargin sapUiNoContentPadding" width="100%" height="auto">
+      <layoutData>
+        <layout:SplitterLayoutData size="80%" />
+      </layoutData>
+      <Panel expandable="true" expanded="true">
+        <Table growing="true" growingScrollToLoad="true" items="{masterModel>/Orders}">
+          <columns>
+            <Column>
+              <Text text="{i18n>bi_col_order}" />
+            </Column>
+            <Column>
+              <Text text="{i18n>bi_col_total_items}" />
+            </Column>
+            <Column>
+              <Text text="{i18n>bi_col_received_qty}" />
+            </Column>
+            <Column>
+              <Text text="{i18n>bi_col_unit_of_measure}" />
+            </Column>
+            <Column>
+              <Text text="{i18n>bi_col_total_rolls}" />
+            </Column>
+            <Column>
+              <Text text="{i18n>bi_col_delivered_rolls}" />
+            </Column>
+            <Column>
+              <Text text="{i18n>bi_col_base_unit}" />
+            </Column>
+            <Column>
+              <Text text="{i18n>bi_col_pack}" />
+            </Column>
+            <Column>
+              <Text text="{i18n>bi_col_waste_weight}" />
+            </Column>
+            <Column>
+              <Text text="{i18n>bi_col_measuring_unit}" />
+            </Column>
+            <Column>
+              <Text text="{i18n>bi_col_pallet_display}" />
+            </Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <cells>
+                <Link text="{masterModel>ManufacturingOrder}" press="onMOClick"/>
+                <Text text="{masterModel>TotalQuantity}" />
+                <Text text="{masterModel>QuantityInEntryUnit}" />
+                <Text text="{masterModel>ProductionUnit}" />
+
+                <Text text="{masterModel>TotalRollCount}" />
+                <Text text="{masterModel>ReceivedRollCount}" />
+                <Text text="{masterModel>RollCountUnit}" />
+
+                <CheckBox selected="{masterModel>Packaging}" editable="false" />
+
+                <Text text="{masterModel>Waste}" />
+                <Text text="{masterModel>WasteUnit}" />
+                <Button visible="{= !${masterModel>IsSemiProductionOrder} }" text="{i18n>bi_btn_pallets}" press="onButtonPress" />
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </Panel>
+
+    </VBox>
+
+
+  </layout:Splitter>
+</core:FragmentDefinition>

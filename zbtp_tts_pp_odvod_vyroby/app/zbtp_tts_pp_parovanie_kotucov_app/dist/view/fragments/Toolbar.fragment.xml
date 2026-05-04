@@ -1,0 +1,42 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core">
+  <VBox width="100%" fitContainer="true" renderType="Bare">
+    <!-- Prvý riadok s tlačidlami -->
+    <Toolbar width="100%" class="sapUiNoMargin sapUiNoContentPadding">
+      <!--   <Button icon="sap-icon://value-help" text="{i18n>t_select_dut}" press="onClickTubeShellSelect" class="sapUiNoMargin" /> -->
+      <Button icon="sap-icon://add-activity" text="Návrh" press="onCreatePair" class="sapUiNoMargin" />
+
+      <Button icon="sap-icon://inventory" text="Zoznam paliet" press="onButtonPress" class="sapUiNoMargin" />
+      <Button icon="sap-icon://inspection" text="{i18n>t_check}" press="onClickCreateProdOrdConf" class="sapUiNoMargin" />
+      <Button icon="sap-icon://refresh" text="Nové párovanie" press="onClickRefreshApp" class="sapUiNoMargin" />
+
+      <Button icon="sap-icon://employee" text="{i18n>t_change_shift}" press="onClickChangeShiftLog" class="sapUiNoMargin" />
+      <Label text="{i18n>label_operator}" class="sapUiSmallMarginBegin" />
+      <Text id="txtShiftLog" class = "sapUiSmallMarginBegin" />
+
+      <ToolbarSpacer />
+      <Button icon="sap-icon://line-chart" text="Zobraz rezania" press="onClickShowCuts" class="sapUiNoMargin" />
+
+    </Toolbar>
+
+    <!-- Druhý riadok s OrderID inputom a tlačidlom -->
+    <Toolbar width="100%" class="sapUiNoMargin sapUiNoContentPadding">
+      <Label text="Výrobná zákazka" class="sapUiSmallMarginBegin" />
+      <Input id="inputSemiManufacturingOrder" width="12rem" value="" />
+
+      <Label text="Párovacia zákazka" class="sapUiSmallMarginBegin" />
+      <Input id="inputManufacturingOrder" width="12rem" value="" />
+      <!--       <Label text="Polotovarová zak." class="sapUiSmallMarginBegin" />
+      <Input id="SemiOrderID" width="12rem" value="4000104" /> -->
+      <!--       <Button text="Načítať" press=".onloadLogs" type="Emphasized" />
+      <Button text="Refresh" press=".onRefresh" type="Emphasized" /> -->
+
+
+    </Toolbar>
+
+    <!--   <Toolbar width="100%" class="sapUiNoMargin sapUiNoContentPadding">
+      <Button text="Zmeniť hmotnosť kotúča" press=".onChangeWeight" type="Default" icon="sap-icon://measure" />
+    </Toolbar> -->
+  </VBox>
+</core:FragmentDefinition>

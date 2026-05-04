@@ -1,0 +1,558 @@
+{
+ "meta": {
+  "creator": "cds-dk 8.9.3"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "YY1_REZ_REZANIE_CDS_0001": {
+   "kind": "service",
+   "@cds.external": true,
+   "@m.IsDefaultEntityContainer": "true",
+   "@sap.message.scope.supported": "true",
+   "@sap.supported.formats": "atom json xlsx"
+  },
+  "YY1_REZ_REZANIE_CDS_0001.P_Scbo_User": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.addressable": "false",
+   "@sap.content.version": "1",
+   "@sap.label": "User",
+   "elements": {
+    "name": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "User",
+     "@sap.quickinfo": "User Name in User Master Record",
+     "notNull": true
+    },
+    "description": {
+     "type": "cds.String",
+     "length": 80,
+     "@sap.label": "Description",
+     "@sap.quickinfo": "Description of the Technical User Account"
+    }
+   }
+  },
+  "YY1_REZ_REZANIE_CDS_0001.YY1_REZ_OPERATOR": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.searchable": "true",
+   "@sap.content.version": "1",
+   "@sap.label": "OperÃ¡tor",
+   "elements": {
+    "SAP_UUID": {
+     "key": true,
+     "type": "cds.UUID",
+     "@sap.label": "UUID",
+     "@sap.quickinfo": "16 Byte UUID in 16 Bytes (Raw Format)",
+     "notNull": true
+    },
+    "SAP_CreatedDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@odata.Precision": 7,
+     "@sap.label": "Created On",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_CreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "SAP_CreatedByUser_Text",
+     "@sap.label": "Created By",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_CreatedByUser_Text": {
+     "type": "cds.String",
+     "length": 80,
+     "@sap.label": "Description",
+     "@sap.quickinfo": "Description of the Technical User Account",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_LastChangedDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@odata.Precision": 7,
+     "@sap.label": "Last Changed On",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_LastChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "SAP_LastChangedByUser_Text",
+     "@sap.label": "Last Changed By",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_LastChangedByUser_Text": {
+     "type": "cds.String",
+     "length": 80,
+     "@sap.label": "Description",
+     "@sap.quickinfo": "Description of the Technical User Account",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "OPRID": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "Identifikator operatora"
+    },
+    "SAP_Description": {
+     "type": "cds.String",
+     "length": 80,
+     "@sap.label": "Description"
+    }
+   }
+  },
+  "YY1_REZ_REZANIE_CDS_0001.YY1_REZ_REZANIE": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.searchable": "true",
+   "@sap.content.version": "1",
+   "@sap.label": "Rezanie",
+   "elements": {
+    "SAP_UUID": {
+     "key": true,
+     "type": "cds.UUID",
+     "@sap.label": "UUID",
+     "@sap.quickinfo": "16 Byte UUID in 16 Bytes (Raw Format)",
+     "notNull": true
+    },
+    "SAP_CreatedDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@odata.Precision": 7,
+     "@sap.label": "Created On",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_CreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "SAP_CreatedByUser_Text",
+     "@sap.label": "Created By",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_CreatedByUser_Text": {
+     "type": "cds.String",
+     "length": 80,
+     "@sap.label": "Description",
+     "@sap.quickinfo": "Description of the Technical User Account",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_LastChangedDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@odata.Precision": 7,
+     "@sap.label": "Last Changed On",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_LastChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.text": "SAP_LastChangedByUser_Text",
+     "@sap.label": "Last Changed By",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_LastChangedByUser_Text": {
+     "type": "cds.String",
+     "length": 80,
+     "@sap.label": "Description",
+     "@sap.quickinfo": "Description of the Technical User Account",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "CutID": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "IdentifikÃ¡tor rezania"
+    },
+    "SAP_Description": {
+     "type": "cds.String",
+     "length": 80,
+     "@sap.label": "Description"
+    },
+    "CutType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.label": "Druh rezacieho dokladu"
+    },
+    "CutState": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.label": "Stav Rezania",
+     "@sap.quickinfo": "Stav spracovania daneho rezania v standarde"
+    },
+    "IsCuttingCancelled": {
+     "type": "cds.Boolean",
+     "@sap.label": "Rezanie StornovanÃ©",
+     "@sap.quickinfo": "PrÃ­znak - rezanie bolo stornovanÃ©"
+    },
+    "IsCuttingCancellationDoc": {
+     "type": "cds.Boolean",
+     "@sap.label": "Storno Doklad",
+     "@sap.quickinfo": "PrÃ­znak - rezanie je storno dokladom"
+    },
+    "StornoDocumentNumber": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "NonNegative",
+     "@sap.label": "StornovanÃ© Rezanie",
+     "@sap.quickinfo": "ÄÃ­slo stornovanÃ©ho rezania - uvÃ¡dza sa v storno dokladoch"
+    },
+    "Plant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "ZÃ¡vod"
+    },
+    "Operator": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "NonNegative",
+     "@sap.text": "Operator_Text",
+     "@sap.label": "Identifikator operatora",
+     "@sap.value.list": "standard"
+    },
+    "Operator_Text": {
+     "type": "cds.String",
+     "length": 80,
+     "@sap.label": "Description",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "EntryMaterial": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.label": "ÄÃ­slo materiÃ¡lu zÃ¡kladnÃ©ho valca"
+    },
+    "EntryBatch": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "ÄÃ­slo Å¡arÅ¾e hlavnÃ©ho valca"
+    },
+    "DropNumber": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "ÄÃ­slo zhodu valca z rezania"
+    },
+    "ShiftChange": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "ÄÃ­slo zmeny",
+     "@sap.quickinfo": "ÄÃ­slo tmeny"
+    },
+    "RangeWorkers": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.label": "Okruh pracovnÃ­kov"
+    },
+    "CuttingStation": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "PC rezacieho pracoviska",
+     "@sap.quickinfo": "PC rezacieho Pracoviska"
+    },
+    "Waste": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "Odpad, okraje rezy zadanÃ© ruÄne"
+    },
+    "WasteUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "MernÃ¡ jednotka pre mn. odpadu"
+    },
+    "VarCutLengthIndic": {
+     "type": "cds.Boolean",
+     "@sap.label": "Rezanie rÃ´znych dÄºÅ¾ok nÃ¡vinu"
+    },
+    "ReelLength": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "DÄ¾Å¾ka nÃ¡vinu"
+    },
+    "ReelLengthUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Jednotky pre dÄºÅ¾ku nÃ¡vinu"
+    },
+    "IsCuttingWithoutLog": {
+     "type": "cds.Boolean",
+     "@sap.label": "Rezanie bez uÄtovania vÃ½konov"
+    },
+    "Machine": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Stroj"
+    },
+    "UnusableWasteWeight": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "NespracovateÄ¾nÃ½ odpad"
+    },
+    "LeftMarginWidth": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "Å Ã­rka Ä¾avÃ©ho okraja"
+    },
+    "to_Operator": {
+     "type": "cds.Association",
+     "target": "YY1_REZ_REZANIE_CDS_0001.YY1_REZ_OPERATOR",
+     "keys": []
+    },
+    "to_SAPSysAdminDataChangeUser": {
+     "type": "cds.Association",
+     "target": "YY1_REZ_REZANIE_CDS_0001.P_Scbo_User",
+     "keys": []
+    },
+    "to_SAPSysAdminDataCreateUser": {
+     "type": "cds.Association",
+     "target": "YY1_REZ_REZANIE_CDS_0001.P_Scbo_User",
+     "keys": []
+    },
+    "to__Operator": {
+     "type": "cds.Association",
+     "target": "YY1_REZ_REZANIE_CDS_0001.YY1_VH_REZ_OPERATOR",
+     "keys": []
+    }
+   }
+  },
+  "YY1_REZ_REZANIE_CDS_0001.YY1_VH_REZ_OPERATOR": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.searchable": "true",
+   "@sap.content.version": "1",
+   "@sap.label": "OperÃ¡tor",
+   "elements": {
+    "OPRID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 3,
+     "@sap.display.format": "NonNegative",
+     "@sap.text": "SAP_Description",
+     "@sap.label": "Identifikator operatora",
+     "notNull": true
+    },
+    "SAP_CreatedDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@odata.Precision": 7,
+     "@sap.label": "Created On",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_CreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Created By",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_LastChangedDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@odata.Precision": 7,
+     "@sap.label": "Last Changed On",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_LastChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Last Changed By",
+     "@sap.creatable": "false",
+     "@sap.updatable": "false"
+    },
+    "SAP_Description": {
+     "type": "cds.String",
+     "length": 80,
+     "@sap.label": "Description"
+    },
+    "sap_uuid": {
+     "type": "cds.UUID",
+     "@sap.label": "UUID",
+     "@sap.quickinfo": "16 Byte UUID in 16 Bytes (Raw Format)"
+    }
+   }
+  },
+  "YY1_REZ_REZANIE_CDS_0001.YY1_REZ_OPERATORSap_upsert": {
+   "kind": "action",
+   "@cds.external": true,
+   "params": {
+    "OPRID": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Numeric length 3"
+    },
+    "SAP_Description": {
+     "type": "cds.String",
+     "length": 80,
+     "@sap.label": "Text of length 80"
+    }
+   },
+   "returns": {
+    "type": "YY1_REZ_REZANIE_CDS_0001.YY1_REZ_OPERATOR"
+   }
+  },
+  "YY1_REZ_REZANIE_CDS_0001.YY1_REZ_REZANIESap_upsert": {
+   "kind": "action",
+   "@cds.external": true,
+   "params": {
+    "CutID": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Numeric length 10"
+    },
+    "SAP_Description": {
+     "type": "cds.String",
+     "length": 80,
+     "@sap.label": "Text of length 80"
+    },
+    "CutType": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.label": "Text of length 1"
+    },
+    "CutState": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.label": "Text of length 1"
+    },
+    "IsCuttingCancelled": {
+     "type": "cds.Boolean",
+     "@sap.label": "TRUE"
+    },
+    "IsCuttingCancellationDoc": {
+     "type": "cds.Boolean",
+     "@sap.label": "TRUE"
+    },
+    "StornoDocumentNumber": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Numeric length 10"
+    },
+    "Plant": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Text of length 4"
+    },
+    "Operator": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Numeric length 3"
+    },
+    "EntryMaterial": {
+     "type": "cds.String",
+     "length": 18,
+     "@sap.label": "Text of length 18"
+    },
+    "EntryBatch": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Text of length 10"
+    },
+    "DropNumber": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Text of length 20"
+    },
+    "ShiftChange": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.label": "Text of length 4"
+    },
+    "RangeWorkers": {
+     "type": "cds.String",
+     "length": 1,
+     "@sap.label": "Text of length 1"
+    },
+    "CuttingStation": {
+     "type": "cds.String",
+     "length": 20,
+     "@sap.label": "Text of length 20"
+    },
+    "Waste": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "Odpad, okraje rezy zadanÃ© ruÄne"
+    },
+    "WasteUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Text of length 3"
+    },
+    "VarCutLengthIndic": {
+     "type": "cds.Boolean",
+     "@sap.label": "TRUE"
+    },
+    "ReelLength": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "DÄ¾Å¾ka nÃ¡vinu"
+    },
+    "ReelLengthUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "@sap.label": "Text of length 3"
+    },
+    "IsCuttingWithoutLog": {
+     "type": "cds.Boolean",
+     "@sap.label": "TRUE"
+    },
+    "Machine": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.label": "Text of length 10"
+    },
+    "UnusableWasteWeight": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "NespracovateÄ¾nÃ½ odpad"
+    },
+    "LeftMarginWidth": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "@sap.label": "Å Ã­rka Ä¾avÃ©ho okraja"
+    }
+   },
+   "returns": {
+    "type": "YY1_REZ_REZANIE_CDS_0001.YY1_REZ_REZANIE"
+   }
+  }
+ }
+}

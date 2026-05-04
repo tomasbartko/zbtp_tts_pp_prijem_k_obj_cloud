@@ -1,0 +1,117 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:gnt="sap.gantt"
+    xmlns:gnt-def="sap.gantt.def"
+    xmlns:gnt-pattern="sap.gantt.def.pattern"
+    xmlns:gnt-cal="sap.gantt.def.cal"
+    xmlns:axistime="sap.gantt.axistime"
+    xmlns:config="sap.gantt.config"
+    xmlns:gnt2="sap.gantt.simple"
+    xmlns:table="sap.ui.table"
+    xmlns:core="sap.ui.core"
+     xmlns:dnd="sap.ui.core.dnd"
+>
+    <gnt2:GanttChartWithTable
+        id="idGanttDispatched"
+        ghostAlignment="Start"
+        enableSelectAndDrag="false"
+        adhocLineLayer="Top"
+        nowLineInUTC="false"
+        shapeResize="onDispatchedShapeResize"
+        shapeDrop="onDispatchedShapeDrop"
+        shapeConnect="onDispatchedShapeConnect"
+        shapeContextMenu="onDispatchedShapeContextMenu"
+        shapeOverRelationship="true"
+        shapePress="onDispatchedShapePress"
+        shapeDoubleClick="onDispatchedShapeDoubleClick" 
+        enableLassoInvert="true"
+        shapeSelectionMode="{=${component>/alignMode} === '2' ? 'MultipleWithLasso' : 'Single'}"
+        height="99%"
+    >
+        <gnt2:table>
+            <table:Table selectionMode="Single" visibleRowCountMode="Auto" selectionBehavior="RowSelector" enableColumnReordering="false" rows="{
+                                        path: 'Data>/WorkCenters'
+                                    }">
+                <table:extension>
+                    <OverflowToolbar style="Clear">
+                        <Title text="Pracoviská" />
+                        <ToolbarSpacer />
+                        <Input id="idGraphWorkCentersTableSearchInput" width="90px" placeholder="Zákazka" submit=".onGraphWorkCentersTableSearchOrder"/>                    
+                    </OverflowToolbar>
+                </table:extension>
+
+                <table:rowSettingsTemplate>
+                    <gnt2:GanttRowSettings rowId="{Data>Arbpl}" shapes1="{path: 'Data>Orders'}" calendars="{path:'Data>/HolidayCalendar',templateShareable:false}">
+                        <gnt2:calendars>
+							<gnt2:BaseCalendar 
+								time="{Data>Date}" endTime="{Data>DateTo}"
+								fill="@sapUiChartPaletteQualitativeHue9"
+                                fillOpacity="0.25"                                
+							>
+                            </gnt2:BaseCalendar>
+                        </gnt2:calendars>  
+                        <gnt2:shapes1>
+                            <core:Fragment fragmentName="zpp.zppplnt.view.graph.OrderShape" type="XML"/>
+                        </gnt2:shapes1>
+                    </gnt2:GanttRowSettings>
+                </table:rowSettingsTemplate>
+
+                <table:columns>
+                    <table:Column sortProperty="Arbpl" filterProperty="Arbpl">
+                        <Text text="Pracovisko" class="zzFontMini"/>
+                        <table:template>
+                            <Label text="{Data>Arbpl}" class="zzFontMini"/>
+                        </table:template>
+                    </table:Column>
+                    <table:Column sortProperty="Ktext" filterProperty="Ktext">
+                        <Text text="Označ." class="zzFontMini"/>
+                        <table:template>
+                            <Text text="{Data>Ktext}" class="zzFontMini"/>
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+
+                <table:dragDropConfig>
+                    <dnd:DropInfo
+                        groupName="moveToWorkCenter"
+                        targetAggregation="rows"
+                        drop="onAddOrder"
+                    />
+                </table:dragDropConfig>
+            </table:Table>
+        </gnt2:table>
+
+        <gnt2:adhocLines>
+            <gnt:AdhocLine stroke="#FF0000" strokeWidth="2" strokeDasharray="5, 1" timeStamp="{TimeProfile>/Pladatv}" />
+            <gnt:AdhocLine stroke="#FF0000" strokeWidth="2" strokeDasharray="5, 1" timeStamp="{TimeProfile>/Pladatb}" />            
+        </gnt2:adhocLines>
+
+
+<!--
+        <gnt2:axisTimeStrategy>
+            <axistime:ProportionZoomStrategy>
+                <axistime:totalHorizon>
+                    <config:TimeHorizon startTime="{TimeProfile>/Lidav}" endTime="{TimeProfile>/Lidab}" />
+                </axistime:totalHorizon>
+                <axistime:visibleHorizon>
+                    <config:TimeHorizon startTime="{TimeProfile>/Lidav}" endTime="{TimeProfile>/Lidab}" />
+                </axistime:visibleHorizon>
+            </axistime:ProportionZoomStrategy>
+
+        </gnt2:axisTimeStrategy>
+-->
+
+<!--
+        <gnt2:calendarDef>
+            <gnt-cal:CalendarDefs>
+                <gnt-cal:defs1 defs1>
+                    <gnt-cal:Calendar key="NonWorkingTime" timeIntervals="{path:'Data>/HolidayCalendarSet', templateShareable: 'true'}" backgroundColor="sapUiChartPaletteQualitativeHue9">
+                        <gnt-cal:TimeInterval startTime="{Data>Date}" endTime="{Data>DateTo}" />
+                    </gnt-cal:Calendar>
+                </gnt-cal:defs1>
+            </gnt-cal:CalendarDefs>
+        </gnt2:calendarDef>
+-->
+
+    </gnt2:GanttChartWithTable>
+</core:FragmentDefinition>

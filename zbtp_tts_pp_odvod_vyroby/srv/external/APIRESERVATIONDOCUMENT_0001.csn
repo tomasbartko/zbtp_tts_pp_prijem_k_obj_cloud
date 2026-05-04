@@ -1,0 +1,666 @@
+{
+ "meta": {
+  "creator": "cds-dk 8.9.3"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "APIRESERVATIONDOCUMENT_0001.SAP__Message": {
+   "kind": "type",
+   "@cds.external": true,
+   "elements": {
+    "code": {
+     "type": "cds.LargeString",
+     "notNull": true
+    },
+    "message": {
+     "type": "cds.LargeString",
+     "notNull": true
+    },
+    "target": {
+     "type": "cds.LargeString"
+    },
+    "additionalTargets": {
+     "items": {
+      "type": "cds.LargeString",
+      "notNull": true
+     }
+    },
+    "transition": {
+     "type": "cds.Boolean",
+     "notNull": true
+    },
+    "numericSeverity": {
+     "type": "cds.Integer",
+     "@odata.Type": "Edm.Byte",
+     "notNull": true
+    },
+    "longtextUrl": {
+     "type": "cds.LargeString"
+    }
+   }
+  },
+  "APIRESERVATIONDOCUMENT_0001": {
+   "kind": "service",
+   "@cds.external": true,
+   "@CodeList.UnitsOfMeasure": {
+    "Url": "../../../../default/iwbep/common/0001/$metadata",
+    "CollectionPath": "UnitsOfMeasure"
+   },
+   "@Common.ApplyMultiUnitBehaviorForSortingAndFiltering": true,
+   "@Capabilities.FilterFunctions": [
+    "eq",
+    "ne",
+    "gt",
+    "ge",
+    "lt",
+    "le",
+    "and",
+    "or",
+    "contains",
+    "startswith",
+    "endswith",
+    "any",
+    "all"
+   ],
+   "@Capabilities.SupportedFormats": [
+    "application/json",
+    "application/pdf"
+   ],
+   "@PDF.Features": {
+    "DocumentDescriptionReference": "../../../../default/iwbep/common/0001/$metadata",
+    "DocumentDescriptionCollection": "MyDocumentDescriptions",
+    "ArchiveFormat": true,
+    "Border": true,
+    "CoverPage": true,
+    "FitToPage": true,
+    "FontName": true,
+    "FontSize": true,
+    "HeaderFooter": true,
+    "IANATimezoneFormat": true,
+    "Margin": true,
+    "Padding": true,
+    "ResultSizeDefault": 20000,
+    "ResultSizeMaximum": 20000,
+    "Signature": true,
+    "TextDirectionLayout": true,
+    "Treeview": true,
+    "UploadToFileShare": true
+   },
+   "@Capabilities.KeyAsSegmentSupported": true,
+   "@Capabilities.AsynchronousRequestsSupported": true
+  },
+  "APIRESERVATIONDOCUMENT_0001.ReservationDocument": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "Reservation": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Reservation",
+     "@Common.Heading": "Reserv.no.",
+     "@Common.QuickInfo": "Number of reservation/dependent requirements",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=RSNUM"
+    },
+    "GoodsMovementType": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "GoodsMovementType",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Movement Type",
+     "@Common.Heading": "MvT",
+     "@Common.QuickInfo": "Movement Type (Inventory Management)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BWART"
+    },
+    "CostCenter": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Cost Center",
+     "@Common.Heading": "Cost Ctr",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KOSTL"
+    },
+    "AssetNumber": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Asset",
+     "@Common.QuickInfo": "Main Asset Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ANLN1"
+    },
+    "AssetSubNumber": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Subnumber",
+     "@Common.Heading": "SNo.",
+     "@Common.QuickInfo": "Asset Subnumber",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ANLN2"
+    },
+    "IssuingOrReceivingPlant": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Receiving plant",
+     "@Common.Heading": "Plant",
+     "@Common.QuickInfo": "Receiving plant/issuing plant",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=UMWRK"
+    },
+    "IssuingOrReceivingStorageLoc": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Receiving stor. loc.",
+     "@Common.Heading": "Rec.",
+     "@Common.QuickInfo": "Receiving/issuing storage location",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=UMLGO"
+    },
+    "SalesOrder": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Sales Order",
+     "@Common.Heading": "Sales Ord.",
+     "@Common.QuickInfo": "Sales Order Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KDAUF"
+    },
+    "SalesOrderItem": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Sales Order Item",
+     "@Common.Heading": "SO Item",
+     "@Common.QuickInfo": "Item Number in Sales Order",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KDPOS"
+    },
+    "SalesOrderScheduleLine": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Sales order schedule",
+     "@Common.Heading": "Sch.",
+     "@Common.QuickInfo": "Delivery schedule for sales order",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KDEIN"
+    },
+    "ReservationDate": {
+     "type": "cds.Date",
+     "@Common.FieldControl": {
+      "#": "Mandatory"
+     },
+     "@Common.Label": "Base date",
+     "@Common.QuickInfo": "Base date for reservation",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BSTER"
+    },
+    "IsCheckedAgainstFactoryCal": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Check against cal.",
+     "@Common.Heading": "Cal",
+     "@Common.QuickInfo": "Check date against factory calendar",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XCALE"
+    },
+    "WBSElement": {
+     "type": "cds.String",
+     "length": 24,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "WBS Element",
+     "@Common.QuickInfo": "Work Breakdown Structure Element (WBS Element) Edited",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PS_POSID_EDIT"
+    },
+    "ControllingArea": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Controlling Area",
+     "@Common.Heading": "COAr",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KOKRS"
+    },
+    "OrderID": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Order",
+     "@Common.QuickInfo": "Order Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUFNR"
+    },
+    "UserID": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "User Name"
+    },
+    "CreationDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Precision": 7,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Created On",
+     "@Common.QuickInfo": "Creation Date"
+    },
+    "LastChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Changed By",
+     "@Common.QuickInfo": "Last Changed By User"
+    },
+    "LastChangeDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Precision": 7,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Last Changed On"
+    },
+    "ResvnVerificationCompanyCode": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Clearing CoCode",
+     "@Common.Heading": "ClCCd",
+     "@Common.QuickInfo": "Clearing company code",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PARBU"
+    },
+    "SAP__Messages": {
+     "items": {
+      "type": "APIRESERVATIONDOCUMENT_0001.SAP__Message",
+      "notNull": true
+     }
+    },
+    "_ReservationDocumentItem": {
+     "type": "cds.Composition",
+     "target": "APIRESERVATIONDOCUMENT_0001.ReservationDocumentItem",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": [],
+     "@Common.Composition": true
+    }
+   },
+   "@Common.Label": "Reservation Document Header",
+   "@Common.Messages": {
+    "=": "SAP__Messages"
+   },
+   "@Capabilities.NavigationRestrictions.RestrictedProperties": [
+    {
+     "NavigationProperty": {
+      "=": "_ReservationDocumentItem"
+     },
+     "InsertRestrictions": {
+      "Insertable": true
+     }
+    }
+   ],
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.RequiredProperties": [
+    "GoodsMovementType"
+   ],
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_ReservationDocumentItem"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true,
+   "@Core.OptimisticConcurrency": [
+    "LastChangeDateTime"
+   ]
+  },
+  "APIRESERVATIONDOCUMENT_0001.ReservationDocumentItem": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "Reservation": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Reservation",
+     "@Common.Heading": "Reserv.no.",
+     "@Common.QuickInfo": "Number of reservation/dependent requirements",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=RSNUM"
+    },
+    "ReservationItem": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Item no.",
+     "@Common.Heading": "Itm",
+     "@Common.QuickInfo": "Item Number of Reservation / Dependent Requirements",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=RSPOS"
+    },
+    "RecordType": {
+     "key": true,
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Record type",
+     "@Common.Heading": "RcT"
+    },
+    "Product": {
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Material",
+     "@Common.QuickInfo": "Material Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=MATNR"
+    },
+    "RequirementType": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Requirement type",
+     "@Common.Heading": "RqTy",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BDART"
+    },
+    "MatlCompRequirementDate": {
+     "type": "cds.Date",
+     "@Common.Label": "Requirements date",
+     "@Common.Heading": "ReqmtsDate",
+     "@Common.QuickInfo": "Requirements date for the component",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BDTER"
+    },
+    "Plant": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Plant",
+     "@Common.Heading": "Plnt",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=WERKS_D"
+    },
+    "GoodsMovementIsAllowed": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Movement Allowed",
+     "@Common.Heading": "Mvt",
+     "@Common.QuickInfo": "Goods Movement for Reservation Allowed",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XWAOK"
+    },
+    "StorageLocation": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "StorageLocation",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Location",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=LGORT_D"
+    },
+    "Batch": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Batch",
+     "@Common.QuickInfo": "Batch Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=CHARG_D"
+    },
+    "ValuationType": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ProductValuationType",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Valuation Type",
+     "@Common.Heading": "Val. Type",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BWTAR_D"
+    },
+    "DebitCreditCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "DebitCreditCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Debit/Credit Ind.",
+     "@Common.Heading": "D/C",
+     "@Common.QuickInfo": "Debit/Credit Indicator",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SHKZG"
+    },
+    "BaseUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Base Unit of Measure",
+     "@Common.Heading": "BUn",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=MEINS"
+    },
+    "GLAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "G/L Account",
+     "@Common.Heading": "G/L Acct",
+     "@Common.QuickInfo": "G/L Account Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SAKNR"
+    },
+    "ResvnAccountIsEnteredManually": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Acct manually",
+     "@Common.QuickInfo": "Acct entered manually",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KTOMA"
+    },
+    "GoodsMovementType": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "GoodsMovementType",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Movement Type",
+     "@Common.Heading": "MvT",
+     "@Common.QuickInfo": "Movement Type (Inventory Management)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BWART"
+    },
+    "EntryUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUnit": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Unit of Entry",
+     "@Common.Heading": "EUn",
+     "@Common.QuickInfo": "Unit of entry",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ERFME"
+    },
+    "Supplier": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Supplier",
+     "@Common.QuickInfo": "Account Number of Supplier",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=LIFNR"
+    },
+    "ResvnItmRequiredQtyInBaseUnit": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "BaseUnit"
+     },
+     "@Common.Label": "Requirement Quantity",
+     "@Common.Heading": "Reqmnt qty",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BDMNG"
+    },
+    "ReservationItemIsFinallyIssued": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Final Issue",
+     "@Common.Heading": "FIs",
+     "@Common.QuickInfo": "Final Issue for Reservation",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KZEAR"
+    },
+    "ReservationItmIsMarkedForDeltn": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Item deleted",
+     "@Common.Heading": "Del",
+     "@Common.QuickInfo": "Item is deleted",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XLOEK"
+    },
+    "ResvnItmRequiredQtyInEntryUnit": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "EntryUnit"
+     },
+     "@Common.Label": "Qty in unit of entry",
+     "@Common.Heading": "Quantity",
+     "@Common.QuickInfo": "Quantity in unit of entry",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ERFMG"
+    },
+    "ResvnItmWithdrawnQtyInBaseUnit": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "BaseUnit"
+     },
+     "@Common.Label": "Quantity withdrawn",
+     "@Common.Heading": "Qty withdrawn",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ENMNG"
+    },
+    "GoodsRecipientName": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Common.Label": "Goods Recipient",
+     "@Common.Heading": "Recipient",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=WEMPF"
+    },
+    "UnloadingPointName": {
+     "type": "cds.String",
+     "length": 25,
+     "notNull": true,
+     "@Common.Label": "Unloading Point",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ABLAD"
+    },
+    "ReservationItemText": {
+     "type": "cds.String",
+     "length": 50,
+     "notNull": true,
+     "@Common.Label": "Text",
+     "@Common.QuickInfo": "Item Text",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SGTXT"
+    },
+    "ConfdQtyForATPInBaseUoM": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "BaseUnit"
+     },
+     "@Common.Label": "Qty. for avail.check",
+     "@Common.Heading": "Qty. f. avail.check",
+     "@Common.QuickInfo": "Confirmed quantity for availability check in SKU",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VMENG"
+    },
+    "SAP__Messages": {
+     "items": {
+      "type": "APIRESERVATIONDOCUMENT_0001.SAP__Message",
+      "notNull": true
+     }
+    },
+    "_ReservationDocument": {
+     "type": "cds.Association",
+     "target": "APIRESERVATIONDOCUMENT_0001.ReservationDocument",
+     "cardinality": {
+      "max": 1
+     },
+     "keys": []
+    }
+   },
+   "@Common.Label": "Reservation Document Item",
+   "@Common.Messages": {
+    "=": "SAP__Messages"
+   },
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.RequiredProperties": [
+    "Product",
+    "Plant",
+    "ResvnItmRequiredQtyInEntryUnit"
+   ],
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_ReservationDocument"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true,
+   "@Core.OptimisticConcurrency": [
+    "_ReservationDocument/LastChangeDateTime"
+   ],
+   "@Capabilities.FilterRestrictions.FilterExpressionRestrictions": [
+    {
+     "Property": {
+      "=": "ResvnItmRequiredQtyInBaseUnit"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "ResvnItmRequiredQtyInEntryUnit"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "ResvnItmWithdrawnQtyInBaseUnit"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "ConfdQtyForATPInBaseUoM"
+     },
+     "AllowedExpressions": "MultiValue"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,36 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<Dialog resizable="true" showHeader="true" title="Tagy">			
+			<VBox class="sapUiSmallMargin">
+				<CheckBox id="idCheckIsImportant" 
+					text="Dôležitá"
+					selected="{ 
+						path:'popover>/orderData/IsImportant', 
+						mode: 'OneWay' 
+						}"
+				/>	
+
+				<CheckBox id="idCheckIsSample" 
+					text="Vzorka"
+					selected="{ 
+						path:'popover>/orderData/IsSample', 
+						mode: 'OneWay' 
+						}"
+				/>	
+
+				<Input id="idInputSampleNumber" width="100%" editable="true"
+					placeholder="Číslo vzorky"
+					value="{ 
+						path:'popover>/orderData/SampleNumber', 
+						mode: 'OneWay' 
+						}"
+				/>	
+			</VBox>
+		<buttons>
+			<Button text="OK" type="Accept" press=".onOrderTagsConfirm" />
+			<Button text="Zrušiť" type="Reject" press=".onOrderTagsClose" />
+		</buttons>
+	</Dialog>
+
+</core:FragmentDefinition>

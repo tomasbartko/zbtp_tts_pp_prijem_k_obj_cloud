@@ -1,0 +1,32 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Bar design="Footer">
+        <contentLeft>
+            <Toolbar design="Transparent">
+  <!--               <Button id="btnCreatePack"
+                        text="Vytvoriť PACK"
+                        type="Emphasized"
+                        press=".onCreateFictivePack"
+                        icon="sap-icon://add" />
+
+                <Button id="btnCreateItems"
+                        text="Vytvoriť položky"
+                        type="Emphasized"
+                        press=".onClickCreateItems"
+                        icon="sap-icon://create" /> -->
+
+                <Button id="btnProdOrdConf"
+                        text="Zabaliť"
+                        type="Emphasized"
+                        press=".onClickCreateProdOrdConf"
+                        icon="sap-icon://decision" />
+            </Toolbar>
+        </contentLeft>
+
+        <contentRight>
+            <Button id="messageButton"
+                    press=".onMessagePopoverPress"
+                    icon="sap-icon://message-popup"
+                    tooltip="Správy" />
+        </contentRight>
+    </Bar>
+</core:FragmentDefinition>

@@ -1,0 +1,21 @@
+<core:FragmentDefinition
+		xmlns="sap.m"
+		xmlns:core="sap.ui.core">
+	<ViewSettingsDialog
+			confirm="onMasterSettingsConfirm">
+		<customTabs>
+			<ViewSettingsCustomTab icon="sap-icon://action-settings" title="Nastavenia" tooltip="Nastavenia zoznamu">
+				<content>
+					<Panel height="386px">
+						<Label text="Interval pre dátum dodania" design="Bold"/>
+                        <HBox>
+                            <Input placeholder="Počet dní" id="OrderEdatuDaysFrom" width="80%" />
+                            <Input placeholder="Počet dní" id="OrderEdatuDaysTo" width="80%"  />
+                        </HBox>
+
+					</Panel>
+				</content>
+			</ViewSettingsCustomTab>
+		</customTabs>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

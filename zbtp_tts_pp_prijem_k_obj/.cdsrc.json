@@ -1,5 +1,8 @@
 {
     "requires": {
             "auth": "mocked"
+    },
+    "watch": {
+        "exclude": ["node_modules", "dist", "gen", ".cds-gen", ".git", ".mvn"]
     }
 }

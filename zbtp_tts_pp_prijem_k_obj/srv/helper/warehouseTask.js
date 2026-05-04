@@ -24,22 +24,20 @@ module.exports = {
   
     //potrebné zistit, ktore hodnoty su konštanty a ktoré je potrebné ťahať zo systému 
     const data = {
-        "EWMWarehouse": "2750", //povinne 
-        "WarehouseProcessType": "S999",  //povinne 
-        "Product": "46",   //povinne  // zadaval
-        "Batch": "0000000083", //povinne 
-        "EWMStockType": "F", //povinne 
-        "EWMStockOwner": "0027412710", //povinne 
-        "EntitledToDisposeParty": "27412710", //povinne 
-        "AlternativeUnit": "KG", //povinne 
-        "TargetQuantityInAltvUnit": 100, ////povinne  //zadaval
-        "SourceStorageType": "S910", ////povinne  
-        "SourceStorageBin": "GR-AREA",  // //povinne 
-        "DestinationStorageType": "S001",  //povinnne // zadaval
-        "DestinationStorageBin": "S001-02-04", //povinne //zadaval
-        "SourceHandlingUnit": "", //?povinne v príklade od SAPu
-        "DestinationHandlingUnit": "", //?povinne v príklade od SAPu
-      }
+      EWMWarehouse: "100", //povinne -> lgnum
+      WarehouseProcessType: "S999",  //povinne -> const
+      Product: material,   //povinne -> matnr
+      Batch: batch, //povinne -> neexist?(po mat doc exist?)
+      AlternativeUnit: meins, //povinne 
+      TargetQuantityInAltvUnit: parseFloat(menge), //povinne
+      EWMStockType: "F1", //povinne -> ?? 
+      EWMStockOwner: "1000000", //povinne -> const
+      EntitledToDisposeParty: "1000000", //povinne -> const
+      SourceStorageType: "S910", //povinne -> prazdne?
+      SourceStorageBin: "GR-AREA",  //povinne -> prazdne?
+      DestinationStorageType: destinationEwm.storageType, //povinne -> Lgtyp
+      DestinationStorageBin: destinationEwm.storageBin //povinne -> Lgpla
+    }
     console.log(data);
     
    const resultTask = await executeHttpRequest(

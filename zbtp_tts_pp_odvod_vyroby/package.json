@@ -10,35 +10,44 @@
     "@sap-cloud-sdk/http-client": "^3.26.4",
     "@sap-cloud-sdk/resilience": "^3.26.4",
     "@sap-cloud-sdk/util": "^3.26.4",
-    "@sap/cds": "^8.9.4",
+    "@sap/cds": "^8.5.1",
+    "@sap/cds-dk": "^8.5.1",
+    "@sap/xssec": "^4",
     "express": "^4",
-    "xmldom": "^0.6.0"
-  },
-  "devDependencies": {
-    "@cap-js/cds-types": "^0.10.0",
-    "@cap-js/sqlite": "^1",
-    "@sap/cds-dk": "^8",
-    "mbt": "^1.2.29",
-    "rimraf": "^5.0.5"
+    "fast-xml-parser": "^5.2.5"
   },
   "scripts": {
     "start": "cds-serve",
-    "watch-zbtp_tts_pp_odvod_vyroby": "cds watch --open zbtp_tts_pp_odvod_vyroby/webapp/index.html?sap-ui-xx-viewCache=false",
+    "watch-zbtp_tts_pp_odvod_vyroby": "cds watch --open zbtp_tts_pp_odvod_vyroby/webapp/index.html?sap-ui-xx-viewCache=false --exclude node_modules --exclude .git",
     "undeploy": "cf undeploy zbtp_tts_pp_odvod_vyroby --delete-services --delete-service-keys --delete-service-brokers",
     "build": "rimraf resources mta_archives && mbt build --mtar archive",
     "deploy": "cf deploy mta_archives/archive.mtar --retries 1",
-    "watch-zbtp_tts_pp_odvod_vyroby_app": "cds watch --open zbtp_tts_pp_odvod_vyroby_app/webapp/index.html?sap-ui-xx-viewCache=false"
+    "watch-zbtp_tts_pp_odvod_vyroby_app": "cds watch --open zbtpttsppodvodvyrobyapp/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-zbtp_tts_pp_parovanie_kotucov_app": "cds watch --open zbtpttsppparovaniekotucovapp/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-zbtp_tts_pp_prehlad_rezani_app": "cds watch --open zbtpttsppprehladrezaniapp/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
   "cds": {
-    "folders": {
-      "srv": "srv/core/services"
+    "model": [
+      "srv",
+      "srv/external"
+    ],
+    "watch": {
+      "exclude": [
+        "node_modules",
+        "dist",
+        "gen",
+        ".cds-gen",
+        ".git",
+        ".mvn",
+        "app/**/webapp/**"
+      ]
     },
     "requires": {
       "API_PRODUCTION_ORDER_2_SRV": {
         "kind": "odata-v2",
         "model": "srv/external/API_PRODUCTION_ORDER_2_SRV",
         "credentials": {
-          "destination": "S4HC_start",
+          "destination": "S4HC_test_par",
           "path": "sap/opu/odata/sap/API_PRODUCTION_ORDER_2_SRV"
         }
       },
@@ -46,7 +55,7 @@
         "kind": "odata-v2",
         "model": "srv/external/API_BATCH_SRV",
         "credentials": {
-          "destination": "S4HC_start",
+          "destination": "S4HC_test_par",
           "path": "sap/opu/odata/sap/API_BATCH_SRV"
         }
       },
@@ -54,7 +63,7 @@
         "kind": "odata-v2",
         "model": "srv/external/API_PROD_ORDER_CONFIRMATION_2_SRV",
         "credentials": {
-          "destination": "S4HC_start",
+          "destination": "S4HC_test_par",
           "path": "sap/opu/odata/sap/API_PROD_ORDER_CONFIRMATION_2_SRV"
         }
       },
@@ -62,8 +71,216 @@
         "kind": "odata-v2",
         "model": "srv/external/API_MATERIAL_STOCK_SRV",
         "credentials": {
-          "destination": "S4HC_start",
+          "destination": "S4HC_test_par",
           "path": "sap/opu/odata/sap/API_MATERIAL_STOCK_SRV"
+        }
+      },
+      "API_PRODUCT_SRV_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_PRODUCT_SRV_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "sap/opu/odata/sap/API_PRODUCT_SRV"
+        }
+      },
+      "API_MATERIAL_DOCUMENT_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_MATERIAL_DOCUMENT_SRV",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "sap/opu/odata/sap/API_MATERIAL_DOCUMENT_SRV"
+        }
+      },
+      "YY1_REZ_STROJ_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_REZ_STROJ_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "sap/opu/odata/sap/YY1_REZ_STROJ_CDS"
+        }
+      },
+      "YY1_REZ_OPERATOR_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_REZ_OPERATOR_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "sap/opu/odata/sap/YY1_REZ_OPERATOR_CDS"
+        }
+      },
+      "YY1_REZ_KOTUCE_REZANIA_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_REZ_KOTUCE_REZANIA_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "sap/opu/odata/sap/YY1_REZ_KOTUCE_REZANIA_CDS"
+        }
+      },
+      "YY1_REZ_REZANIE_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_REZ_REZANIE_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "sap/opu/odata/sap/YY1_REZ_REZANIE_CDS"
+        }
+      },
+      "YY1_REZ_ZAKAZKY_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_REZ_ZAKAZKY_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "sap/opu/odata/sap/YY1_REZ_ZAKAZKY_CDS"
+        }
+      },
+      "YY1_REZ_KOD_CHYBY_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_REZ_KOD_CHYBY_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "sap/opu/odata/sap/YY1_REZ_KOD_CHYBY_CDS"
+        }
+      },
+      "YY1_REZ_KOD_CHYBY_TXT_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_REZ_KOD_CHYBY_TXT_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "sap/opu/odata/sap/YY1_REZ_KOD_CHYBY_CDS"
+        }
+      },
+      "HANDLINGUNIT_0001": {
+        "kind": "odata",
+        "model": "srv/external/HANDLINGUNIT_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "sap/opu/odata4/sap/api_handlingunit/srvd_a2x/sap/handlingunit/0001"
+        }
+      },
+      "CE_WHSEPHYSICALSTOCKPRODUCTS_0001": {
+        "kind": "odata",
+        "model": "srv/external/CE_WHSEPHYSICALSTOCKPRODUCTS_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "sap/opu/odata4/sap/api_whse_physstockprod/srvd_a2x/sap/whsephysicalstockproducts/0001"
+        }
+      },
+      "YY1_REZ_PALETY_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_REZ_PALETY_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "sap/opu/odata/sap/YY1_REZ_PALETY_CDS"
+        }
+      },
+      "API_INSPECTIONLOT_SRV_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_INSPECTIONLOT_SRV_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata/sap/API_INSPECTIONLOT_SRV"
+        }
+      },
+      "API_CLFN_CLASS_SRV_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_CLFN_CLASS_SRV_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata/sap/API_CLFN_CLASS_SRV"
+        }
+      },
+      "APIRESERVATIONDOCUMENT_0001": {
+        "kind": "odata",
+        "model": "srv/external/APIRESERVATIONDOCUMENT_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata4/sap/api_reservation_document/srvd_a2x/sap/apireservationdocument/0001"
+        }
+      },
+      "API_CLFN_PRODUCT_SRV_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_CLFN_PRODUCT_SRV_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata/sap/API_CLFN_PRODUCT_SRV"
+        }
+      },
+      "WAREHOUSEAVAILABLESTOCK_0001": {
+        "kind": "odata",
+        "model": "srv/external/WAREHOUSEAVAILABLESTOCK_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata4/sap/api_whse_availablestock/srvd_a2x/sap/warehouseavailablestock/0001"
+        }
+      },
+      "YY1_REZ_PACK_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_REZ_PACK_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "sap/opu/odata/sap/YY1_REZ_PACK_CDS"
+        }
+      },
+      "YY1_REZ_PACK_KOTUCE_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_REZ_PACK_KOTUCE_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "sap/opu/odata/sap/YY1_REZ_PACK_KOTUCE_CDS"
+        }
+      },
+      "WAREHOUSESTORAGEBIN_0001": {
+        "kind": "odata",
+        "model": "srv/external/WAREHOUSESTORAGEBIN_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata4/sap/api_whse_storage_bin_2/srvd_a2x/sap/warehousestoragebin/0001"
+        }
+      },
+      "WAREHOUSERESOURCE_0001": {
+        "kind": "odata",
+        "model": "srv/external/WAREHOUSERESOURCE_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata4/sap/api_warehouse_resource_2/srvd_a2x/sap/warehouseresource/0001"
+        }
+      },
+      "YY1_SKLADYMAPOVANIEAPI_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_SKLADYMAPOVANIEAPI_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata/sap/YY1_SKLADYMAPOVANIEAPI_CDS"
+        }
+      },
+      "API_INBOUND_DELIVERY_SRV_0002": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_INBOUND_DELIVERY_SRV_0002",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata/sap/API_INBOUND_DELIVERY_SRV;v=0002"
+        }
+      },
+      "WAREHOUSEINBOUNDDELIVERY_0001": {
+        "kind": "odata",
+        "model": "srv/external/WAREHOUSEINBOUNDDELIVERY_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata4/sap/api_whse_inb_delivery_2/srvd_a2x/sap/warehouseinbounddelivery/0001"
+        }
+      },
+      "WAREHOUSEORDER_0001": {
+        "kind": "odata",
+        "model": "srv/external/WAREHOUSEORDER_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata4/sap/api_warehouse_order_task_2/srvd_a2x/sap/warehouseorder/0001"
+        }
+      },
+      "WAREHOUSEOUTBDELIVERYORDER_0001": {
+        "kind": "odata",
+        "model": "srv/external/WAREHOUSEOUTBDELIVERYORDER_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata4/sap/api_warehouse_odo_2/srvd_a2x/sap/warehouseoutbdeliveryorder/0001"
         }
       },
       "destinations": true,
@@ -75,57 +292,104 @@
           "strategy": "mock"
         }
       },
-      "API_MATERIAL_DOCUMENT_SRV": {
-        "kind": "odata-v2",
-        "model": "srv/core/services/external/API_MATERIAL_DOCUMENT_SRV"
-      },
-      "YY1_REZ_STROJ_CDS_0001": {
-        "kind": "odata-v2",
-        "model": "srv/external/YY1_REZ_STROJ_CDS_0001",
-        "credentials": {
-          "destination": "S4HC_dev",
-          "path": "sap/opu/odata/sap/YY1_REZ_STROJ_CDS"
+      "html5-runtime": true,
+      "[production]": {
+        "auth": {
+          "kind": "xsuaa"
         }
       },
-      "YY1_REZ_OPERATOR_CDS_0001": {
-        "kind": "odata-v2",
-        "model": "srv/external/YY1_REZ_OPERATOR_CDS_0001",
+      "WHSEPHYSICALINVENTORYDOC_0001": {
+        "kind": "odata",
+        "model": "srv/external/WHSEPHYSICALINVENTORYDOC_0001",
         "credentials": {
-          "destination": "S4HC_dev",
-          "path": "sap/opu/odata/sap/YY1_REZ_OPERATOR_CDS"
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata4/sap/api_whse_physinvtryitem_2/srvd_a2x/sap/whsephysicalinventorydoc/0001/"
         }
       },
-      "YY1_REZ_KOTUCE_REZANIA_CDS_0001": {
+      "API_CUSTOMER_RETURNS_DELIVERY_SRV_0002": {
         "kind": "odata-v2",
-        "model": "srv/external/YY1_REZ_KOTUCE_REZANIA_CDS_0001",
+        "model": "srv/external/API_CUSTOMER_RETURNS_DELIVERY_SRV_0002",
         "credentials": {
-          "destination": "S4HC_dev",
-          "path": "sap/opu/odata/sap/YY1_REZ_KOTUCE_REZANIA_CDS"
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata/sap/API_CUSTOMER_RETURNS_DELIVERY_SRV;v=0002"
         }
       },
-      "YY1_REZ_REZANIE_CDS_0001": {
+      "API_OUTBOUND_DELIVERY_SRV_0002": {
         "kind": "odata-v2",
-        "model": "srv/external/YY1_REZ_REZANIE_CDS_0001",
+        "model": "srv/external/API_OUTBOUND_DELIVERY_SRV_0002",
         "credentials": {
-          "destination": "S4HC_dev",
-          "path": "sap/opu/odata/sap/YY1_REZ_REZANIE_CDS"
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata/sap/API_OUTBOUND_DELIVERY_SRV;v=0002"
         }
       },
-      "YY1_REZ_ZAKAZKY_CDS_0001": {
+      "API_OUTBOUND_DELIVERY_SRV": {
         "kind": "odata-v2",
-        "model": "srv/external/YY1_REZ_ZAKAZKY_CDS_0001",
+        "model": "srv/external/API_OUTBOUND_DELIVERY_SRV",
         "credentials": {
-          "destination": "S4HC_dev",
-          "path": "sap/opu/odata/sap/YY1_REZ_ZAKAZKY_CDS"
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata/sap/API_OUTBOUND_DELIVERY_SRV"
         }
       },
-      "YY1_REZ_REZANIE_CDS_0001__1_": {
+      "ZBTP_PRINT_API": {
+        "kind": "odata",
+        "credentials": {
+          "destination": "ZBTP_PRINT_API",
+          "path": "odata/v4/printing/"
+        }
+      },
+      "YY1_REZ_REZANIE_KOTUCE_CDS_0001": {
         "kind": "odata-v2",
-        "model": "srv/core/services/external/YY1_REZ_REZANIE_CDS_0001 (1)"
+        "model": "srv/external/YY1_REZ_REZANIE_KOTUCE_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata/sap/YY1_REZ_REZANIE_KOTUCE_CDS"
+        }
+      },
+      "YY1_COGI_INFO_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_COGI_INFO_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "sap/opu/odata/sap/YY1_COGI_INFO_CDS"
+        }
+      },
+      "TEP_peter_gavornik": {
+        "kind": "odata-v2",
+        "credentials": {
+          "destination": "TEP_peter_gavornik",
+          "path": "/sap/opu/odata/sap/ZMOBAPPZV01_SRV/"
+        }
+      },
+      "YY1_MIGRACIA_ZASOB_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_MIGRACIA_ZASOB_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata/sap/YY1_MIGRACIA_ZASOB_CDS"
+        }
+      },
+      "YY1_REZ_LOCK_ODVOD_CDS_0001": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_REZ_LOCK_ODVOD_CDS_0001",
+        "credentials": {
+          "destination": "S4HC_test_par",
+          "path": "/sap/opu/odata/sap/YY1_REZ_LOCK_ODVOD_CDS"
+        }
       }
     },
     "server": {
-      "index": true
-    }
-  }
+      "index": true,
+      "body_parser": {
+        "limit": "10mb"
+      }
+    },
+    "files": [
+      "srv",
+      "db",
+      "package.json"
+    ]
+  },
+  "workspaces": [
+    "app/*"
+  ]
 }

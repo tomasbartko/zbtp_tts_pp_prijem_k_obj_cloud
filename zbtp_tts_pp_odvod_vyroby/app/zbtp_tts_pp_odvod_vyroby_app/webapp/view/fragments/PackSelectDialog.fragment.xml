@@ -1,0 +1,36 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog id="packSelectDialog" title="Výber PACKov na tlač" draggable="false" resizable="true" contentHeight="500px" contentWidth="700px">
+
+        <Table id="packSelectTable" mode="MultiSelect" items="{
+        path: 'logModel>/FilteredPacky'
+      }">
+            <columns>
+                <Column>
+                    <Text text="PACK ID" />
+                </Column>
+                <Column>
+                    <Text text="Počet kotúčov" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{logModel>PackID}" />
+                    </cells>
+                    <cells>
+                        <Text text="{logModel>Count}" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+        <endButton>
+            <Button text="Zrušiť" press=".onCancelPackDialog" />
+        </endButton>
+        <beginButton>
+            <Button text="Tlačiť vybrané" press=".onConfirmPackDialog" type="Emphasized" />
+        </beginButton>
+
+    </Dialog>
+</core:FragmentDefinition>

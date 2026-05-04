@@ -4,18 +4,33 @@
   "description": "Security profile of called application",
   "scopes": [
     {
-      "name": "uaa.user",
-      "description": "UAA"
+      "name": "zbtp_tts_pp_prijem_k_obj.admin",
+      "description": "admin"
+    },
+    {
+      "name": "zbtp_tts_pp_prijem_k_obj.read",
+      "description": "Read access"
     }
   ],
   "role-templates": [
     {
-      "name": "Token_Exchange",
-      "description": "UAA",
-      "scope-references": [
-        "uaa.user"
-      ]
+      "name": "admin",
+      "description": "Admin access",
+      "scope-references": ["zbtp_tts_pp_prijem_k_obj.admin"],
+      "attribute-references": []
+    },
+    {
+      "name": "viewer",
+      "description": "Read-only access",
+      "scope-references": ["zbtp_tts_pp_prijem_k_obj.read"],
+      "attribute-references": []
     }
   ],
-  "attributes": []
+  "attributes": [],
+  "oauth2-configuration": {
+    "redirect-uris": [ 
+      "https://terichem-tervakoski--a-s--terichem-tervakoski-svit-f3jz327ac6e1.cfapps.eu10-005.hana.ondemand.com/login/callback",
+      "https://localhost:4004/login/callback"
+    ]
+  }
 }

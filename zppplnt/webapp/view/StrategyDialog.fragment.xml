@@ -1,0 +1,13 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<Dialog resizable="false" title="Voľba stratégie plánovania">
+	    <Select tooltip="Voľba stratégie plánovania" items="{component>/alignModes}" selectedKey="{component>/alignMode}" class="sapUiMediumMargin" >
+            <core:Item key="{component>id}" text="{component>text}" tooltip="{component>tooltip}"></core:Item>
+        </Select> 
+		<buttons>
+			<Button text="OK" press=".onClose" type="Accept"/>
+		</buttons>
+	</Dialog>
+
+</core:FragmentDefinition>

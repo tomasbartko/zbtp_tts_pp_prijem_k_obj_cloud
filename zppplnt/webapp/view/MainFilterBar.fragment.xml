@@ -1,0 +1,68 @@
+<core:FragmentDefinition 
+	xmlns:table="sap.ui.table"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:u="sap.ui.unified"
+	xmlns:f="sap.f"
+	xmlns:fb="sap.ui.comp.filterbar"    
+>
+		<HBox>
+			<Label text="Hľadanie na všetkých pracoviskách: " vAlign="Middle" class="sapUiTinyMarginTop sapUiMediumMarginBegin"/>
+			<Switch enabled="true" state="{view>/FilterBar/GlobalFiltering}" name="Globalne hladanie"/>
+		</HBox>
+		<fb:FilterBar id="filterbar" reset="onReset" search="onFilterBarSearch" useToolbar="false" showGoOnFB="true" class="zzSticky">	
+							<fb:filterGroupItems>
+								<fb:FilterGroupItem name="Arbpl" label="Stroj" groupName="INTERNAL_GROUP" visibleInFilterBar="true">
+									<fb:control>
+										<Select
+										enabled="{= !${view>/FilterBar/GlobalFiltering}}"
+										forceSelection="true"
+										change="onWorkCenterSelectChange"
+                                        selectedKey="{view>/FilterBar/WorkCenter}"                                        
+										items="{
+                                                    path: 'Data>/WorkCenters'
+                                                }">
+										<core:Item key="{Data>Arbpl}" text="{Data>Arbpl}"/>
+										</Select>
+									</fb:control>				
+								</fb:FilterGroupItem>
+                                							
+								<fb:FilterGroupItem name="Month" label="Mesiac" groupName="INTERNAL_GROUP" visibleInFilterBar="true">
+									<fb:control>
+										<MultiComboBox
+											id="idFBMonthFilter"
+											selectionChange="handleSelectionChange"
+											selectionFinish="onMonthSelectionFinish"
+											items="{
+												path: 'component>/constants/Months'
+											}">
+											<core:Item key="{component>}" text="{component>}"/>
+										</MultiComboBox>									
+									</fb:control>				
+								</fb:FilterGroupItem>	
+
+								<fb:FilterGroupItem name="Matnr" label="Materiál" groupName="INTERNAL_GROUP" visibleInFilterBar="true">
+									<fb:control>
+										<MultiInput id="idFBMatnrFilter" showValueHelp="true" valueHelpRequest="onMatnrValueHelpRequest" >	
+										</MultiInput>
+									</fb:control>				
+								</fb:FilterGroupItem>
+
+								<fb:FilterGroupItem name="Kunnr" label="Odberateľ" groupName="INTERNAL_GROUP" visibleInFilterBar="true">
+									<fb:control>
+										<MultiInput id="idFBKunnrFilter" showValueHelp="true" valueHelpRequest="onKunnrValueHelpRequest" >	
+										</MultiInput>
+									</fb:control>				
+								</fb:FilterGroupItem>
+
+								<fb:FilterGroupItem name="Aufnr" label="Zákazka" groupName="INTERNAL_GROUP" visibleInFilterBar="true">
+									<fb:control>
+										<Input id="idFBAufnrFilter" />	
+									</fb:control>				
+								</fb:FilterGroupItem>
+
+
+							</fb:filterGroupItems>
+						</fb:FilterBar>
+
+</core:FragmentDefinition>

@@ -1,0 +1,1751 @@
+{
+ "meta": {
+  "creator": "cds-dk 8.9.3"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "HANDLINGUNIT_0001.HandlingUnitRepackItemResult_Type": {
+   "kind": "type",
+   "@cds.external": true,
+   "elements": {
+    "EWMStorageBin": {
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Bin",
+     "@Common.Heading": "Bin",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGPLA"
+    },
+    "EWMWarehouse": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Warehouse Number",
+     "@Common.Heading": "WhN",
+     "@Common.QuickInfo": "Warehouse Number/Warehouse Complex",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGNUM"
+    },
+    "ParentHandlingUnitNumber": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Handling Unit",
+     "@Common.QuickInfo": "External Handling Unit Identification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EXIDV"
+    },
+    "ParentHandlingUnitUUID": {
+     "type": "cds.UUID",
+     "@Common.Label": "Parent",
+     "@Common.Heading": "Parent GUID",
+     "@Common.QuickInfo": "Parent GUID"
+    },
+    "StockItemUUID": {
+     "type": "cds.UUID",
+     "@Common.Label": "LIME GUID",
+     "@Common.QuickInfo": "LIME GUID for HUs, Locations or Stock Items"
+    }
+   }
+  },
+  "HANDLINGUNIT_0001.D_HNDLGUNITITMREPACKSRLNMBRP": {
+   "kind": "type",
+   "@cds.external": true,
+   "elements": {
+    "SerialNumber": {
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Serial Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=GERNR"
+    }
+   }
+  },
+  "HANDLINGUNIT_0001.HandlingUnitMoveResult_Type": {
+   "kind": "type",
+   "@cds.external": true,
+   "elements": {
+    "CreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Created By",
+     "@Common.QuickInfo": "Name of Person Responsible for Creating the Object"
+    },
+    "CreationDateTime": {
+     "type": "cds.Timestamp",
+     "@odata.Precision": 7,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Common.Label": "Created On",
+     "@Common.QuickInfo": "Creation Date"
+    },
+    "GrossWeight": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "WeightUnit"
+     },
+     "@Common.Label": "Total Weight",
+     "@Common.QuickInfo": "Total Weight of Handling Unit",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BRGEW_VEKP"
+    },
+    "HandlingUnitCharUUID": {
+     "type": "cds.UUID",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "UUID",
+     "@Common.QuickInfo": "Type of Date used in the Shipping Label for Handling Units"
+    },
+    "HandlingUnitExternalID": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Handling Unit",
+     "@Common.QuickInfo": "External Handling Unit Identification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EXIDV"
+    },
+    "HandlingUnitInternalStatus": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "HU Status",
+     "@Common.Heading": "MovmtStatus",
+     "@Common.QuickInfo": "Handling Unit Status",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=HU_STATUS"
+    },
+    "HandlingUnitReferenceDocument": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Object Key",
+     "@Common.QuickInfo": "Key for Object to Which the Handling Unit is Assigned",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VPOBJKEY"
+    },
+    "PackagingMaterial": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Packaging Material",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VHILM"
+    },
+    "PackagingMaterialType": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Packaging matl type",
+     "@Common.Heading": "PkMtT",
+     "@Common.QuickInfo": "Packaging Material Type",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VHART"
+    },
+    "ParentHandlingUnitNumber": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.Label": "Handling Unit",
+     "@Common.QuickInfo": "Handling Unit Identification"
+    },
+    "Plant": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Plant",
+     "@Common.Heading": "Plnt",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=HUM_WERKS"
+    },
+    "ReceivingStorageBin": {
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Bin",
+     "@Common.Heading": "Bin",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGPLA"
+    },
+    "ReceivingStorageLocation": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Receiving stor. loc.",
+     "@Common.Heading": "Rec.",
+     "@Common.QuickInfo": "Receiving/issuing storage location",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=UMLGO"
+    },
+    "Warehouse": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Warehouse Number",
+     "@Common.Heading": "WhN",
+     "@Common.QuickInfo": "Warehouse Number / Warehouse Complex",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=LGNUM"
+    },
+    "WeightUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUnit": true,
+     "@Common.Label": "Unit of Weight",
+     "@Common.Heading": "WUn",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=GEWEI"
+    }
+   }
+  },
+  "HANDLINGUNIT_0001.SAP__Message": {
+   "kind": "type",
+   "@cds.external": true,
+   "elements": {
+    "code": {
+     "type": "cds.LargeString",
+     "notNull": true
+    },
+    "message": {
+     "type": "cds.LargeString",
+     "notNull": true
+    },
+    "target": {
+     "type": "cds.LargeString"
+    },
+    "additionalTargets": {
+     "items": {
+      "type": "cds.LargeString",
+      "notNull": true
+     }
+    },
+    "transition": {
+     "type": "cds.Boolean",
+     "notNull": true
+    },
+    "numericSeverity": {
+     "type": "cds.Integer",
+     "@odata.Type": "Edm.Byte",
+     "notNull": true
+    },
+    "longtextUrl": {
+     "type": "cds.LargeString"
+    }
+   }
+  },
+  "HANDLINGUNIT_0001": {
+   "kind": "service",
+   "@cds.external": true,
+   "@CodeList.UnitsOfMeasure": {
+    "Url": "../../../../default/iwbep/common/0001/$metadata",
+    "CollectionPath": "UnitsOfMeasure"
+   },
+   "@Common.ApplyMultiUnitBehaviorForSortingAndFiltering": true,
+   "@Capabilities.FilterFunctions": [
+    "eq",
+    "ne",
+    "gt",
+    "ge",
+    "lt",
+    "le",
+    "and",
+    "or",
+    "contains",
+    "startswith",
+    "endswith",
+    "any",
+    "all"
+   ],
+   "@Capabilities.SupportedFormats": [
+    "application/json",
+    "application/pdf"
+   ],
+   "@PDF.Features": {
+    "DocumentDescriptionReference": "../../../../default/iwbep/common/0001/$metadata",
+    "DocumentDescriptionCollection": "MyDocumentDescriptions",
+    "ArchiveFormat": true,
+    "Border": true,
+    "CoverPage": true,
+    "FitToPage": true,
+    "FontName": true,
+    "FontSize": true,
+    "HeaderFooter": true,
+    "IANATimezoneFormat": true,
+    "Margin": true,
+    "Padding": true,
+    "ResultSizeDefault": 20000,
+    "ResultSizeMaximum": 20000,
+    "Signature": true,
+    "TextDirectionLayout": true,
+    "Treeview": true,
+    "UploadToFileShare": true
+   },
+   "@Capabilities.KeyAsSegmentSupported": true,
+   "@Capabilities.AsynchronousRequestsSupported": true
+  },
+  "HANDLINGUNIT_0001.HandlingUnit": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "HandlingUnitExternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Handling Unit",
+     "@Common.QuickInfo": "External Handling Unit Identification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EXIDV"
+    },
+    "Warehouse": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Warehouse Number",
+     "@Common.Heading": "WhN",
+     "@Common.QuickInfo": "Warehouse Number/Warehouse Complex",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGNUM"
+    },
+    "PackagingMaterial": {
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Packaging Material",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VHILM"
+    },
+    "PackagingMaterialType": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Packaging Mat. Type",
+     "@Common.Heading": "PkMtT",
+     "@Common.QuickInfo": "Packaging Material Type",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VHIART"
+    },
+    "Plant": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Plant",
+     "@Common.Heading": "Plnt",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=HUM_WERKS"
+    },
+    "StorageLocation": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Location",
+     "@Common.Heading": "SLoc",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=HUM_LGORT"
+    },
+    "ShippingPoint": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Shipping Point",
+     "@Common.Heading": "ShPt",
+     "@Common.QuickInfo": "Shipping Point / Receiving Point",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VSTEL"
+    },
+    "ParentHandlingUnitNumber": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Handling Unit",
+     "@Common.QuickInfo": "External Handling Unit Identification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EXIDV"
+    },
+    "HighestLevelHandlingUnitNumber": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Handling Unit",
+     "@Common.QuickInfo": "External Handling Unit Identification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EXIDV"
+    },
+    "GrossWeight": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "WeightUnit"
+     },
+     "@Common.Label": "Total Weight",
+     "@Common.QuickInfo": "Total Weight of Handling Unit",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BRGEW_VEKP"
+    },
+    "NetWeight": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "WeightUnit"
+     },
+     "@Common.Label": "Loading Weight",
+     "@Common.QuickInfo": "Loading Weight of Handling Unit",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=NTGEW_VEKP"
+    },
+    "HandlingUnitMaxWeight": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "WeightUnit"
+     },
+     "@Common.Label": "Allowed Load Weight",
+     "@Common.Heading": "Allowed Loading Weight",
+     "@Common.QuickInfo": "Allowed Loading Weight of a Handling Unit",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=MAGEW_VEKP"
+    },
+    "WeightUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUnit": true,
+     "@Common.Label": "Unit of Weight",
+     "@Common.Heading": "WUn",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=GEWEI"
+    },
+    "HandlingUnitTareWeight": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "HandlingUnitTareWeightUnit"
+     },
+     "@Common.Label": "Tare Weight",
+     "@Common.QuickInfo": "Tare Weight of Handling Unit",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TARAG_VEKP"
+    },
+    "HandlingUnitTareWeightUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUnit": true,
+     "@Common.Label": "Unit of Weight",
+     "@Common.Heading": "WUn",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=GEWEI"
+    },
+    "GrossVolume": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "VolumeUnit"
+     },
+     "@Common.Label": "Total Volume",
+     "@Common.QuickInfo": "Total Volume of Handling Unit",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BTVOL_VEKP"
+    },
+    "HandlingUnitNetVolume": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "VolumeUnit"
+     },
+     "@Common.Label": "Loading Volume",
+     "@Common.QuickInfo": "Loading Volume of Handling Unit",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=NTVOL_VEKP"
+    },
+    "HandlingUnitMaxVolume": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "VolumeUnit"
+     },
+     "@Common.Label": "Allowed Volume",
+     "@Common.QuickInfo": "Allowed Loading Volume for Handling Unit",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=MAVOL_VEKP"
+    },
+    "VolumeUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUnit": true,
+     "@Common.Label": "Volume Unit",
+     "@Common.Heading": "VUn",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VOLEH"
+    },
+    "HandlingUnitTareVolume": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "HandlingUnitTareVolumeUnit"
+     },
+     "@Common.Label": "Tare Volume",
+     "@Common.QuickInfo": "Tare Volume of Handling Unit",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TAVOL_VEKP"
+    },
+    "HandlingUnitTareVolumeUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUnit": true,
+     "@Common.Label": "Volume Unit",
+     "@Common.Heading": "VUn",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VOLEH"
+    },
+    "HandlingUnitLength": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "UnitOfMeasureDimension"
+     },
+     "@Common.Label": "Length",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=LAENG"
+    },
+    "HandlingUnitWidth": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "UnitOfMeasureDimension"
+     },
+     "@Common.Label": "Width",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BREIT"
+    },
+    "HandlingUnitHeight": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "UnitOfMeasureDimension"
+     },
+     "@Common.Label": "Height",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=HOEHE"
+    },
+    "UnitOfMeasureDimension": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUnit": true,
+     "@Common.Label": "Unit of Dimension",
+     "@Common.QuickInfo": "Unit of Dimension for Length/Width/Height",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=MEABM"
+    },
+    "HandlingUnitReferenceDocument": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Computed": true
+    },
+    "HandlingUnitRefDocType": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.Label": "Reference document for handling unit",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Heading": "Ob",
+     "@Common.QuickInfo": "Packing Object",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VPOBJ"
+    },
+    "HandlingUnitHasCrossRefDoc": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Truth Value",
+     "@Common.QuickInfo": "Truth Value: True/False"
+    },
+    "PackingInstruction": {
+     "type": "cds.UUID",
+     "@Common.Label": "Packing object",
+     "@Common.Heading": "Pack.obj.",
+     "@Common.QuickInfo": "Unique internal packing object number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PL_PACKNR"
+    },
+    "HandlingUnitSecondExternalId": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.Label": "Packing Instruction",
+     "@Common.IsUpperCase": true,
+     "@Common.Heading": "HU identification 2",
+     "@Common.QuickInfo": "Handling Unit's 2nd External Identification"
+    },
+    "CreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Created By",
+     "@Common.QuickInfo": "Name of Person Responsible for Creating the Object"
+    },
+    "CreationDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Short Time Stamp",
+     "@Common.Heading": "Short Form of Time Stamp",
+     "@Common.QuickInfo": "UTC Time Stamp in Short Form (YYYYMMDDhhmmss)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TZNTSTMPS"
+    },
+    "LastChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Common.Label": "Date and time of creation",
+     "@Core.Computed": true
+    },
+    "LastChangeDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Short Time Stamp",
+     "@Common.Heading": "Short Form of Time Stamp",
+     "@Common.QuickInfo": "UTC Time Stamp in Short Form (YYYYMMDDhhmmss)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TZNTSTMPS"
+    },
+    "StorageType": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.Label": "Date and time of last change",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Heading": "Ty.",
+     "@Common.QuickInfo": "Storage Type",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGTYP"
+    },
+    "StorageSection": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Section",
+     "@Common.Heading": "Sec.",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGBER"
+    },
+    "StorageBin": {
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Bin",
+     "@Common.Heading": "Bin",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGPLA"
+    },
+    "EWMResource": {
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Resource",
+     "@Common.QuickInfo": "Resource (Means of Transportation or User)"
+    },
+    "EWMConsolidationGroup": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.Label": "Consolidation Group",
+     "@Common.Heading": "CnsGrp",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDE_DSTGRP"
+    },
+    "HandlingUnitIsClosed": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Closed Pack Material",
+     "@Common.Heading": "C",
+     "@Common.QuickInfo": "Closed Packaging Material",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDE_CLOSED_PM"
+    },
+    "EWMHandlingUnitIsPlanned": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "HU Planned/Notified",
+     "@Common.Heading": "Handling Unit Is Planned or Notified",
+     "@Common.QuickInfo": "Handling Unit Is Planned or Notified"
+    },
+    "EWMHandlingUnitIsInStock": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Is HU in Stock",
+     "@Common.Heading": "Is Handling Unit in Stock",
+     "@Common.QuickInfo": "Handling Unit Is in Stock"
+    },
+    "EWMHandlingUnitIsLoaded": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Is HU Loaded",
+     "@Common.Heading": "Is Handling Unit Loaded",
+     "@Common.QuickInfo": "Handling Unit Is Loaded"
+    },
+    "EWMHUContentChangeIsBlocked": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Content Chg. Blocked",
+     "@Common.Heading": "Is Content Change Blocked",
+     "@Common.QuickInfo": "Handling Unit Content Change Is Blocked"
+    },
+    "EWMHUMovementChangeIsBlocked": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Is Movement Blocked",
+     "@Common.QuickInfo": "Handling Unit Movement Is Blocked"
+    },
+    "EWMHUAttributeChangeIsBlocked": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Attr. Change Blocked",
+     "@Common.Heading": "Is Attribute Change Blocked",
+     "@Common.QuickInfo": "Handling Unit Attribute Change Is Blocked"
+    },
+    "EWMHUPostingChangeIsBlocked": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Posting Change Block",
+     "@Common.Heading": "Is Handling Unit Blocked for Posting Change",
+     "@Common.QuickInfo": "Handling Unit Is Blocked for Posting Change"
+    },
+    "EWMHUIsBlockedByCustoms": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Customs Block",
+     "@Common.Heading": "Is Handling Unit Blocked by Customs",
+     "@Common.QuickInfo": "Handling Unit Is Blocked by Customs"
+    },
+    "SAP__Messages": {
+     "items": {
+      "type": "HANDLINGUNIT_0001.SAP__Message",
+      "notNull": true
+     }
+    },
+    "_HandlingUnitAlternativeID": {
+     "type": "cds.Composition",
+     "target": "HANDLINGUNIT_0001.HandlingUnitAlternativeID",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": [],
+     "@Common.Composition": true
+    },
+    "_HandlingUnitItem": {
+     "type": "cds.Composition",
+     "target": "HANDLINGUNIT_0001.HandlingUnitItem",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": [],
+     "@Common.Composition": true
+    },
+    "_HandlingUnitReferenceDoc": {
+     "type": "cds.Composition",
+     "target": "HANDLINGUNIT_0001.HandlingUnitReferenceDocument",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": [],
+     "@Common.Composition": true
+    }
+   },
+   "actions": {
+    "PostDiscreteMfgGoodsReceipt": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      }
+     }
+    },
+    "MoveHandlingUnits": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      },
+      "HandlingUnitExternalID": {
+       "type": "cds.String",
+       "length": 20,
+       "notNull": true,
+       "@Common.FieldControl": {
+        "#": "Mandatory"
+       },
+       "@Common.IsUpperCase": true,
+       "@Common.Label": "Handling Unit",
+       "@Common.QuickInfo": "External Handling Unit Identification",
+       "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EXIDV"
+      },
+      "HandlingUnitGoodsMovementEvent": {
+       "type": "cds.String",
+       "length": 4,
+       "notNull": true,
+       "@Common.FieldControl": {
+        "#": "Mandatory"
+       },
+       "@Common.IsUpperCase": true,
+       "@Common.Label": "Process",
+       "@Common.QuickInfo": "Process That Uniquely Identifies an HU Goods Movement",
+       "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=HUWBEVENT"
+      },
+      "ReceivingPlant": {
+       "type": "cds.String",
+       "length": 4,
+       "notNull": true,
+       "@Common.FieldControl": {
+        "#": "Mandatory"
+       },
+       "@Common.IsUpperCase": true,
+       "@Common.Label": "Receiving plant",
+       "@Common.Heading": "Plant",
+       "@Common.QuickInfo": "Receiving plant/issuing plant",
+       "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=UMWRK"
+      },
+      "ReceivingStorageLocation": {
+       "type": "cds.String",
+       "length": 4,
+       "notNull": true,
+       "@Common.FieldControl": {
+        "#": "Mandatory"
+       },
+       "@Common.IsUpperCase": true,
+       "@Common.Label": "Receiving stor. loc.",
+       "@Common.Heading": "Rec.",
+       "@Common.QuickInfo": "Receiving/issuing storage location",
+       "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=UMLGO"
+      },
+      "ReceivingStorageBin": {
+       "type": "cds.String",
+       "length": 18,
+       "notNull": true,
+       "@Common.IsUpperCase": true,
+       "default": {
+        "val": null
+       },
+       "@Common.Label": "Storage Bin",
+       "@Common.Heading": "Bin",
+       "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGPLA"
+      }
+     },
+     "returns": {
+      "type": "HANDLINGUNIT_0001.HandlingUnitMoveResult_Type",
+      "notNull": true
+     }
+    },
+    "CreateSituation": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      },
+      "SensorMeasuredQuantity": {
+       "type": "cds.Decimal",
+       "precision": 15,
+       "scale": 3,
+       "notNull": true,
+       "@Common.FieldControl": {
+        "#": "Mandatory"
+       },
+       "@Measures.Unit": {
+        "=": "UnitOfMeasureSAPCode"
+       },
+       "@Common.IsUpperCase": true,
+       "@Common.Label": "Sensor Value"
+      },
+      "SensorThresholdQuantity": {
+       "type": "cds.Decimal",
+       "precision": 15,
+       "scale": 3,
+       "notNull": true,
+       "@Common.FieldControl": {
+        "#": "Mandatory"
+       },
+       "@Measures.Unit": {
+        "=": "UnitOfMeasureSAPCode"
+       },
+       "@Common.IsUpperCase": true,
+       "@Common.Label": "Sensor Value"
+      },
+      "UnitOfMeasureSAPCode": {
+       "type": "cds.String",
+       "length": 3,
+       "notNull": true,
+       "@Common.IsUpperCase": true,
+       "default": {
+        "val": null
+       },
+       "@Common.Label": "Sensor Unit",
+       "@Common.QuickInfo": "Unit of sensor value"
+      },
+      "UnitOfMeasureISOCode": {
+       "type": "cds.String",
+       "length": 3,
+       "notNull": true,
+       "@Common.IsUpperCase": true,
+       "default": {
+        "val": null
+       },
+       "@Common.Label": "ISO Code",
+       "@Common.Heading": "ISO",
+       "@Common.QuickInfo": "ISO Code for Unit of Measurement",
+       "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ISOCD_UNIT"
+      },
+      "Longitude": {
+       "type": "cds.Decimal",
+       "precision": 15,
+       "scale": 12,
+       "notNull": true,
+       "@Common.IsUpperCase": true,
+       "default": {
+        "val": null
+       },
+       "@Common.Label": "Longitude",
+       "@Common.Heading": "Geocoordinates: Longitude",
+       "@Common.QuickInfo": "EPM: Longitude"
+      },
+      "Latitude": {
+       "type": "cds.Decimal",
+       "precision": 15,
+       "scale": 12,
+       "notNull": true,
+       "@Common.IsUpperCase": true,
+       "default": {
+        "val": null
+       },
+       "@Common.Label": "Latitude",
+       "@Common.Heading": "Geocoordinates: Latiude",
+       "@Common.QuickInfo": "EPM: Latitude"
+      }
+     }
+    },
+    "ReverseHandlingUnitLoading": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      }
+     }
+    },
+    "RepackHandlingUnitHeader": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      },
+      "ParentHandlingUnitNumber": {
+       "type": "cds.String",
+       "length": 20,
+       "notNull": true,
+       "@Common.FieldControl": {
+        "#": "Mandatory"
+       },
+       "@Common.IsUpperCase": true,
+       "@Common.Label": "Handling Unit",
+       "@Common.QuickInfo": "External Handling Unit Identification",
+       "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EXIDV"
+      },
+      "EWMWorkCenter": {
+       "type": "cds.String",
+       "length": 4,
+       "notNull": true,
+       "@Common.IsUpperCase": true,
+       "default": {
+        "val": null
+       },
+       "@Common.Label": "Work Center",
+       "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDE_WORKSTATION"
+      }
+     }
+    },
+    "PostGoodsReceipt": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      }
+     }
+    },
+    "PackDiscreteMfgAutomatically": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "items": {
+        "type": "$self",
+        "notNull": true
+       }
+      },
+      "ProductionOrder": {
+       "type": "cds.String",
+       "length": 12,
+       "notNull": true,
+       "@Common.FieldControl": {
+        "#": "Mandatory"
+       },
+       "@Common.IsUpperCase": true,
+       "@Common.Label": "Order",
+       "@Common.QuickInfo": "Order Number",
+       "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUFNR"
+      },
+      "Quantity": {
+       "type": "cds.Decimal",
+       "precision": 15,
+       "scale": 3,
+       "notNull": true,
+       "@Measures.Unit": {
+        "=": "UnitOfMeasure"
+       },
+       "@Common.IsUpperCase": true,
+       "default": {
+        "val": null
+       },
+       "@Common.Label": "Packed Quantity",
+       "@Common.QuickInfo": "Base Quantity Packed in the Handling Unit Item"
+      },
+      "UnitOfMeasure": {
+       "type": "cds.String",
+       "length": 3,
+       "notNull": true,
+       "default": {
+        "val": null
+       },
+       "@Common.Label": "Handling unit UoM",
+       "@Common.Heading": "UoM",
+       "@Common.QuickInfo": "Base Unit of Measure of the Quantity to be Packed (VEMNG)"
+      },
+      "StorageLocation": {
+       "type": "cds.String",
+       "length": 4,
+       "notNull": true,
+       "@Common.IsUpperCase": true,
+       "default": {
+        "val": null
+       },
+       "@Common.Label": "Storage Location",
+       "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=LGORT_D"
+      },
+      "Batch": {
+       "type": "cds.String",
+       "length": 10,
+       "notNull": true,
+       "@Common.IsUpperCase": true,
+       "default": {
+        "val": null
+       },
+       "@Common.Label": "Batch",
+       "@Common.QuickInfo": "Batch Number",
+       "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=CHARG_D"
+      },
+      "PackingInstructionNumber": {
+       "type": "cds.String",
+       "length": 20,
+       "notNull": true,
+       "@Common.IsUpperCase": true,
+       "default": {
+        "val": null
+       },
+       "@Common.Label": "Packing object",
+       "@Common.Heading": "Pack.obj.",
+       "@Common.QuickInfo": "Identification number of packing object",
+       "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PL_POBJID"
+      }
+     },
+     "returns": {
+      "items": {
+       "type": "HANDLINGUNIT_0001.HandlingUnit",
+       "notNull": true
+      }
+     }
+    },
+    "LoadHandlingUnit": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      }
+     }
+    }
+   },
+   "@Common.Label": "Handling Unit",
+   "@Common.Messages": {
+    "=": "SAP__Messages"
+   },
+   "@Capabilities.NavigationRestrictions.RestrictedProperties": [
+    {
+     "NavigationProperty": {
+      "=": "_HandlingUnitItem"
+     },
+     "InsertRestrictions": {
+      "Insertable": true
+     }
+    }
+   ],
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_HandlingUnitAlternativeID",
+    "_HandlingUnitItem",
+    "_HandlingUnitReferenceDoc"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true,
+   "@Core.OptimisticConcurrency": [
+    "LastChangeDateTime"
+   ],
+   "@Capabilities.FilterRestrictions.FilterExpressionRestrictions": [
+    {
+     "Property": {
+      "=": "GrossWeight"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "NetWeight"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "HandlingUnitMaxWeight"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "HandlingUnitTareWeight"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "GrossVolume"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "HandlingUnitNetVolume"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "HandlingUnitMaxVolume"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "HandlingUnitTareVolume"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "HandlingUnitLength"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "HandlingUnitWidth"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "HandlingUnitHeight"
+     },
+     "AllowedExpressions": "MultiValue"
+    }
+   ]
+  },
+  "HANDLINGUNIT_0001.HandlingUnitAlternativeID": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "HandlingUnitExternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Handling Unit",
+     "@Common.QuickInfo": "External Handling Unit Identification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EXIDV"
+    },
+    "Warehouse": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Warehouse Number",
+     "@Common.Heading": "WhN",
+     "@Common.QuickInfo": "Warehouse Number/Warehouse Complex",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGNUM"
+    },
+    "EWMHndlgUnitAltvIDType": {
+     "key": true,
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Identification Type",
+     "@Common.Heading": "IDTpe",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDE_HUIDART"
+    },
+    "EWMHndlgUnitAltvID": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Alternative HU ID",
+     "@Common.Heading": "Alternative Handling Unit Identification",
+     "@Common.QuickInfo": "Alternative Handling Unit Identification"
+    },
+    "SAP__Messages": {
+     "items": {
+      "type": "HANDLINGUNIT_0001.SAP__Message",
+      "notNull": true
+     }
+    },
+    "_HandlingUnit": {
+     "type": "cds.Association",
+     "target": "HANDLINGUNIT_0001.HandlingUnit",
+     "cardinality": {
+      "max": 1
+     },
+     "keys": []
+    }
+   },
+   "@Common.Label": "Handling Unit Alternative Identification",
+   "@Common.Messages": {
+    "=": "SAP__Messages"
+   },
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_HandlingUnit"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true,
+   "@Core.OptimisticConcurrency": [
+    "_HandlingUnit/LastChangeDateTime"
+   ]
+  },
+  "HANDLINGUNIT_0001.HandlingUnitItem": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "HandlingUnitExternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Handling Unit",
+     "@Common.QuickInfo": "External Handling Unit Identification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EXIDV"
+    },
+    "Warehouse": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Warehouse Number",
+     "@Common.Heading": "WhN",
+     "@Common.QuickInfo": "Warehouse Number/Warehouse Complex",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGNUM"
+    },
+    "StockItemUUID": {
+     "key": true,
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "GUID Stock",
+     "@Common.QuickInfo": "GUID Stock Item"
+    },
+    "HandlingUnitItem": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "HU item",
+     "@Common.Heading": "Item",
+     "@Common.QuickInfo": "Handling Unit Item"
+    },
+    "HandlingUnitTypeOfContent": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item type",
+     "@Common.Heading": "I",
+     "@Common.QuickInfo": "Type of Handling-unit Item Content",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VELIN"
+    },
+    "HandlingUnitNestedExternalID": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Handling Unit",
+     "@Common.QuickInfo": "External Handling Unit Identification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EXIDV"
+    },
+    "HandlingUnitReferenceDocument": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Delivery",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VBELN_VL"
+    },
+    "HandlingUnitRefDocumentItem": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true
+    },
+    "Material": {
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Material",
+     "@Common.QuickInfo": "Material Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=MATNR"
+    },
+    "Batch": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Batch",
+     "@Common.QuickInfo": "Batch Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=CHARG_D"
+    },
+    "Plant": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Plant",
+     "@Common.Heading": "Plnt",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=WERKS_D"
+    },
+    "StorageLocation": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Location",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=LGORT_D"
+    },
+    "HandlingUnitQuantity": {
+     "type": "cds.Decimal",
+     "precision": 15,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "HandlingUnitQuantityUnit"
+     },
+     "@Common.Label": "Packed Quantity",
+     "@Common.QuickInfo": "Base Quantity Packed in the Handling Unit Item"
+    },
+    "HandlingUnitQuantityUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUnit": true,
+     "@Common.Label": "Handling unit UoM",
+     "@Common.Heading": "UoM",
+     "@Common.QuickInfo": "Base Unit of Measure of the Quantity to be Packed (VEMNG)"
+    },
+    "HandlingUnitAltUnitOfMeasure": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUnit": true,
+     "@Common.Label": "Unit of measure",
+     "@Common.Heading": "UoM",
+     "@Common.QuickInfo": "Alternative unit of measure for stock unit of measure",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VV_ALTME"
+    },
+    "HandlingUnitNrOfAuxPackgMat": {
+     "type": "cds.Integer",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "No. aux.packg. matls",
+     "@Common.Heading": "No.AuxPckM",
+     "@Common.QuickInfo": "Number of Auxiliary Packaging Materials in the HU Item"
+    },
+    "HandlingUnitNumberOfSerialNumb": {
+     "type": "cds.Integer",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "No.serial numbers",
+     "@Common.Heading": "NoSNo.",
+     "@Common.QuickInfo": "Number of serial numbers",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ANZSN"
+    },
+    "SerialNumberProfile": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Serial No. Profile",
+     "@Common.Heading": "Profl.",
+     "@Common.QuickInfo": "Serial Number Profile",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SERAIL"
+    },
+    "SAP__Messages": {
+     "items": {
+      "type": "HANDLINGUNIT_0001.SAP__Message",
+      "notNull": true
+     }
+    },
+    "_HandlingUnit": {
+     "type": "cds.Association",
+     "target": "HANDLINGUNIT_0001.HandlingUnit",
+     "cardinality": {
+      "max": 1
+     },
+     "keys": []
+    },
+    "_HandlingUnitItemSerialNumber": {
+     "type": "cds.Composition",
+     "target": "HANDLINGUNIT_0001.HandlingUnitSerialNumber",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": [],
+     "@Common.Composition": true
+    }
+   },
+   "actions": {
+    "RepackHandlingUnitItem": {
+     "kind": "action",
+     "params": {
+      "_it": {
+       "type": "$self",
+       "notNull": true
+      },
+      "ParentHandlingUnitNumber": {
+       "type": "cds.String",
+       "length": 20,
+       "notNull": true,
+       "@Common.FieldControl": {
+        "#": "Mandatory"
+       },
+       "@Common.IsUpperCase": true,
+       "@Common.Label": "Handling Unit",
+       "@Common.QuickInfo": "External Handling Unit Identification",
+       "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EXIDV"
+      },
+      "HandlingUnitQuantity": {
+       "type": "cds.Decimal",
+       "precision": 15,
+       "scale": 3,
+       "notNull": true,
+       "@Measures.Unit": {
+        "=": "HandlingUnitQuantityUnit"
+       },
+       "@Common.IsUpperCase": true,
+       "default": {
+        "val": null
+       },
+       "@Common.Label": "Packed Quantity",
+       "@Common.QuickInfo": "Base Quantity Packed in the Handling Unit Item"
+      },
+      "HandlingUnitQuantityUnit": {
+       "type": "cds.String",
+       "length": 3,
+       "notNull": true,
+       "default": {
+        "val": null
+       },
+       "@Common.Label": "Handling unit UoM",
+       "@Common.Heading": "UoM",
+       "@Common.QuickInfo": "Base Unit of Measure of the Quantity to be Packed (VEMNG)"
+      },
+      "UnitOfMeasureSAPCode": {
+       "type": "cds.String",
+       "length": 3,
+       "notNull": true,
+       "default": {
+        "val": null
+       },
+       "@Common.Label": "Internal SAP Code",
+       "@Common.QuickInfo": "Unit of Measurement, Internal SAP Code (No Conversion)"
+      },
+      "UnitOfMeasureISOCode": {
+       "type": "cds.String",
+       "length": 3,
+       "notNull": true,
+       "@Common.IsUpperCase": true,
+       "default": {
+        "val": null
+       },
+       "@Common.Label": "ISO Code",
+       "@Common.Heading": "ISO",
+       "@Common.QuickInfo": "ISO Code for Unit of Measurement",
+       "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ISOCD_UNIT"
+      },
+      "EWMWorkCenter": {
+       "type": "cds.String",
+       "length": 4,
+       "notNull": true,
+       "@Common.IsUpperCase": true,
+       "default": {
+        "val": null
+       },
+       "@Common.Label": "Work Center",
+       "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FDE_WORKSTATION"
+      },
+      "_SerialNumber": {
+       "items": {
+        "type": "HANDLINGUNIT_0001.D_HNDLGUNITITMREPACKSRLNMBRP",
+        "notNull": true
+       }
+      }
+     },
+     "returns": {
+      "type": "HANDLINGUNIT_0001.HandlingUnitRepackItemResult_Type",
+      "notNull": true
+     }
+    }
+   },
+   "@Common.Label": "Handling Unit Item",
+   "@Common.Messages": {
+    "=": "SAP__Messages"
+   },
+   "@Capabilities.NavigationRestrictions.RestrictedProperties": [
+    {
+     "NavigationProperty": {
+      "=": "_HandlingUnitItemSerialNumber"
+     },
+     "InsertRestrictions": {
+      "Insertable": true
+     }
+    }
+   ],
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_HandlingUnit",
+    "_HandlingUnitItemSerialNumber"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true,
+   "@Core.OptimisticConcurrency": [
+    "_HandlingUnit/LastChangeDateTime"
+   ],
+   "@Capabilities.FilterRestrictions.FilterExpressionRestrictions": [
+    {
+     "Property": {
+      "=": "HandlingUnitQuantity"
+     },
+     "AllowedExpressions": "MultiValue"
+    }
+   ]
+  },
+  "HANDLINGUNIT_0001.HandlingUnitReferenceDocument": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "Warehouse": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Warehouse Number",
+     "@Common.Heading": "WhN",
+     "@Common.QuickInfo": "Warehouse Number/Warehouse Complex",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGNUM"
+    },
+    "HandlingUnitExternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Handling Unit",
+     "@Common.QuickInfo": "External Handling Unit Identification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EXIDV"
+    },
+    "HandlingUnitReferenceDocument": {
+     "key": true,
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Computed": true
+    },
+    "_HandlingUnit": {
+     "type": "cds.Association",
+     "target": "HANDLINGUNIT_0001.HandlingUnit",
+     "cardinality": {
+      "max": 1
+     },
+     "keys": []
+    }
+   },
+   "@Common.Label": "Handling Unit Reference Document",
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_HandlingUnit"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true
+  },
+  "HANDLINGUNIT_0001.HandlingUnitSerialNumber": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "HandlingUnitItem": {
+     "key": true,
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "HU item",
+     "@Common.Heading": "Item",
+     "@Common.QuickInfo": "Handling Unit Item"
+    },
+    "HandlingUnitExternalID": {
+     "key": true,
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Handling Unit",
+     "@Common.QuickInfo": "External Handling Unit Identification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EXIDV"
+    },
+    "Warehouse": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Warehouse Number",
+     "@Common.Heading": "WhN",
+     "@Common.QuickInfo": "Warehouse Number/Warehouse Complex",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCWM%2FLGNUM"
+    },
+    "StockItemUUID": {
+     "key": true,
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "GUID Stock",
+     "@Common.QuickInfo": "GUID Stock Item"
+    },
+    "SerialNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Serial Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=GERNR"
+    },
+    "Equipment": {
+     "type": "cds.String",
+     "length": 18,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Equipment",
+     "@Common.QuickInfo": "Equipment Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EQUNR"
+    },
+    "_HandlingUnit": {
+     "type": "cds.Association",
+     "target": "HANDLINGUNIT_0001.HandlingUnit",
+     "cardinality": {
+      "max": 1
+     },
+     "keys": []
+    },
+    "_HandlingUnitItem": {
+     "type": "cds.Association",
+     "target": "HANDLINGUNIT_0001.HandlingUnitItem",
+     "cardinality": {
+      "max": 1
+     },
+     "keys": []
+    }
+   },
+   "@Common.Label": "Serial Number of Handling Unit Item",
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_HandlingUnit",
+    "_HandlingUnitItem"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true,
+   "@Core.OptimisticConcurrency": [
+    "_HandlingUnit/LastChangeDateTime"
+   ]
+  }
+ }
+}

@@ -1,0 +1,23 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<Dialog resizable="true" showHeader="true" title="Dátum dodania">			
+			<VBox class="sapUiSmallMargin">
+				<DatePicker id="idInputSODeliveryDate" width="100%" editable="true"
+					placeholder="Dátum dodania"
+					displayFormat="dd.MM.yyyy"
+					value="{ 
+						path: 'popover>/orderData/EdatuTs', 
+						type: 'sap.ui.model.type.Date',
+						formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' },
+						mode: 'OneWay' 
+						}"
+				/>	
+			</VBox>
+		<buttons>
+			<Button text="OK" type="Accept" press=".onSODeliveryDateConfirm" />
+			<Button text="Zrušiť" type="Reject" press=".onSODeliveryDateClose" />
+		</buttons>
+	</Dialog>
+
+</core:FragmentDefinition>

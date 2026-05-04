@@ -1,0 +1,42 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<Dialog resizable="true" showHeader="true" title="Konvertovať plánovanú zákazku">			
+			<VBox class="sapUiSmallMargin">		
+				<Label text="Celkové množstvo"></Label>		
+				<Input  
+					value="{popover>/conversion/TotalQuantity}"	
+					textAlign="Right"
+					editable="false"
+					description="{popover>/conversion/Amein}"					
+				/>	
+				<Label text="Cieľové množstvo"></Label>		
+				<Input  
+					value="{popover>/conversion/TargetQuantity}"	
+					textAlign="Right"
+					editable="true"
+					description="{popover>/conversion/Amein}"
+					valueState="{=Number(${popover>/conversion/TargetQuantity}) &lt; 0 ? 'Error':'None'}"
+				/>	
+				<Label text="Otvorené množstvo"></Label>		
+				<Input  
+					value="{= (Number(${popover>/conversion/TotalQuantity}) - Number(${popover>/conversion/TargetQuantity})).toFixed(3) }"	
+					textAlign="Right"
+					editable="false"
+					description="{popover>/conversion/Amein}"					
+				/>	
+				<Label text="Pracovný postup"></Label>		
+				<Select items="{popover>/conversion/TaskList}" selectedKey="{popover>/conversion/SelectedTaskKey}" forceSelection="false">
+					<items>
+						<core:Item key="{popover>Key}" text="{popover>Plnty} / {popover>Plnnr} / {popover>Plnal} - {popover>Ktext}"></core:Item>
+					</items>
+				</Select>
+
+			</VBox>
+		<buttons>
+			<Button text="OK" type="Accept" icon="sap-icon://accept"  press=".onPlordConversionConfirm" />
+			<Button text="Zrušiť" type="Reject" icon="sap-icon://decline" press=".onPlordConversionClose" />
+		</buttons>
+	</Dialog>
+
+</core:FragmentDefinition>

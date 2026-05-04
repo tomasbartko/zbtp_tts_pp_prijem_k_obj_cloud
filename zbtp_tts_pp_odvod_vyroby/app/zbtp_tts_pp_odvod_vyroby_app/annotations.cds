@@ -1,2 +1,2 @@
-using FunctionService  from '../../srv/core/services/FunctionsService';
-using ActionService from '../../srv/core/services/ActionsService';
+using FunctionService  from '../../srv/FunctionsService';
+using ActionService from '../../srv/ActionsService';

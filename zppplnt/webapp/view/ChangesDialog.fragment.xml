@@ -1,0 +1,39 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<Dialog resizable="true" contentWidth="60%" showHeader="true" title="Hlásenia">
+		<Table items="{ChangesModel>/changes}">
+			<items>
+				<ColumnListItem type="Active">
+					<cells>
+						<Text text="{ChangesModel>Aufnr}{ChangesModel>Plnum}" />
+						<Text text="{ChangesModel>Field}" />
+						<Text text="{ChangesModel>Value}" />
+					</cells>
+				</ColumnListItem>
+			</items>
+			<columns>
+				<Column>
+					<header>
+						<Label text="Zákazka"/> 
+					</header>
+				</Column>
+				<Column>
+					<header>
+						<Label text="Pole"/> 
+					</header>
+				</Column>
+				<Column >
+					<header>
+						<Label text="Hodnota"/> 
+					</header>
+				</Column>								
+			</columns>
+		</Table>
+	
+		<buttons>
+			<Button text="Zavrieť" press=".onClose" />
+		</buttons>
+	</Dialog>
+
+</core:FragmentDefinition>

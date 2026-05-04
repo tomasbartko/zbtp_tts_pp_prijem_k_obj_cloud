@@ -1,0 +1,64 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core">
+  <Dialog
+    id="tubeShellDialog"
+    title="{i18n>t_dialog_title} {masterModel>/ProductionOrder/ManufacturingOrder}"
+    draggable="true"
+    resizable="true"
+    contentWidth="100%"
+    contentHeight="60%"
+    afterClose=".onCloseTubeShellDialog">
+
+    <ScrollContainer
+      horizontal="true"
+      vertical="true"
+      height="100%"
+      width="100%">
+
+      <Table
+        items="{tubeShellModel>/TubeShells}"
+        mode="SingleSelectMaster"
+        selectionChange=".onSelect"
+        width="auto">
+
+        <columns>
+          <Column><Text text="{i18n>t_col_material_roller}"/></Column>
+          <Column><Text text="{i18n>t_col_order}"/></Column>
+          <Column><Text text="{i18n>t_col_customer_order}"/></Column>
+          <Column><Text text="{i18n>t_col_sales_doc_item}"/></Column>
+          <Column><Text text="{i18n>t_col_batch}"/></Column>
+          <Column><Text text="{i18n>t_col_storage_location}"/></Column>
+          <Column><Text text="{i18n>t_col_special_stock}"/></Column>
+          <Column><Text text="{i18n>t_col_type}"/></Column>
+          <Column><Text text="{i18n>t_col_plant_storage}"/></Column>
+          <Column><Text text="{i18n>t_col_material_short_text}"/></Column>
+          <Column><Text text="{i18n>t_col_weight}"/></Column>
+          <Column><Text text="{i18n>t_col_unit}"/></Column>
+
+        </columns>
+
+        <items>
+          <ColumnListItem highlight="{tubeShellModel>Highlight}">
+            <cells>
+              <Text text="{tubeShellModel>Material}"/>
+              <Text text=""/>
+              <Text text="{tubeShellModel>SDDocument}"/>
+              <Text text="{tubeShellModel>SDDocumentItem}"/>
+              <Text text="{tubeShellModel>Batch}"/>
+              <Text text="{tubeShellModel>StorageLocation}"/>
+              <Text text=""/>
+              <Text text="{tubeShellModel>EWMStorageType}"/>
+              <Text text="{tubeShellModel>EWMStorageBin}"/>
+              <Text text="{tubeShellModel>ProductDescription}"/>
+              <Text text="{tubeShellModel>MatlWrhsStkQtyInMatlBaseUnit}"/>
+              <Text text="{tubeShellModel>MaterialBaseUnit}"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </ScrollContainer>
+  
+    <endButton>
+      <Button text="{i18n>t_btn_close}" press=".onClose"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

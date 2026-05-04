@@ -1,0 +1,45 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<Dialog resizable="true" contentWidth="60%" showHeader="true" title="Hlásenia">
+		<Table growing="false" id="idMessageDialog" sticky="ColumnHeaders" items="{MessageModel>/messages}">
+
+			<items>
+				<ColumnListItem type="Active" id="messageDialogItem">
+					<cells>
+						<ObjectStatus icon="{path: 'MessageModel>Msgty', formatter: '.formatter.formatMessageIcon'}" state="{path: 'MessageModel>Msgty', formatter: '.formatter.formatMessageStatus'}"/>
+						<Text text="{MessageModel>Msgid}" />
+						<Text text="{MessageModel>Msgno}" />
+						<Text text="{MessageModel>MsgText}" />
+					</cells>
+				</ColumnListItem>
+			</items>
+			<columns>
+				<Column width="2em">
+					<header>
+					<!--	<Label text=""/> -->
+					</header>
+				</Column>
+				<Column width="4em">
+					<header>
+					<!--	<Label text=""/> -->
+					</header>
+				</Column>
+				<Column width="3em">
+					<header>
+					<!--	<Label text=""/> -->
+					</header>
+				</Column>								
+				<Column>
+					<header>
+					<!--	<Label text="Zpráva"/>  -->
+					</header>
+				</Column>
+			</columns>
+		</Table>
+		<buttons>
+			<Button text="Zavrieť" press=".onClose" />
+		</buttons>
+	</Dialog>
+
+</core:FragmentDefinition>

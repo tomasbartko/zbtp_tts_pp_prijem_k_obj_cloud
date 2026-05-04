@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "command": "cds watch",
+      "command": "cds watch --port 4007",
       "name": "Debbug",
       "request": "launch",
       "type": "node-terminal",

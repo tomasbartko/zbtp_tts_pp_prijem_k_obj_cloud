@@ -1,0 +1,152 @@
+
+###function 4000188 4000190
+###test
+GET http://localhost:4006/odata/v4/function/test
+
+###function
+###test
+POST http://localhost:4006/odata/v4/action/changeHUonRollMet
+Content-Type: application/json
+
+
+###test
+POST http://localhost:4006/odata/v4/action/printService
+Content-Type: application/json
+
+{
+  "HUs" : [ "1000005220"]
+}
+
+####
+POST http://localhost:4004/odata/v4/action/moveMaterialBatch
+Content-Type: application/json
+Accept-Language: sk
+
+
+
+
+###function
+###test 2000002
+POST http://localhost:4004/odata/v4/action/createProdOrderConfirm
+Content-Type: application/json
+
+{
+  "CutID": "0000000045"
+}
+
+###test dateFrom='2025-08-01T00:00:00.000Z',dateTo:'2025-08-02T00:00:00.000Z'
+GET http://localhost:4004/odata/v4/function/getAllCutLogs(dateFrom='2025-08-01T00:00:00',dateTo='2025-08-02T22:00:00')
+###
+GET http://localhost:4004/odata/v4/function/getHandlingUnitsForProductionOrder()
+###test
+POST http://localhost:4004/odata/v4/action/createHandlingUnitForProdOrder
+Content-Type: application/json
+
+{ 
+  "Head" :
+    {
+      "HandlingUnitExternalID" : "",
+      "Warehouse": "",
+      "PackagingMaterial": "",
+      "StorageBin": "",
+      "ManufacturingOrder": "1000081",
+      "Material": "A400027665",
+      "SalesOrder": "15",
+      "SalesOrderItem": "10",
+      "Capacity": "4"
+    }
+}
+
+###test
+POST http://localhost:4009/odata/v4/action/test
+Content-Type: application/json
+
+{
+    "ManufacturingOrder": "1000081",
+    "Material": "A400027665",
+    "HandlingUnitExternalID": "300000208"
+}
+
+
+###test
+GET http://localhost:4003/odata/v4/function/getMaterialStock
+Content-Type: application/json
+
+{
+  "Material": "600000010"
+}
+
+
+###getHandlingUnit
+GET http://localhost:4004/odata/v4/function/getHandlingUnitsForProductionOrder(ManufacturingOrder='2000167')
+
+###ProductionOrder
+GET http://localhost:4004/odata/v4/function/getProductionOrder(ManufacturingOrder='1000081')
+
+###MaterialStock
+GET http://localhost:4004/odata/v4/function/getMaterialStock(Material='P600000022')
+
+
+###ProdOrderConfirm 
+GET  http://localhost:4004/odata/v4/ProdOrderConfirm
+
+###Batch
+POST  http://localhost:4004/odata/v4/action/createBatchesForMaterials
+Content-Type: application/json
+
+{
+  "materials": ["A400027665"]
+}
+
+###
+POST http://localhost:4004/odata/v4/action/createLog
+Content-Type: application/json
+
+
+
+
+###Action
+###ProdOrderConfirm  CREATE
+POST http://localhost:4003/odata/v4/action/test
+
+###
+POST http://localhost:4004/odata/v4/action/createProdOrderConfirm
+Content-Type: application/json
+
+{
+"items": [
+    {
+      "manufacturingOrder": "100049",
+      "manufacturingOrderOperation": "0010",
+      "entryMaterial": "46",
+      "entryBatch": "0000000033",
+      "finalMaterial": "A400027665",
+      "finalBatch": "0000000158",
+      "Quantity": "5",
+      "confirmationGroup":"",
+      "confirmationCount": "",
+      "error": "",
+      "message":""
+    }
+]
+}
+###Batch CREATE
+POST  http://localhost:4004/odata/v4/createBatchesForMaterials
+Content-Type: application/json
+
+{
+  "Materials": ["123", "A400027665"]
+}
+
+
+###ProdOrderConfirm  CREATE
+POST http://localhost:4004/odata/v4/action/print
+Content-Type: application/json
+
+{
+  "FormName": "123",
+  "TemplateName" :"EWM_HU_LABEL_SK",
+  "DocumentName":"EWM_HU_LABEL_SK",
+  "Qname" :"ZEBRA79_1",
+  "NumberOfCopies": "1"
+}

@@ -1,0 +1,168 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:gnt="sap.gantt"
+    xmlns:gnt-def="sap.gantt.def"
+    xmlns:gnt-pattern="sap.gantt.def.pattern"
+    xmlns:gnt-cal="sap.gantt.def.cal"
+    xmlns:axistime="sap.gantt.axistime"
+    xmlns:config="sap.gantt.config"
+    xmlns:gnt2="sap.gantt.simple"
+    xmlns:table="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    xmlns:cust="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+>
+    <gnt2:GanttChartWithTable
+        id="idGanttPool"
+        ghostAlignment="Start"
+        enableSelectAndDrag="false"
+        nowLineInUTC="false"
+        adhocLineLayer="Top"
+        shapeResize="onDispatchedShapeResize"
+        shapeDrop="onDispatchedShapeDrop"
+        shapeConnect="onDispatchedShapeConnect"
+        shapeContextMenu="onDispatchedShapeContextMenu"
+        shapePress="onDispatchedShapePress"
+        shapeDoubleClick="onDispatchedShapeDoubleClick" 
+        height="99%"
+    >
+        <gnt2:table>
+            <table:Table id="idGraphOrderPoolTable" 
+                        cust:persoKey="GraphOrderPoolTable" 
+                        selectionMode="Single" 
+                        visibleRowCountMode="Auto" 
+                        selectionBehavior="RowSelector" 
+                        enableColumnReordering="false" 
+                        rowSelectionChange="onOrderPoolTableSelectionChange"
+                        filter="onOrderPoolTableFilter"
+                        rows="{
+                                path: 'Data>/Orders/NotDispatched',
+                                filters: [ { path : 'Name1', operator : 'NE', value1 : ''} ]
+                            }">
+                <table:extension>
+                    <OverflowToolbar style="Clear">
+                        <Title text="Zákazky (zásoba)" />
+                        <ToolbarSpacer />
+                        <Button icon="sap-icon://action-settings" press=".onGraphOrderPoolTableSettingPressed" visible="true"/>    
+                    </OverflowToolbar>
+                </table:extension>
+
+                <table:rowSettingsTemplate>
+                    <gnt2:GanttRowSettings rowId="{Data>Aufnr}" calendars="{path:'Data>/HolidayCalendar',templateShareable:false}"> 
+                        <gnt2:calendars>
+							<gnt2:BaseCalendar 
+								time="{Data>Date}" endTime="{Data>DateTo}"
+								fill="@sapUiChartPaletteQualitativeHue9"
+                                fillOpacity="0.25"
+							/>
+                        </gnt2:calendars>                     
+
+                    <!--    <gnt2:calendars>
+                            <gnt2:BaseCalendar calendarName="NonWorkingTime" />
+                            <gnt2:BaseCalendar calendarName="DownTime" />
+                        </gnt2:calendars>  -->
+                        <gnt2:shapes1>
+                            <core:Fragment fragmentName="zpp.zppplnt.view.graph.OrderShape" type="XML"/>
+                        </gnt2:shapes1>
+                    </gnt2:GanttRowSettings>
+                </table:rowSettingsTemplate>
+
+                <table:columns>
+                    <table:Column sortProperty="Matnr" filterProperty="Matnr" cust:persoKey="Matnr" >
+                        <Text text="Materiál" />
+                        <table:template>
+                            <Label text="{Data>Matnr}" class="zzFontMini" />
+                        </table:template>
+                    </table:Column>
+                    
+                    <table:Column sortProperty="Aufnr" filterProperty="Aufnr" cust:persoKey="Aufnr">
+                        <Text text="Zákazka" class="zzFontMini" />
+                        <table:template>
+                            <Text text="{Data>Aufnr}" class="zzFontMini" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column sortProperty="Vornr" filterProperty="Vornr" cust:persoKey="Vornr">
+                        <Text text="Operácia" />
+                        <table:template>
+                            <Text text="{Data>Vornr}" class="zzFontMini" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column sortProperty="Arbpl" filterProperty="Arbpl" cust:persoKey="Arbpl">
+                        <Text text="Pracovisko" />
+                        <table:template>
+                            <Text text="{Data>Arbpl}" class="zzFontMini" />
+                        </table:template>
+                    </table:Column>
+                
+                    <table:Column sortProperty="Maktx" filterProperty="Maktx" width="30%" cust:persoKey="Maktx">
+                        <Text text="Materiál" class="zzFontMini"/>
+                        <table:template>
+                            <Text text="{Data>Maktx}" class="zzFontMini" />
+                        </table:template>
+                    </table:Column>   
+
+                    <table:Column sortProperty="Name1" filterProperty="Name1" width="20%" cust:persoKey="Name1">
+                        <Text text="Zákazník" class="zzFontMini" />
+                        <table:template>
+                            <Text text="{Data>Name1}" class="zzFontMini" />
+                        </table:template>
+                    </table:Column>   
+
+                    <table:Column sortProperty="EdatuTs" filterProperty="EdatuTs" cust:persoKey="EdatuTs">
+                        <Text text="Term.exp."  class="zzFontMini"/>
+                        <table:template>
+                            <Text text="{path: 'Data>EdatuTs', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" class="zzFontMini" />
+                        </table:template>
+                    </table:Column>   
+
+                    <table:Column sortProperty="Psmng" filterProperty="Psmng" cust:persoKey="Psmng"> 
+                        <Text text="Množ." class="zzFontMini"/>
+                        <table:template>
+                            
+                            <!--<Text text="{Data>Psmng} {Data>Amein}" class="zzFontMini" /> -->
+                            
+                            <ObjectNumber number="{ path: 'Data>Psmng', type: 'sap.ui.model.type.Float'}" unit="{Data>Amein}" class="zzFontMini" />  
+                        </table:template>
+                    </table:Column>   
+
+                </table:columns>
+            </table:Table>
+        </gnt2:table>
+
+        <gnt2:adhocLines>
+            <gnt:AdhocLine stroke="#FF0000" strokeWidth="2" strokeDasharray="5, 1" timeStamp="{TimeProfile>/Pladatv}" />
+            <gnt:AdhocLine stroke="#FF0000" strokeWidth="2" strokeDasharray="5, 1" timeStamp="{TimeProfile>/Pladatb}" />     
+        </gnt2:adhocLines>
+
+<!--
+        <gnt2:axisTimeStrategy>
+
+            <axistime:ProportionZoomStrategy>
+                <axistime:totalHorizon>
+                    <config:TimeHorizon startTime="{TimeProfile>/Lidav}" endTime="{TimeProfile>/Lidab}" />
+                </axistime:totalHorizon>
+                <axistime:visibleHorizon>
+                    <config:TimeHorizon startTime="{TimeProfile>/Lidav}" endTime="{TimeProfile>/Lidab}" />
+                </axistime:visibleHorizon>
+            </axistime:ProportionZoomStrategy>
+
+        </gnt2:axisTimeStrategy>
+-->
+<!--
+        <gnt2:calendarDef>
+            <gnt-cal:CalendarDefs defs2="{path:'data>/ProjectElems', parameters: {expand:'to_NonWorkingTime'}}" defs1="{path:'data>/ProjectElems', parameters: {expand:'to_DownTime'}}">
+                <gnt-cal:defs2>
+                    <gnt-cal:Calendar key="NonWorkingTime" timeIntervals="{path:'data>to_NonWorkingTime', templateShareable: 'true'}" backgroundColor="sapUiChartPaletteQualitativeHue9">
+                        <gnt-cal:TimeInterval startTime="{data>NonWorkingStartDate}" endTime="{data>NonWorkingEndDate}" />
+                    </gnt-cal:Calendar>
+                </gnt-cal:defs2>
+                <gnt-cal:defs1>
+                    <gnt-cal:Calendar key="DownTime" timeIntervals="{path:'data>to_DownTime', templateShareable: 'true'}" backgroundColor="sapUiChartPaletteSemanticNeutralLight3">
+                        <gnt-cal:TimeInterval startTime="{data>DownTimeStartDate}" endTime="{data>DownTimeEndDate}" />
+                    </gnt-cal:Calendar>
+                </gnt-cal:defs1>
+            </gnt-cal:CalendarDefs>
+        </gnt2:calendarDef>
+-->
+
+    </gnt2:GanttChartWithTable>
+</core:FragmentDefinition>
